@@ -48,7 +48,7 @@ export function stars(n, max = 3, { big = false } = {}) {
 }
 
 export function levelDots(level, max = 5) {
-  const wrap = h('span.dots', { role: 'img', 'aria-label': t('lyrics.level', { n: level }) });
+  const wrap = h('span.dots', { role: 'img', 'aria-label': t('common.level', { n: level, max }) });
   for (let i = 0; i < max; i++) wrap.append(h(`span.dot${i < level ? '.on' : ''}`));
   return wrap;
 }

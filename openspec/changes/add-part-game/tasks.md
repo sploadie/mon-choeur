@@ -16,8 +16,8 @@
 
 ## 3. Player
 
-- [ ] 3.1 `js/music/player.js`: synth voices, per-part gain/pan, mixes, speed, loop, count-in, progress callback, iOS unlock + audioSession; verify in the browser preview
-- [ ] 3.2 Melody picture component; verify at 375 px and 150 % text
+- [x] 3.1 `js/music/player.js`: synth voices, per-part gain/pan, mixes, speed, loop, count-in, progress callback, iOS unlock + audioSession; verify in the browser preview
+- [x] 3.2 Melody picture component; verify at 375 px and 150 % text
 
 ## 4. Game core (pure)
 
@@ -28,11 +28,11 @@
 
 ## 5. UI
 
-- [ ] 5.1 Registry: availability per song/part; song card playable with mastery; verify demo (notes) vs English example without notes for some parts
-- [ ] 5.2 Part hub (sections → phrases, level dots, doubtful tags, unchecked-notes notice, session button, player link); verify in preview
-- [ ] 5.3 Exercise screens for the six exercises + session runner and end screen; verify a full session on the demo, Soprano
-- [ ] 5.4 Practice player screen; verify loop, speed, mixes on the test song
-- [ ] 5.5 French strings, dark mode, 150 % text, VoiceOver labels; verify checklist in `docs/qa-part.md`
+- [x] 5.1 Registry: availability per song/part; song card playable with mastery; verify demo (notes) vs English example without notes for some parts
+- [x] 5.2 Part hub (sections → phrases, level dots, doubtful tags, unchecked-notes notice, session button, player link); verify in preview
+- [x] 5.3 Exercise screens for the six exercises + session runner and end screen; verify a full session on the demo, Soprano
+- [x] 5.4 Practice player screen; verify loop, speed, mixes on the test song
+- [x] 5.5 French strings, dark mode, 150 % text, VoiceOver labels; verify checklist in `docs/qa-part.md`
 
 ## 6. Delivery
 

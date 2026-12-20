@@ -1,0 +1,63 @@
+// "Ma partition": her phrases grouped by section, with level dots and entry points.
+
+import { h, svg } from '../../../ui/h.js';
+import { screen, topBar, button, progressBar, notice, levelDots } from '../../../ui/components.js';
+import { icons } from '../../../ui/icons.js';
+import { t } from '../../../i18n/index.js';
+import { app } from '../../../app.js';
+import { enc } from '../../../ui/router.js';
+import { partName } from '../../../core/song-model.js';
+import { peekGameState } from '../../../core/progress.js';
+import { isDue } from '../../shared/ladder.js';
+import { rules } from '../core/exercises.js';
+import { itemById } from '../core/model.js';
+import { isFinished, isSessionValid } from '../core/session.js';
+import { partSetup } from './runner.js';
+import { measuresLabel } from './views.js';
+
+export function partHubScreen({ id }) {
+  const ctx = partSetup(id);
+  if (!ctx) return null;
+  const { song, part, model } = ctx;
+  const state = peekGameState(app.progress, id, part, 'part');
+  const items = state?.items ?? {};
+  const today = app.today();
+  const base = `#/chant/${enc(id)}/partition`;
+  const ids = model.items.map((i) => i.id);
+  const inProgress = state?.session && state.session.day === today && !isFinished(state.session) && isSessionValid(state.session, model);
+
+  const groupSection = (g) => h('section.card.group-card',
+    h('div.group-head', h('h2', g.label), h('span.muted.small', t('common.percent', { n: rules.averageMastery(items, g.itemIds) }))),
+    h('ul.line-list', g.itemIds.map((pid) => {
+      const it = itemById(model, pid);
+      const st = items[pid];
+      const text = it.vocalise ? `(${it.text}…)` : it.text;
+      return h('li', h('a.line-row', { href: `${base}/phrase/${enc(pid)}`, 'aria-label': `${text}. ${t('part.phraseAction')}` },
+        h('span.lyric', text),
+        h('span.line-meta',
+          h('span.muted.small', measuresLabel(it)),
+          levelDots(rules.effectiveLevel(st, it), rules.ladder.length),
+          it.doubtful ? h('span.tag.tag-doubt', t('part.doubtful')) : null,
+          isDue(st, today) ? h('span.tag.tag-due', t('lyrics.due')) : null)));
+    })));
+
+  const playerCard = h('a.card.chain-card', { href: `${base}/lecteur` },
+    svg(icons.play, 'icon game-icon'),
+    h('div', h('h2', t('part.player')), h('p.muted', t('part.player.hint'))),
+    svg(icons.chevron, 'icon chevron'));
+
+  return screen({
+    header: topBar({ back: `#/chant/${enc(id)}` }),
+    children: [
+      h('h1', t('part.title')),
+      h('p.muted.lead', `${song.meta.title} · ${partName(song, part)}`),
+      progressBar(rules.averageMastery(items, ids), { label: t('game.mastery') }),
+      model.needsCheckNotice ? notice(t('part.unchecked'), { variant: 'warning' }) : null,
+      playerCard,
+      ...model.groups.map(groupSection),
+    ],
+    bottom: h('div.stack',
+      button(inProgress ? t('part.session.resume') : t('part.session'), { href: `${base}/seance`, icon: icons.play }),
+      h('p.muted.small.center', t('part.session.hint'))),
+  });
+}

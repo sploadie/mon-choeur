@@ -6,15 +6,16 @@ import { app } from '../../app.js';
 import { navigate, enc } from '../router.js';
 import { partName, isIncomplete } from '../../core/song-model.js';
 import { peekGameState } from '../../core/progress.js';
-import { GAMES } from '../../games/registry.js';
+import { GAMES, isAvailable } from '../../games/registry.js';
 import { lyricsGame } from '../../games/lyrics/index.js';
 
 function gameCard(game, index, song, part) {
   const title = `${index + 1} · ${t(game.titleKey)}`;
-  if (!game.available) {
+  if (!isAvailable(game, song, part)) {
+    const reason = game.available && game.unavailableKey ? t(game.unavailableKey) : t(game.descKey);
     return h('li', h('div.card.game-card.disabled', { 'aria-disabled': 'true' },
       svg(game.icon, 'icon game-icon'),
-      h('div.game-text', h('h3', title, ' ', h('span.tag', t('common.soon'))), h('p.muted', t(game.descKey)))));
+      h('div.game-text', h('h3', title, game.available ? null : [' ', h('span.tag', t('common.soon'))]), h('p.muted', reason))));
   }
   const state = peekGameState(app.progress, song.id, part, game.id);
   return h('li', h('a.card.game-card', { href: game.route(song.id) },
