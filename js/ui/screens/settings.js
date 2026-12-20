@@ -1,3 +1,4 @@
+import { shareFile } from '../share.js';
 import { h } from '../h.js';
 import { screen, topBar, button, filePicker, confirmDialog, toast, notice } from '../components.js';
 import { icons } from '../icons.js';
@@ -32,24 +33,7 @@ async function importSong(text) {
 async function saveBackup() {
   const text = app.backupText();
   const name = `mon-choeur-sauvegarde-${app.today()}.json`;
-  const file = new File([text], name, { type: 'application/json' });
-  // iPhone: the share sheet offers "Enregistrer dans Fichiers", Mail, AirDrop…
-  if (navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], title: name });
-      toast(t('settings.backup.ok'), 'success');
-      return;
-    } catch (e) {
-      if (e?.name === 'AbortError') return;
-    }
-  }
-  const url = URL.createObjectURL(file);
-  const a = h('a', { href: url, download: name });
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 10000);
-  toast(t('settings.backup.ok'), 'success');
+  if (await shareFile(name, text)) toast(t('settings.backup.ok'), 'success');
 }
 
 async function restoreBackup(text) {

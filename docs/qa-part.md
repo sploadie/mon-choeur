@@ -29,6 +29,13 @@ git-ignored `private/` folder.
 - ✅ Dark mode: bars, highlighted syllable and buttons readable
 - ✅ No console errors
 - ✅ Built site: the service worker precache lists all new files (game, music, shared ladder)
+- ✅ Fixing notes ("Corriger les notes", in "Écouter le chant" or from the hub's unchecked-notes notice): opens on the first doubtful phrase; doubtful notes outlined in red dashes
+- ✅ "Note à vérifier suivante" jumps to the doubtful Fa (Verger, m15); ▲ twice → Sol, each step plays; the doubt outline goes away
+- ✅ "Annuler" twice brings back Sol♭ then Fa (doubtful again); the button greys out when nothing is left to undo
+- ✅ Touching a note on the picture selects it and plays it
+- ✅ Tied note (example song, m19–20): ▼ moves both written halves to La♭, still one note of the same length
+- ✅ "Cette phrase est juste" on every phrase → "Toutes vos phrases sont vérifiées.", the hub notice disappears, exercises use the fixed notes
+- ✅ "Exporter le chant corrigé" hands the share sheet `le-verger-sous-la-neige.song.json` (49 KB) with the fixed note and `notesChecked: true`; the edited file passes the validator
 - ⬜ VoiceOver pass on a real iPhone (labels are set: note choices "Note 1, Plus grave", volumes "Volume : Alto")
 
 ## Still to check on the iPhone 📱
@@ -38,3 +45,4 @@ git-ignored `private/` folder.
 - ⬜ Taper le rythme with wired and Bluetooth headphones (delay is compensated, but check it feels fair)
 - ⬜ Offline after one visit
 - ⬜ Volumes: her voice clearly in front in "Ma voix devant"
+- ⬜ Fixing notes by ear: the ▲ ▼ keys are big enough, and each step is clearly heard

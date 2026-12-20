@@ -1,15 +1,23 @@
 // Practice player: any phrase or the whole song, every voice, her voice in front by default,
-// speed, loop and a volume per voice.
+// speed, loop and a volume per voice. Also where notes read from a photo get fixed
+// ("Corriger les notes"): select a note, move it a semitone at a time, confirm the phrase.
 
 import { h, replace } from '../../../ui/h.js';
-import { screen, topBar, button, notice } from '../../../ui/components.js';
+import { screen, topBar, button, notice, toast } from '../../../ui/components.js';
 import { icons } from '../../../ui/icons.js';
 import { t } from '../../../i18n/index.js';
+import { app } from '../../../app.js';
 import { enc } from '../../../ui/router.js';
+import { shareFile } from '../../../ui/share.js';
 import { partName, sectionLabel } from '../../../core/song-model.js';
+import { gameState } from '../../../core/progress.js';
 import { audio, TIMBRES } from '../../../music/player.js';
 import { phraseSpan } from '../../../music/timeline.js';
 import { mixVoices } from '../core/model.js';
+import {
+  setNotePitch, confirmMeasures, itemMeasures, setPartChecked, frenchName, LOWEST, HIGHEST,
+} from '../core/edit.js';
+import { getPartModel } from '../index.js';
 import { partSetup } from './runner.js';
 import { melodyView } from './melody.js';
 import { measuresLabel } from './views.js';
@@ -31,14 +39,10 @@ function segmented(name, options, value, onChange) {
   return wrap;
 }
 
-export function partPlayerScreen({ id }) {
-  const ctx = partSetup(id);
-  if (!ctx) return null;
-  const { song, part, model } = ctx;
+/** What can be played: the whole song, or one phrase (the first time it is sung). */
+function buildChoices(song, model) {
   const perf = model.perf;
   const sections = new Map((song.sections ?? []).map((s) => [s.id, s]));
-
-  // What can be played: the whole song, or one phrase (first time it is sung).
   const choices = [{ key: 'all', label: t('player.all'), startQ: 0, endQ: perf.totalQ, item: null }];
   for (const ph of [...(song.phrases ?? [])].sort((a, b) => a.firstMeasure - b.firstMeasure)) {
     const span = phraseSpan(perf, ph);
@@ -47,30 +51,34 @@ export function partPlayerScreen({ id }) {
     const label = `${sectionLabel(sections.get(ph.section))} · ${ph.label ?? ph.id}`;
     choices.push({ key: ph.id, label, startQ: item?.leadStartQ ?? span.startQ, endQ: span.endQ, item, measures: [ph.firstMeasure, ph.lastMeasure] });
   }
+  return choices;
+}
 
-  const settings = { choice: choices[1] ?? choices[0], speed: 0.8, loop: false, mix: 'focus', custom: {} };
+export function partPlayerScreen({ id, fix: fixAtStart = false }) {
+  const ctx = partSetup(id);
+  if (!ctx) return null;
+  const { part, gs } = ctx;
+  let { song, model } = ctx;
+  let choices = buildChoices(song, model);
+  gs.checkedPhrases ??= [];
+
+  const firstDoubtful = () => model.items.find((i) => i.doubtful) ?? model.items[0];
+  const choiceOf = (key) => choices.find((c) => c.key === key) ?? choices[0];
+  const startKey = fixAtStart ? firstDoubtful()?.id : (choices[1] ?? choices[0]).key;
+  const settings = { key: startKey ?? 'all', speed: 0.8, loop: false, mix: 'focus', custom: {} };
+  const fix = { on: fixAtStart && model.items.length > 0, index: 0, undo: [] };
   let playing = false;
 
   const display = h('div.player-display');
-  const lines = model.items.map((it) => ({ it, el: h('li.player-line', it.vocalise ? `(${it.text}…)` : it.text) }));
+  const fixToggle = h('div.fix-toggle');
+  let lines = [];
   let melody = null;
 
-  function renderDisplay() {
-    melody = null;
-    const c = settings.choice;
-    if (c.item) {
-      melody = melodyView(c.item);
-      replace(display, h('p.muted.small', measuresLabel(c.item)), melody.node);
-    } else if (c.key === 'all') {
-      replace(display, h('ol.player-lines', lines.map((l) => l.el)));
-    } else {
-      replace(display, h('p.muted', t('part.measures', { n: c.measures[1] - c.measures[0] + 1, a: c.measures[0], b: c.measures[1] })), notice(t('part.nothing')));
-    }
-  }
+  // --- Playback ---------------------------------------------------------------------
 
   const onTick = (sec) => {
     melody?.update(sec);
-    if (settings.choice.key === 'all') {
+    if (settings.key === 'all') {
       for (const l of lines) {
         const on = sec != null && sec >= l.it.notes[0].start && sec < l.it.notes.at(-1).end;
         l.el.classList.toggle('on', on);
@@ -95,15 +103,16 @@ export function partPlayerScreen({ id }) {
       replace(playSlot, notice(t('part.noSound'), { variant: 'warning' }), button(t('player.play'), { icon: icons.play, onClick: start }));
       return;
     }
-    const c = settings.choice;
+    const c = choiceOf(settings.key);
     const voices = mixVoices(model, settings.mix, settings.custom)
       .map((v) => ({ ...v, timbre: v.mine ? TIMBRES.mine : TIMBRES.other }));
-    const handle = audio.play({ perf, startQ: c.startQ, endQ: c.endQ, voices, speed: settings.speed, loop: settings.loop, onTick });
+    const handle = audio.play({ perf: model.perf, startQ: c.startQ, endQ: c.endQ, voices, speed: settings.speed, loop: settings.loop, onTick });
     if (!handle) return;
     playing = true;
     renderPlay();
-    await handle.done;
-    if (!settings.loop || !audio.isPlaying()) {
+    const finished = await handle.done;
+    if (!playing) return; // stopped from this screen
+    if (!settings.loop || !finished || !audio.isPlaying()) {
       playing = false;
       onTick(null);
       if (playSlot.isConnected) renderPlay();
@@ -111,24 +120,191 @@ export function partPlayerScreen({ id }) {
   }
 
   function stop() {
-    audio.stop();
     playing = false;
+    audio.stop();
     onTick(null);
     renderPlay();
   }
 
   const restartIfPlaying = () => {
     if (playing) {
-      audio.stop();
+      stop();
       start();
     }
   };
 
-  const select = h('select.big-select', { 'aria-label': t('player.what') },
-    choices.map((c) => h('option', { value: c.key, selected: c === settings.choice }, c.label)));
-  select.addEventListener('change', () => {
-    settings.choice = choices.find((c) => c.key === select.value) ?? choices[0];
+  // --- Fixing notes -----------------------------------------------------------------
+
+  const currentItem = () => choiceOf(settings.key).item;
+
+  async function playNote(midi) {
+    if (playing) stop();
+    if (await audio.unlock()) audio.playNote(midi, 0.8);
+  }
+
+  /** Save the new song, rebuild everything that depends on it, redraw. */
+  async function commit(next) {
+    await app.saveSong(next);
+    song = app.entry(id)?.song ?? next;
+    model = getPartModel(song, part);
+    choices = buildChoices(song, model);
+    renderAll();
+  }
+
+  const remember = () => fix.undo.push({ song, checked: [...gs.checkedPhrases] });
+
+  async function move(delta) {
+    const item = currentItem();
+    const note = item?.notes[fix.index];
+    if (!note) return;
+    const midi = note.midi + delta;
+    if (midi < LOWEST || midi > HIGHEST) return;
+    remember();
+    playNote(midi);
+    await commit(setNotePitch(song, part, note.refs, midi, model.fifths));
+  }
+
+  function selectNote(i, { sound = true } = {}) {
+    const item = currentItem();
+    if (!item) return;
+    fix.index = Math.max(0, Math.min(item.notes.length - 1, i));
+    renderAll();
+    if (sound) playNote(item.notes[fix.index].midi);
+  }
+
+  /** The next note to check after the selected one, across phrases (wrapping around). */
+  function nextDoubt() {
+    const targets = [];
+    for (const it of model.items) {
+      if (!it.doubtful) continue;
+      const own = it.notes.map((n, k) => (n.doubtful ? k : -1)).filter((k) => k >= 0);
+      for (const k of own.length ? own : [0]) targets.push({ key: it.id, index: k });
+    }
+    if (!targets.length) {
+      toast(t('fix.noDoubt'), 'success');
+      return;
+    }
+    const order = model.items.map((i) => i.id);
+    const here = order.indexOf(settings.key);
+    const after = targets.find((x) => order.indexOf(x.key) > here || (x.key === settings.key && x.index > fix.index));
+    const target = after ?? targets[0];
+    settings.key = target.key;
+    select.value = target.key;
+    if (playing) stop();
+    selectNote(target.index);
+  }
+
+  async function confirmPhrase() {
+    const item = currentItem();
+    if (!item) return;
+    remember();
+    let next = confirmMeasures(song, part, itemMeasures(item));
+    if (!gs.checkedPhrases.includes(item.id)) gs.checkedPhrases.push(item.id);
+    if (model.items.every((i) => gs.checkedPhrases.includes(i.id))) next = setPartChecked(next, part, true);
+    app.save();
+    await commit(next);
+    toast(t('fix.confirmed'), 'success');
+  }
+
+  async function undo() {
+    const last = fix.undo.pop();
+    if (!last) return;
+    gs.checkedPhrases = last.checked;
+    app.save();
+    await commit(last.song);
+    toast(t('fix.undone'));
+  }
+
+  async function exportSong() {
+    if (await shareFile(`${song.id}.song.json`, `${JSON.stringify(song, null, 1)}\n`)) toast(t('fix.exported'), 'success');
+  }
+
+  function fixPanel(item) {
+    const note = item.notes[fix.index];
+    const syl = item.syllables.find((s) => s.noteIndex === fix.index);
+    const padBtn = (glyph, label, onClick, disabled = false) => {
+      const b = h('button.fix-key', { type: 'button', 'aria-label': label, title: label, disabled }, glyph);
+      b.addEventListener('click', onClick);
+      return b;
+    };
+    const confirmed = gs.checkedPhrases.includes(item.id) && !item.doubtful;
+    const total = model.items.length;
+    const done = model.items.filter((i) => gs.checkedPhrases.includes(i.id)).length;
+    return h('div.fix-panel',
+      h('p.fix-info', { 'aria-live': 'polite' },
+        h('span', t('fix.note', { i: fix.index + 1, n: item.notes.length })),
+        syl ? h('span.lyric', ` « ${syl.text} »`) : null,
+        h('strong.fix-name', ` ${frenchName(note.pitch)}`),
+        note.doubtful ? h('span.tag.tag-doubt', t('fix.doubt')) : null),
+      h('div.fix-pad',
+        padBtn('◀', t('fix.prev'), () => selectNote(fix.index - 1), fix.index === 0),
+        padBtn('▲', t('fix.up'), () => move(1), note.midi >= HIGHEST),
+        padBtn('▼', t('fix.down'), () => move(-1), note.midi <= LOWEST),
+        padBtn('▶', t('fix.next'), () => selectNote(fix.index + 1), fix.index >= item.notes.length - 1)),
+      h('div.fix-row',
+        button(t('fix.nextDoubt'), { variant: 'secondary', onClick: nextDoubt }),
+        button(t('fix.undo'), { variant: 'secondary', disabled: fix.undo.length === 0, onClick: undo })),
+      confirmed
+        ? h('p.ready', '✓ ', t('fix.isConfirmed'))
+        : button(t('fix.confirm'), { variant: 'success', icon: icons.check, onClick: confirmPhrase }),
+      h('p.muted.small', done === total ? t('fix.allChecked') : t('fix.progress', { n: done, total })),
+      h('p.muted.small', t('fix.limit')),
+      button(t('fix.export'), { variant: 'ghost', onClick: exportSong }));
+  }
+
+  // --- Rendering --------------------------------------------------------------------
+
+  function renderDisplay() {
+    melody = null;
+    const c = choiceOf(settings.key);
+    if (c.item) {
+      const fixing = fix.on;
+      if (fixing) fix.index = Math.min(fix.index, c.item.notes.length - 1);
+      melody = melodyView(c.item, fixing ? { onSelect: (i) => selectNote(i), showDoubt: true } : {});
+      if (fixing) melody.select(fix.index);
+      replace(display,
+        h('p.muted.small', measuresLabel(c.item)),
+        fixing ? h('p.small', t('fix.hint')) : null,
+        melody.node,
+        fixing ? fixPanel(c.item) : null);
+    } else if (c.key === 'all') {
+      lines = model.items.map((it) => ({ it, el: h('li.player-line', it.vocalise ? `(${it.text}…)` : it.text) }));
+      replace(display, h('ol.player-lines', lines.map((l) => l.el)));
+    } else {
+      replace(display, h('p.muted', t('part.measures', { n: c.measures[1] - c.measures[0] + 1, a: c.measures[0], b: c.measures[1] })), notice(t('part.nothing')));
+    }
+  }
+
+  function renderFixToggle() {
+    replace(fixToggle, model.items.length
+      ? button(fix.on ? t('fix.stop') : t('fix.start'), {
+        variant: fix.on ? 'secondary' : 'ghost',
+        onClick: () => {
+          fix.on = !fix.on;
+          if (fix.on && !currentItem()) {
+            settings.key = firstDoubtful().id;
+            select.value = settings.key;
+          }
+          fix.index = 0;
+          if (playing) stop();
+          renderAll();
+        },
+      })
+      : null);
+  }
+
+  function renderAll() {
     renderDisplay();
+    renderFixToggle();
+  }
+
+  const select = h('select.big-select', { 'aria-label': t('player.what') },
+    choices.map((c) => h('option', { value: c.key, selected: c.key === settings.key }, c.label)));
+  select.addEventListener('change', () => {
+    settings.key = select.value;
+    fix.index = 0;
+    if (fix.on && !currentItem()) fix.on = false;
+    renderAll();
     restartIfPlaying();
   });
 
@@ -138,7 +314,7 @@ export function partPlayerScreen({ id }) {
     restartIfPlaying();
   });
 
-  const voiceIds = perf.partIds;
+  const voiceIds = model.perf.partIds;
   const sliders = voiceIds.map((pid) => {
     const preset = mixVoices(model, settings.mix).find((v) => v.partId === pid)?.gain ?? 0.5;
     const input = h('input.volume', { type: 'range', min: 0, max: 100, step: 5, value: Math.round(preset * 100), 'aria-label': t('player.volume', { part: partName(song, pid) }) });
@@ -155,7 +331,7 @@ export function partPlayerScreen({ id }) {
     voiceIds.forEach((pid, k) => { sliders[k].querySelector('input').value = Math.round((gains.find((v) => v.partId === pid)?.gain ?? 0) * 100); });
   };
 
-  renderDisplay();
+  renderAll();
   renderPlay();
 
   const children = [
@@ -163,6 +339,7 @@ export function partPlayerScreen({ id }) {
     h('p.muted.lead', `${song.meta.title} · ${partName(song, part)}`),
     h('label.field', h('span.field-label', t('player.what')), select),
     display,
+    fixToggle,
     h('section.section',
       h('h2.section-title', t('player.speed')),
       segmented(t('player.speed'), SPEEDS.map((s) => [s, t('player.speed.value', { n: Math.round(s * 100) })]), settings.speed, (v) => {

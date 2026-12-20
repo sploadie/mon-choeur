@@ -476,6 +476,23 @@ details.fine summary { min-height: var(--tap); display: flex; align-items: cente
 .volume-row { display: grid; grid-template-columns: 7rem 1fr; align-items: center; gap: 0.6rem; min-height: var(--tap); }
 .volume { width: 100%; accent-color: var(--primary); }
 
+.melody-svg.selectable { touch-action: manipulation; cursor: pointer; }
+.melody-svg .hit { fill: transparent; }
+.melody-svg .bar.doubt { stroke: var(--danger); stroke-width: 3; stroke-dasharray: 8 5; vector-effect: non-scaling-stroke; }
+.melody-svg .bar.sel { fill: var(--primary); stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
+.fix-toggle { display: grid; }
+.fix-panel { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
+.fix-info { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; font-weight: 600; }
+.fix-name { font-size: 1.3rem; }
+.fix-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; }
+.fix-key {
+  min-height: 3.6rem; border-radius: var(--radius); border: 2px solid var(--line); background: var(--surface);
+  color: var(--ink); font-size: 1.5rem; cursor: pointer; box-shadow: var(--shadow); touch-action: manipulation;
+}
+.fix-key:active { transform: scale(0.97); background: var(--primary-soft); }
+.fix-key:disabled { opacity: 0.35; box-shadow: none; cursor: default; }
+.fix-row { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+
 /* ---------- Motion ---------- */
 
 .shake { animation: shake 0.4s ease; }

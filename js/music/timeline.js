@@ -21,7 +21,7 @@ export function eventQuarters(ev) {
   return q;
 }
 
-const isDoubtfulEvent = (ev) => !!ev.uncertain || (typeof ev.confidence === 'number' && ev.confidence < 0.6);
+export const isDoubtfulEvent = (ev) => !!ev.uncertain || (typeof ev.confidence === 'number' && ev.confidence < 0.6);
 
 /** Beat number (1-based, in the metre's beat unit) -> quarters from the start of the measure. */
 export const beatToQuarters = (beat, time) => ((beat ?? 1) - 1) * (4 / (time?.beatType ?? 4));
@@ -200,7 +200,7 @@ export function partNotes(perf, partId) {
   let open = null; // note that a following tie continues
   for (const inst of perf.instances) {
     let q = inst.startQ;
-    for (const ev of byMeasure.get(inst.measure) ?? []) {
+    (byMeasure.get(inst.measure) ?? []).forEach((ev, index) => {
       const len = eventQuarters(ev);
       if (ev.type === 'note' && len > 0) {
         const continues = (ev.tie === 'stop' || ev.tie === 'continue')
@@ -211,12 +211,14 @@ export function partNotes(perf, partId) {
           current.endQ = q + len;
           current.fermata ||= !!ev.fermata;
           current.doubtful ||= isDoubtfulEvent(ev);
+          current.refs.push({ measure: inst.measure, index });
         } else {
           const midi = toMidi(ev.pitch);
           if (midi != null) {
             current = {
               pitch: ev.pitch, midi, startQ: q, endQ: q + len, measure: inst.measure, instance: inst.index,
               offsetQ: q - inst.startQ, fermata: !!ev.fermata, doubtful: isDoubtfulEvent(ev),
+              refs: [{ measure: inst.measure, index }], // written events this note comes from
             };
             notes.push(current);
           }
@@ -226,7 +228,7 @@ export function partNotes(perf, partId) {
         open = null;
       }
       q += len;
-    }
+    });
   }
   for (const n of notes) {
     n.start = perf.seconds(n.startQ);

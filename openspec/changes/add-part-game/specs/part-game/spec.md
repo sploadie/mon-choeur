@@ -99,6 +99,30 @@ voice", and the lyrics highlighted as they are sung.
 - **WHEN** she turns on loop on phrase ph6 at 70 % speed
 - **THEN** ph6 repeats at that speed until she stops it
 
+### Requirement: Fixing notes
+The practice player SHALL offer a "Corriger les notes" mode for the chosen phrase where she can
+select any note of her part, move it up or down a semitone at a time while hearing it, undo her
+changes, jump to the next doubtful note, mark the phrase as right, and export the corrected song
+file. Changes SHALL be saved on the device, included in her backup, and used by every exercise.
+
+#### Scenario: Fix a wrong note
+- **WHEN** she selects the third note of ph6 and presses ▲ twice
+- **THEN** the note is two semitones higher, plays each time, is no longer doubtful, and the
+  exercises use the new note
+
+#### Scenario: Tied note changes as one
+- **WHEN** she raises a note tied across a barline
+- **THEN** both tied parts move together and still sound as one note
+
+#### Scenario: Confirm a phrase
+- **WHEN** she presses "Cette phrase est juste" on a phrase with doubtful notes
+- **THEN** the phrase is no longer marked "notes à vérifier", and once every phrase of her part
+  is confirmed the unchecked-notes notice disappears
+
+#### Scenario: Undo
+- **WHEN** she presses "Annuler" after two changes
+- **THEN** the last change is reverted, and a second press reverts the first
+
 ### Requirement: Melody picture instead of notation
 Exercises and the player SHALL show her phrase as a simple picture of notes going up and down
 over time, with syllables under their notes and the current note highlighted, without requiring

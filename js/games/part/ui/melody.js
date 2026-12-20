@@ -26,7 +26,10 @@ export function sungLine(item) {
   item.syllables.forEach((s, i) => {
     const joined = s.syllabic === 'begin' || s.syllabic === 'middle';
     let text = s.text;
-    if (!joined && ends === words.length) text += words[w++].match(/[^\p{L}\p{N}’']+$/u)?.[0] ?? '';
+    if (!joined && ends === words.length) {
+      const punct = words[w++].match(/[^\p{L}\p{N}’']+$/u)?.[0] ?? '';
+      if (!text.endsWith(punct)) text += punct;
+    }
     const span = h('span.syl', text);
     spans.push(span);
     p.append(span);
@@ -40,8 +43,10 @@ export function sungLine(item) {
  * @param {object} [o]
  * @param {object[]} [o.notes]   notes to draw instead of item.notes
  * @param {boolean} [o.words=true]
+ * @param {(i: number) => void} [o.onSelect]  makes the notes touchable (fixing notes)
+ * @param {boolean} [o.showDoubt]  outline doubtful notes
  */
-export function melodyView(item, { notes = item.notes, words = true } = {}) {
+export function melodyView(item, { notes = item.notes, words = true, onSelect = null, showDoubt = false } = {}) {
   const midis = notes.map((n) => n.midi);
   let low = Math.min(...midis);
   let high = Math.max(...midis);
@@ -58,10 +63,24 @@ export function melodyView(item, { notes = item.notes, words = true } = {}) {
     const x = PAD + ((Math.max(n.startQ, item.startQ) - item.startQ) / span) * (W - 2 * PAD);
     const w = Math.max(10, ((Math.min(n.endQ, item.endQ) - Math.max(n.startQ, item.startQ)) / span) * (W - 2 * PAD) - 6);
     const y = PAD + (high - n.midi) * rowH;
-    const r = el('rect', { x, y, width: w, height: Math.max(8, rowH * 0.8), rx: 7, class: `bar${n.altered ? ' altered' : ''}` });
+    const cls = `bar${n.altered ? ' altered' : ''}${showDoubt && n.doubtful ? ' doubt' : ''}`;
+    const r = el('rect', { x, y, width: w, height: Math.max(8, rowH * 0.8), rx: 7, class: cls });
     svgEl.append(r);
+    return { r, x };
+  }).map(({ r, x }, i, all) => {
+    if (onSelect) {
+      // A full-height touch zone per note, as wide as the gap to the next one.
+      const right = i + 1 < all.length ? all[i + 1].x : W - PAD;
+      const hit = el('rect', { x: x - 3, y: 0, width: Math.max(14, right - x), height: H, class: 'hit' });
+      hit.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        onSelect(i);
+      });
+      svgEl.append(hit);
+    }
     return r;
   });
+  if (onSelect) svgEl.classList.add('selectable');
   const words$ = words ? sungLine(item) : { node: null, spans: [] };
   const root = h('div.melody', svgEl, words$.node);
 
@@ -89,5 +108,12 @@ export function melodyView(item, { notes = item.notes, words = true } = {}) {
       lastSyl = si;
     }
   }
-  return { node: root, update, spans: words$.spans };
+  let selected = -1;
+  /** Outline note i as the selected one (-1: none). */
+  function select(i) {
+    if (selected >= 0) bars[selected]?.classList.remove('sel');
+    selected = i;
+    if (i >= 0) bars[i]?.classList.add('sel');
+  }
+  return { node: root, update, select, spans: words$.spans };
 }

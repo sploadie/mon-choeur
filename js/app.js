@@ -65,6 +65,13 @@ export const app = {
     await this.reloadLibrary();
   },
 
+  /** Keep an edited song as her own copy (same id, so it replaces the demo or the imported file). */
+  async saveSong(song) {
+    this.imported = { ...this.imported, [song.id]: song };
+    this.store.saveImportedSongs(this.imported);
+    await this.reloadLibrary();
+  },
+
   backupText() {
     return makeBackup(this.progress, this.imported);
   },

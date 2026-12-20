@@ -150,6 +150,32 @@ public). They are written in a compact text notation (`scripts/notation.mjs`: `C
 Her real transcriptions go in `private/` (git-ignored) and can be loaded with the import
 button for manual testing.
 
+### D10. Fixing notes in the player
+
+Reading notes from a photo will make mistakes, mostly in pitch (a line too high or low, a missed
+♯/♭). The practice player gets a "Corriger les notes" mode for the chosen phrase:
+
+- The melody picture becomes selectable (a full-height touch zone per note); ◀ ▶ move between
+  notes, ▲ ▼ move the selected note a semitone, and every change plays the note. Doubtful notes
+  are outlined, and "Note à vérifier suivante" jumps to the next one, across phrases.
+- Semitones rather than scale steps: one rule reaches every note, including a missed accidental,
+  and each step is heard. Names are shown in French (Do, Ré, Mi♭…), spelled with the key's
+  sharps or flats.
+- `partNotes` keeps, for each played note, the events it came from (`refs`: measure and index),
+  so a tied note is changed as one. Edits are pure functions on the song JSON
+  (`js/games/part/core/edit.js`) and return a new song object, so cached models rebuild.
+- A changed note gets `confidence: 1` and loses `uncertain`. "Cette phrase est juste" does the
+  same for all her events in the phrase's measures and takes her voice out of warning issues on
+  those measures (an issue left with no voice becomes `info`). When every phrase of her part has
+  been confirmed, `parts[].notesChecked` becomes true. Which phrases were confirmed is kept in
+  her progress, not in the song: no format change.
+- The edited song is saved as her own copy (like an import, same id, so it replaces the demo or
+  the imported file) and is part of her backup. "Annuler" restores the previous version, as many
+  times as there were changes on this screen. "Exporter le chant corrigé" shares the JSON file
+  (iPhone share sheet, or a download elsewhere) so the fix can be passed on.
+- Rhythm is not editable: changing a length must keep the measure full, which needs a harder
+  screen. A wrong rhythm is reported to whoever imports the song.
+
 ## Risks / Trade-offs
 
 - Synth sound is plain → acceptable for learning pitches; samples later behind the same API.

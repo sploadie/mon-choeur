@@ -24,6 +24,7 @@ route('/chant/:id/partition', partHubScreen);
 route('/chant/:id/partition/seance', partSessionScreen);
 route('/chant/:id/partition/phrase/:phraseId', partPhraseScreen);
 route('/chant/:id/partition/lecteur', partPlayerScreen);
+route('/chant/:id/partition/corriger', (p) => partPlayerScreen({ ...p, fix: true }));
 // Leaving a screen stops any sound it started.
 window.addEventListener('hashchange', () => audio.stop());
 setNotFound(() => navigate('/', { replace: true }));

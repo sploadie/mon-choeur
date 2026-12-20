@@ -41,6 +41,10 @@ play them itself and turn them into short exercises, with no microphone and no p
   à la Coda", unison passage then an "Alti" entry, vocalise lines, ties, pickups, fermatas.
   The demo song gets notes for all four voices.
 
+- **Fixing notes** in the practice player ("Corriger les notes"): select a note of her phrase,
+  move it up or down a semitone at a time and hear it, undo, mark the phrase as right, and
+  export the corrected song file. Pitch only; rhythm fixes stay with the importing agent.
+
 Out of scope here (later changes): microphone and pitch feedback, sampled instrument sounds,
 staff notation, better note import (second reading, scanning program, check page).
 

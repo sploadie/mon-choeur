@@ -53,6 +53,7 @@ export function partHubScreen({ id }) {
       h('p.muted.lead', `${song.meta.title} · ${partName(song, part)}`),
       progressBar(rules.averageMastery(items, ids), { label: t('game.mastery') }),
       model.needsCheckNotice ? notice(t('part.unchecked'), { variant: 'warning' }) : null,
+      model.needsCheckNotice ? button(t('fix.start'), { variant: 'secondary', href: `${base}/corriger` }) : null,
       playerCard,
       ...model.groups.map(groupSection),
     ],
