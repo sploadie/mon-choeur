@@ -3,3 +3,6 @@ _site/
 .DS_Store
 Thumbs.db
 *.log
+
+# Real transcriptions of published songs: never commit (public repo, copyright).
+private/

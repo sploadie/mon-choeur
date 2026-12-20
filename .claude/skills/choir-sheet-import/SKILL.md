@@ -5,7 +5,7 @@ description: Convert photos of printed choir sheet music (SATB arrangements, lyr
 
 # Choir sheet → choir-song JSON
 
-**Skill version: 1.0** · Produces format `choir-song` 1.0.
+**Skill version: 1.0** · Produces format `choir-song` 1.1.
 
 You get **only photos** of printed choir sheets (often phone pictures of A4 pages in plastic
 sleeves, slightly skewed, with the singer's highlighter and pencil marks). You produce one
@@ -135,7 +135,7 @@ phrases (continue numbering `ph<n+1>`), lines (continue `<track>-<n+1>`), extend
 update `complete`/`missing`/confidence. Do not renumber or rename existing ids. Re-validate.
 
 ## Manual checklist (when you cannot run the validator)
-- [ ] `format`, `formatVersion: "1.0"`, kebab-case `id` matching the file name.
+- [ ] `format`, `formatVersion: "1.1"`, kebab-case `id` matching the file name.
 - [ ] Every id unique; every `parts`, `phrase`, `section`, `system` reference exists.
 - [ ] Every measure referenced anywhere is listed in `measures`; ranges have first ≤ last.
 - [ ] Each line's `text` letters = its syllables' letters (ignore case, spaces, punctuation).

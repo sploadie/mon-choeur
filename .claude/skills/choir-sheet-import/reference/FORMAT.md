@@ -1,4 +1,4 @@
-# choir-song format 1.0: reference
+# choir-song format 1.1: reference
 
 One JSON file per song, named `<id>.song.json`. Structural rules are in `song.schema.json`;
 this document explains meaning and conventions. A complete, valid example is
@@ -20,7 +20,7 @@ this document explains meaning and conventions. A complete, valid example is
 | Field | Req. | Meaning |
 |---|---|---|
 | `format` | ✔ | Always `"choir-song"`. |
-| `formatVersion` | ✔ | `"1.0"`. Consumers reject other majors and ignore unknown fields of newer minors. |
+| `formatVersion` | ✔ | `"1.1"` (`"1.0"` files stay valid). Consumers reject other majors and ignore unknown fields of newer minors. |
 | `id` | ✔ | kebab-case slug of the title, e.g. `my-song-title`. Also the file name. |
 | `meta` | ✔ | Title and credits. |
 | `source` | ✔ | Which photos/pages were used, and whether the song is complete. |
@@ -58,6 +58,8 @@ text on the page), `copyright`, `languages` (ISO codes of the sung lyrics, e.g. 
 
 `{ "id": "A", "name": "Alto", "kind": "voice", "printedLabel": "A", "range": {"low":"G3","high":"D5"} }`
 
+- `notesChecked` (1.1, optional): `true` only when a person compared this part's notes with the
+  printed sheet. Never set it yourself when transcribing; leave it out.
 - Standard ids: `S`, `A`, `T`, `B`; divisi `S1`, `S2`, `A1`…; instruments `Pno`, `Gtr`…;
   solo voice `Solo`. Ids: letters and digits, starting with a letter.
 - List **every** part that appears on the pages, even if only in some systems (e.g. a piano
@@ -241,6 +243,8 @@ Scores: 1 = certain, 0.5 = coin flip, `null` = not attempted (e.g. `notes: null`
 no `music`). Severity: `info` (inference made), `warning` (may be wrong), `error` (known gap).
 
 ## Versioning
+
+- 1.1: `parts[].notesChecked`.
 
 - Additive, optional fields → bump minor (`1.1`). Consumers ignore unknown fields.
 - Renamed/removed/meaning-changed fields → bump major (`2.0`) and provide a converter.
