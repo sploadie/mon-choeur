@@ -17,11 +17,21 @@ push to `main`. There are no servers, accounts or keys to look after.
 4. `npm run build`: copies the app into `_site/` and stamps the service worker with a version
    (`YYYY-MM-DD-<commit>`) and the list of files to keep offline.
 
-If all of that passes **on `main`**, the `deploy` job uploads `_site/` to GitHub Pages. A red
-check means nothing was published and the live app is unchanged.
+If all of that passes **on `main`** and the repository is **public**, the `deploy` job uploads
+`_site/` to GitHub Pages. A red check means nothing was published and the live app is unchanged.
+While the repository is private the deploy job is skipped (free GitHub plans only serve Pages
+from public repositories); tests still run on every push.
 
-One-time setup (already done when the repo was created): *Settings → Pages → Source: GitHub
-Actions*. From a terminal: `gh api -X POST repos/sploadie/mon-choeur/pages -f build_type=workflow`.
+## Going live (one time)
+
+The repository starts private. To publish the app:
+
+1. Make the repository public: *Settings → General → Danger Zone → Change visibility*, or
+   `gh repo edit sploadie/mon-choeur --visibility public --accept-visibility-change-consequences`.
+2. Turn on Pages from Actions: *Settings → Pages → Source: GitHub Actions*, or
+   `gh api -X POST repos/sploadie/mon-choeur/pages -f build_type=workflow`.
+3. Re-run the latest workflow (*Actions → CI → Re-run all jobs*, or `gh run rerun --failed`
+   / push any commit). The app appears at the address above within a minute or two.
 
 ## How the phone picks up a new version
 
