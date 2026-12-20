@@ -36,8 +36,19 @@ logic without a browser.
    `navigator.storage.persist()` at startup. Export/import = download/upload of that JSON.
 
 5. **Service worker: cache-first app shell with versioned cache**, network-first for
-   `songs/index.json` (so new songs appear when online), cache fallback offline. A version
-   constant in `sw.js` bumped on deploy (a `npm run release` script stamps it from git).
+   `songs/` (so new songs appear when online), cache fallback offline. `sw.js` carries
+   `VERSION` and `ASSETS` placeholders; the deploy build stamps them (commit SHA, file list).
+   With the placeholders unstamped (local dev) the worker is a pass-through, so local work is
+   never stale.
+
+9. **CI/CD on GitHub Actions** (`.github/workflows/ci.yml`): every push and PR runs the unit
+   tests, validates all song files and the OpenSpec changes; pushes to `main` then build
+   `_site/` (only the files the app needs, via `scripts/build-site.mjs`) and deploy it to
+   GitHub Pages with the official `upload-pages-artifact` / `deploy-pages` actions. Pages
+   is set to "GitHub Actions" as source once, at repo creation.
+
+10. **Every voice part is supported.** The part chooser lists all voice parts that have
+    lyrics; progress is stored per part, so switching part never loses anything.
 
 6. **Strings:** `js/i18n/fr.js` exporting a flat object; `t(key, vars)` helper. French first;
    English file later if wanted.
@@ -61,5 +72,4 @@ logic without a browser.
 
 ## Open Questions
 
-- UI language: French assumed (sheet annotations are French). Confirm.
-- App name and icon (placeholder: "Mon Chœur").
+- App name and icon (placeholder: "Mon Chœur"). UI language confirmed: French.

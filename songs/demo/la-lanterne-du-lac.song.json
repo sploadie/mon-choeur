@@ -1,0 +1,240 @@
+{
+  "format": "choir-song",
+  "formatVersion": "1.0",
+  "id": "la-lanterne-du-lac",
+  "meta": {
+    "title": "La Lanterne du lac",
+    "subtitle": "Chant d'exemple (inventé)",
+    "composer": null,
+    "lyricist": null,
+    "arranger": null,
+    "publisher": null,
+    "copyright": null,
+    "languages": ["fr"],
+    "notes": "Chant inventé pour essayer l'application : deux couplets, un refrain avec 1re et 2e fin, une coda, et des paroles pour les quatre voix."
+  },
+  "source": {
+    "pages": [
+      { "index": 1, "file": null, "printedPageNumber": "1", "firstMeasure": 1, "lastMeasure": 12, "quality": "good" },
+      { "index": 2, "file": null, "printedPageNumber": "2", "firstMeasure": 13, "lastMeasure": 20, "quality": "good" }
+    ],
+    "complete": true,
+    "missing": null,
+    "transcription": { "agent": "invented demo", "date": "2026-12-20", "skill": "choir-sheet-import", "skillVersion": "1.0" }
+  },
+  "parts": [
+    { "id": "S", "name": "Soprano", "kind": "voice", "printedLabel": "S" },
+    { "id": "A", "name": "Alto", "kind": "voice", "printedLabel": "A" },
+    { "id": "T", "name": "Ténor", "kind": "voice", "printedLabel": "T" },
+    { "id": "B", "name": "Basse", "kind": "voice", "printedLabel": "B" }
+  ],
+  "attributes": {
+    "key": { "fifths": -1, "mode": "major", "tonic": "F" },
+    "time": { "beats": 4, "beatType": 4 },
+    "tempo": { "bpm": 84, "beatUnit": "quarter", "text": "Tranquille" }
+  },
+  "layout": {
+    "systems": [
+      { "id": "sys1", "page": 1, "firstMeasure": 1, "lastMeasure": 4, "staves": [ { "label": "S A", "clef": "treble", "parts": ["S", "A"] }, { "label": "T B", "clef": "bass", "parts": ["T", "B"] } ] },
+      { "id": "sys2", "page": 1, "firstMeasure": 5, "lastMeasure": 8, "staves": [ { "label": "S A", "clef": "treble", "parts": ["S", "A"] }, { "label": "T B", "clef": "bass", "parts": ["T", "B"] } ] },
+      { "id": "sys3", "page": 1, "firstMeasure": 9, "lastMeasure": 12, "staves": [ { "label": "S A", "clef": "treble", "parts": ["S", "A"] }, { "label": "T B", "clef": "bass", "parts": ["T", "B"] } ] },
+      { "id": "sys4", "page": 2, "firstMeasure": 13, "lastMeasure": 15, "staves": [ { "label": "S A", "clef": "treble", "parts": ["S", "A"] }, { "label": "T B", "clef": "bass", "parts": ["T", "B"] } ] },
+      { "id": "sys5", "page": 2, "firstMeasure": 16, "lastMeasure": 20, "staves": [ { "label": "S", "clef": "treble", "parts": ["S"] }, { "label": "A", "clef": "treble", "parts": ["A"] }, { "label": "T B", "clef": "bass", "parts": ["T", "B"] } ] }
+    ]
+  },
+  "measures": [
+    { "number": 1, "system": "sys1", "chords": [{ "beat": 1, "symbol": "F" }], "barline": { "start": "repeat-start" }, "text": ["COUPLETS"] },
+    { "number": 2, "system": "sys1", "chords": [{ "beat": 1, "symbol": "Dm" }] },
+    { "number": 3, "system": "sys1", "chords": [{ "beat": 1, "symbol": "Bb" }] },
+    { "number": 4, "system": "sys1", "chords": [{ "beat": 1, "symbol": "C" }] },
+    { "number": 5, "system": "sys2", "chords": [{ "beat": 1, "symbol": "F" }] },
+    { "number": 6, "system": "sys2", "chords": [{ "beat": 1, "symbol": "Am" }] },
+    { "number": 7, "system": "sys2", "chords": [{ "beat": 1, "symbol": "Bb" }] },
+    { "number": 8, "system": "sys2", "chords": [{ "beat": 1, "symbol": "C" }], "barline": { "end": "double" } },
+    { "number": 9, "system": "sys3", "chords": [{ "beat": 1, "symbol": "F" }], "text": ["REFRAIN"] },
+    { "number": 10, "system": "sys3", "chords": [{ "beat": 1, "symbol": "C/E" }] },
+    { "number": 11, "system": "sys3", "chords": [{ "beat": 1, "symbol": "Dm" }] },
+    { "number": 12, "system": "sys3", "chords": [{ "beat": 1, "symbol": "Bb" }] },
+    { "number": 13, "system": "sys4", "chords": [{ "beat": 1, "symbol": "F" }] },
+    { "number": 14, "system": "sys4", "chords": [{ "beat": 1, "symbol": "C" }] },
+    { "number": 15, "system": "sys4", "chords": [{ "beat": 1, "symbol": "F" }], "ending": { "numbers": [1], "text": "1." }, "barline": { "end": "repeat-end" } },
+    { "number": 16, "system": "sys5", "chords": [{ "beat": 1, "symbol": "Dm" }], "ending": { "numbers": [2], "text": "2." }, "text": ["CODA"] },
+    { "number": 17, "system": "sys5", "chords": [{ "beat": 1, "symbol": "Bb" }] },
+    { "number": 18, "system": "sys5", "chords": [{ "beat": 1, "symbol": "Gm7" }] },
+    { "number": 19, "system": "sys5", "chords": [{ "beat": 1, "symbol": "Csus4" }, { "beat": 3, "symbol": "C" }] },
+    { "number": 20, "system": "sys5", "chords": [{ "beat": 1, "symbol": "F" }], "barline": { "end": "final" } }
+  ],
+  "sections": [
+    { "id": "couplet", "label": "Couplets", "type": "verse", "firstMeasure": 1, "lastMeasure": 8 },
+    { "id": "refrain", "label": "Refrain", "type": "refrain", "firstMeasure": 9, "lastMeasure": 15 },
+    { "id": "coda", "label": "Coda", "type": "coda", "firstMeasure": 16, "lastMeasure": 20 }
+  ],
+  "phrases": [
+    { "id": "ph1", "section": "couplet", "label": "Au bord de l'eau…", "firstMeasure": 1, "lastMeasure": 2 },
+    { "id": "ph2", "section": "couplet", "label": "Les barques…", "firstMeasure": 3, "lastMeasure": 4 },
+    { "id": "ph3", "section": "couplet", "label": "J'entends…", "firstMeasure": 5, "lastMeasure": 6 },
+    { "id": "ph4", "section": "couplet", "label": "Qui chante…", "firstMeasure": 7, "lastMeasure": 8 },
+    { "id": "ph5", "section": "refrain", "label": "Allume, allume…", "firstMeasure": 9, "lastMeasure": 10 },
+    { "id": "ph6", "section": "refrain", "label": "La nuit…", "firstMeasure": 11, "lastMeasure": 12 },
+    { "id": "ph7", "section": "refrain", "label": "Chante avec nous…", "firstMeasure": 13, "lastMeasure": 14 },
+    { "id": "ph8", "section": "refrain", "label": "Encore une fois…", "firstMeasure": 15, "lastMeasure": 15 },
+    { "id": "ph9", "section": "coda", "label": "Et la lanterne…", "firstMeasure": 16, "lastMeasure": 17 },
+    { "id": "ph10", "section": "coda", "label": "Brille au loin…", "firstMeasure": 18, "lastMeasure": 20 }
+  ],
+  "roadmap": {
+    "complete": true,
+    "notes": "Couplet 1 et refrain avec la 1re fin, reprise : couplet 2 et refrain, puis 2e fin et coda.",
+    "steps": [
+      { "firstMeasure": 1, "lastMeasure": 15, "pass": 1, "verse": 1 },
+      { "firstMeasure": 1, "lastMeasure": 14, "pass": 2, "verse": 2 },
+      { "firstMeasure": 16, "lastMeasure": 20, "pass": 2, "verse": 2 }
+    ]
+  },
+  "lyrics": {
+    "tracks": [
+      {
+        "id": "SA", "parts": ["S", "A"], "verse": 1, "language": "fr",
+        "lines": [
+          { "id": "SA-1", "phrase": "ph1", "text": "Au bord de l'eau, le soir descend",
+            "syllables": [
+              { "text": "Au", "measure": 1 }, { "text": "bord", "measure": 1 }, { "text": "de", "measure": 1 }, { "text": "l'eau", "measure": 1, "extend": true },
+              { "text": "le", "measure": 2 }, { "text": "soir", "measure": 2 }, { "text": "des", "measure": 2, "syllabic": "begin" }, { "text": "cend", "measure": 2, "syllabic": "end" } ] },
+          { "id": "SA-2", "phrase": "ph2", "text": "les barques dorment doucement",
+            "syllables": [
+              { "text": "les", "measure": 3 }, { "text": "bar", "measure": 3, "syllabic": "begin" }, { "text": "ques", "measure": 3, "syllabic": "end" },
+              { "text": "dor", "measure": 3, "syllabic": "begin" }, { "text": "ment", "measure": 4, "syllabic": "end" },
+              { "text": "dou", "measure": 4, "syllabic": "begin" }, { "text": "ce", "measure": 4, "syllabic": "middle" }, { "text": "ment", "measure": 4, "syllabic": "end", "extend": true } ] },
+          { "id": "SA-3", "phrase": "ph3", "text": "j'entends la cloche du village",
+            "syllables": [
+              { "text": "j'en", "measure": 5, "syllabic": "begin" }, { "text": "tends", "measure": 5, "syllabic": "end" }, { "text": "la", "measure": 5 },
+              { "text": "clo", "measure": 5, "syllabic": "begin" }, { "text": "che", "measure": 6, "syllabic": "end" }, { "text": "du", "measure": 6 },
+              { "text": "vil", "measure": 6, "syllabic": "begin" }, { "text": "la", "measure": 6, "syllabic": "middle" }, { "text": "ge", "measure": 6, "syllabic": "end" } ] },
+          { "id": "SA-4", "phrase": "ph4", "text": "qui chante encore sur le rivage",
+            "syllables": [
+              { "text": "qui", "measure": 7 }, { "text": "chan", "measure": 7, "syllabic": "begin" }, { "text": "te", "measure": 7, "syllabic": "end" },
+              { "text": "en", "measure": 7, "syllabic": "begin" }, { "text": "core", "measure": 7, "syllabic": "end" }, { "text": "sur", "measure": 8 }, { "text": "le", "measure": 8 },
+              { "text": "ri", "measure": 8, "syllabic": "begin" }, { "text": "va", "measure": 8, "syllabic": "middle" }, { "text": "ge", "measure": 8, "syllabic": "end", "extend": true } ] },
+          { "id": "SA-5", "phrase": "ph5", "text": "Allume, allume ta lanterne",
+            "syllables": [
+              { "text": "Al", "measure": 9, "syllabic": "begin" }, { "text": "lu", "measure": 9, "syllabic": "middle" }, { "text": "me", "measure": 9, "syllabic": "end" },
+              { "text": "al", "measure": 9, "syllabic": "begin" }, { "text": "lu", "measure": 10, "syllabic": "middle" }, { "text": "me", "measure": 10, "syllabic": "end" },
+              { "text": "ta", "measure": 10 }, { "text": "lan", "measure": 10, "syllabic": "begin" }, { "text": "ter", "measure": 10, "syllabic": "middle" }, { "text": "ne", "measure": 10, "syllabic": "end" } ] },
+          { "id": "SA-6", "phrase": "ph6", "text": "la nuit n'est jamais si terne",
+            "syllables": [
+              { "text": "la", "measure": 11 }, { "text": "nuit", "measure": 11 }, { "text": "n'est", "measure": 11 }, { "text": "ja", "measure": 11, "syllabic": "begin" },
+              { "text": "mais", "measure": 12, "syllabic": "end" }, { "text": "si", "measure": 12 }, { "text": "ter", "measure": 12, "syllabic": "begin" }, { "text": "ne", "measure": 12, "syllabic": "end" } ] },
+          { "id": "SA-7", "phrase": "ph7", "text": "chante avec nous jusqu'au matin",
+            "syllables": [
+              { "text": "chan", "measure": 13, "syllabic": "begin" }, { "text": "te", "measure": 13, "syllabic": "end" }, { "text": "a", "measure": 13, "syllabic": "begin" },
+              { "text": "vec", "measure": 13, "syllabic": "end" }, { "text": "nous", "measure": 13 }, { "text": "jus", "measure": 14, "syllabic": "begin" },
+              { "text": "qu'au", "measure": 14, "syllabic": "end" }, { "text": "ma", "measure": 14, "syllabic": "begin" }, { "text": "tin", "measure": 14, "syllabic": "end", "extend": true } ] },
+          { "id": "SA-8", "phrase": "ph8", "text": "Encore une fois !",
+            "syllables": [
+              { "text": "En", "measure": 15, "syllabic": "begin" }, { "text": "core", "measure": 15, "syllabic": "end" }, { "text": "u", "measure": 15, "syllabic": "begin" },
+              { "text": "ne", "measure": 15, "syllabic": "end" }, { "text": "fois", "measure": 15, "extend": true } ] }
+        ]
+      },
+      {
+        "id": "SA-v2", "parts": ["S", "A"], "verse": 2, "language": "fr",
+        "lines": [
+          { "id": "SA-v2-1", "phrase": "ph1", "text": "Au bord de l'eau, la nuit s'avance",
+            "syllables": [
+              { "text": "Au", "measure": 1 }, { "text": "bord", "measure": 1 }, { "text": "de", "measure": 1 }, { "text": "l'eau", "measure": 1, "extend": true },
+              { "text": "la", "measure": 2 }, { "text": "nuit", "measure": 2 }, { "text": "s'a", "measure": 2, "syllabic": "begin" }, { "text": "vance", "measure": 2, "syllabic": "end" } ] },
+          { "id": "SA-v2-2", "phrase": "ph2", "text": "et les étoiles entrent en danse",
+            "syllables": [
+              { "text": "et", "measure": 3 }, { "text": "les", "measure": 3 }, { "text": "é", "measure": 3, "syllabic": "begin" }, { "text": "toi", "measure": 3, "syllabic": "middle" },
+              { "text": "les", "measure": 4, "syllabic": "end" }, { "text": "en", "measure": 4, "syllabic": "begin" }, { "text": "trent", "measure": 4, "syllabic": "end" }, { "text": "en", "measure": 4 },
+              { "text": "dan", "measure": 4, "syllabic": "begin" }, { "text": "se", "measure": 4, "syllabic": "end", "extend": true } ] },
+          { "id": "SA-v2-3", "phrase": "ph3", "text": "j'entends le vent dans les feuillages",
+            "syllables": [
+              { "text": "j'en", "measure": 5, "syllabic": "begin" }, { "text": "tends", "measure": 5, "syllabic": "end" }, { "text": "le", "measure": 5 }, { "text": "vent", "measure": 5 },
+              { "text": "dans", "measure": 6 }, { "text": "les", "measure": 6 }, { "text": "feuil", "measure": 6, "syllabic": "begin" }, { "text": "la", "measure": 6, "syllabic": "middle" }, { "text": "ges", "measure": 6, "syllabic": "end" } ] },
+          { "id": "SA-v2-4", "phrase": "ph4", "text": "qui porte au loin nos vieux messages",
+            "syllables": [
+              { "text": "qui", "measure": 7 }, { "text": "por", "measure": 7, "syllabic": "begin" }, { "text": "te", "measure": 7, "syllabic": "end" }, { "text": "au", "measure": 7 },
+              { "text": "loin", "measure": 7 }, { "text": "nos", "measure": 8 }, { "text": "vieux", "measure": 8 }, { "text": "mes", "measure": 8, "syllabic": "begin" },
+              { "text": "sa", "measure": 8, "syllabic": "middle" }, { "text": "ges", "measure": 8, "syllabic": "end", "extend": true } ] }
+        ]
+      },
+      {
+        "id": "S", "parts": ["S"], "verse": 1, "language": "fr",
+        "lines": [
+          { "id": "S-9", "phrase": "ph9", "text": "Et la lanterne brille au loin",
+            "syllables": [
+              { "text": "Et", "measure": 16 }, { "text": "la", "measure": 16 }, { "text": "lan", "measure": 16, "syllabic": "begin" }, { "text": "ter", "measure": 16, "syllabic": "middle" },
+              { "text": "ne", "measure": 17, "syllabic": "end" }, { "text": "bril", "measure": 17, "syllabic": "begin" }, { "text": "le", "measure": 17, "syllabic": "end" },
+              { "text": "au", "measure": 17 }, { "text": "loin", "measure": 17, "extend": true } ] },
+          { "id": "S-10", "phrase": "ph10", "text": "brille au loin",
+            "syllables": [
+              { "text": "bril", "measure": 18, "syllabic": "begin" }, { "text": "le", "measure": 18, "syllabic": "end" }, { "text": "au", "measure": 19 }, { "text": "loin", "measure": 19, "extend": true } ] }
+        ]
+      },
+      {
+        "id": "A", "parts": ["A"], "verse": 1, "language": "fr",
+        "lines": [
+          { "id": "A-9", "phrase": "ph9", "text": "La lanterne, la lanterne",
+            "syllables": [
+              { "text": "La", "measure": 16 }, { "text": "lan", "measure": 16, "syllabic": "begin" }, { "text": "ter", "measure": 16, "syllabic": "middle" }, { "text": "ne", "measure": 16, "syllabic": "end" },
+              { "text": "la", "measure": 17 }, { "text": "lan", "measure": 17, "syllabic": "begin" }, { "text": "ter", "measure": 17, "syllabic": "middle" }, { "text": "ne", "measure": 17, "syllabic": "end" } ] },
+          { "id": "A-10", "phrase": "ph10", "text": "brille au loin",
+            "syllables": [
+              { "text": "bril", "measure": 18, "syllabic": "begin" }, { "text": "le", "measure": 18, "syllabic": "end" }, { "text": "au", "measure": 19 }, { "text": "loin", "measure": 19, "extend": true } ] }
+        ]
+      },
+      {
+        "id": "TB", "parts": ["T", "B"], "verse": 1, "language": "fr",
+        "lines": [
+          { "id": "TB-1", "phrase": "ph1", "text": "Ouh", "vocalise": true, "syllables": [{ "text": "Ouh", "measure": 1, "extend": true }] },
+          { "id": "TB-3", "phrase": "ph3", "text": "Ah", "vocalise": true, "syllables": [{ "text": "Ah", "measure": 5, "extend": true }] },
+          { "id": "TB-5", "phrase": "ph5", "text": "Allume, allume ta lanterne",
+            "syllables": [
+              { "text": "Al", "measure": 9, "syllabic": "begin" }, { "text": "lu", "measure": 9, "syllabic": "middle" }, { "text": "me", "measure": 9, "syllabic": "end" },
+              { "text": "al", "measure": 9, "syllabic": "begin" }, { "text": "lu", "measure": 10, "syllabic": "middle" }, { "text": "me", "measure": 10, "syllabic": "end" },
+              { "text": "ta", "measure": 10 }, { "text": "lan", "measure": 10, "syllabic": "begin" }, { "text": "ter", "measure": 10, "syllabic": "middle" }, { "text": "ne", "measure": 10, "syllabic": "end" } ] },
+          { "id": "TB-6", "phrase": "ph6", "text": "la nuit n'est jamais si terne",
+            "syllables": [
+              { "text": "la", "measure": 11 }, { "text": "nuit", "measure": 11 }, { "text": "n'est", "measure": 11 }, { "text": "ja", "measure": 11, "syllabic": "begin" },
+              { "text": "mais", "measure": 12, "syllabic": "end" }, { "text": "si", "measure": 12 }, { "text": "ter", "measure": 12, "syllabic": "begin" }, { "text": "ne", "measure": 12, "syllabic": "end" } ] },
+          { "id": "TB-7", "phrase": "ph7", "text": "chante avec nous jusqu'au matin",
+            "syllables": [
+              { "text": "chan", "measure": 13, "syllabic": "begin" }, { "text": "te", "measure": 13, "syllabic": "end" }, { "text": "a", "measure": 13, "syllabic": "begin" },
+              { "text": "vec", "measure": 13, "syllabic": "end" }, { "text": "nous", "measure": 13 }, { "text": "jus", "measure": 14, "syllabic": "begin" },
+              { "text": "qu'au", "measure": 14, "syllabic": "end" }, { "text": "ma", "measure": 14, "syllabic": "begin" }, { "text": "tin", "measure": 14, "syllabic": "end", "extend": true } ] },
+          { "id": "TB-8", "phrase": "ph8", "text": "Ah", "vocalise": true, "syllables": [{ "text": "Ah", "measure": 15, "extend": true }] },
+          { "id": "TB-9", "phrase": "ph9", "text": "Et la lanterne brille au loin",
+            "syllables": [
+              { "text": "Et", "measure": 16 }, { "text": "la", "measure": 16 }, { "text": "lan", "measure": 16, "syllabic": "begin" }, { "text": "ter", "measure": 16, "syllabic": "middle" },
+              { "text": "ne", "measure": 17, "syllabic": "end" }, { "text": "bril", "measure": 17, "syllabic": "begin" }, { "text": "le", "measure": 17, "syllabic": "end" },
+              { "text": "au", "measure": 17 }, { "text": "loin", "measure": 17, "extend": true } ] },
+          { "id": "TB-10", "phrase": "ph10", "text": "Ouh", "vocalise": true, "syllables": [{ "text": "Ouh", "measure": 18, "extend": true }] }
+        ]
+      }
+    ]
+  },
+  "directions": [
+    { "type": "dynamic", "parts": ["T", "B"], "measure": 1, "beat": 1, "value": "p" },
+    { "type": "dynamic", "parts": ["S", "A"], "measure": 1, "beat": 1, "value": "mp" },
+    { "type": "dynamic", "measure": 9, "beat": 1, "value": "mf" },
+    { "type": "dynamic", "measure": 16, "beat": 1, "value": "f" },
+    { "type": "tempo-change", "measure": 19, "beat": 1, "text": "rall." }
+  ],
+  "annotations": [
+    { "type": "highlight", "color": "yellow", "page": 1, "firstMeasure": 1, "lastMeasure": 8, "parts": ["S", "A"], "target": "lyrics", "description": "Surligneur jaune sur les paroles des couplets (portée S A)." },
+    { "type": "handwriting", "color": "pencil", "page": 1, "firstMeasure": 9, "lastMeasure": 9, "target": "staff", "text": "doux !", "description": "Note au crayon « doux ! » au début du refrain." }
+  ],
+  "hints": {
+    "highlightedParts": ["S", "A"],
+    "suggestedPart": null,
+    "notes": "Les surlignages couvrent la portée S A : impossible de savoir si la choriste est soprano ou alto."
+  },
+  "confidence": {
+    "overall": 0.95,
+    "lyrics": 0.95,
+    "structure": 0.9,
+    "notes": null,
+    "issues": [
+      { "severity": "info", "message": "Chant inventé pour essayer l'application ; il n'a pas de notes." }
+    ]
+  }
+}

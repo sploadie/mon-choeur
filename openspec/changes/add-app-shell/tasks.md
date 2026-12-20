@@ -27,7 +27,8 @@
 
 - [ ] 5.1 Manifest, icons (180/192/512, maskable), `apple-mobile-web-app-*` meta, safe-area CSS; verify standalone display in the preview's manifest check
 - [ ] 5.2 Service worker (versioned cache-first shell, network-first index); verify offline reload works in the preview with network disabled
-- [ ] 5.3 Write `docs/deploy.md` (GitHub Pages setup, adding a song, installing on the iPhone) and a `release` script stamping the SW version; verify the documented steps on a test repo
+- [ ] 5.3 Add `scripts/build-site.mjs` (copies app files to `_site/`, stamps SW version + asset list) and `.github/workflows/ci.yml` (test + validate on every push/PR, deploy to Pages on `main`); verify the build locally and the workflow run on GitHub
+- [ ] 5.4 Write `docs/deploy.md` (how deploys happen, adding a song, installing on the iPhone); verify the steps against the live site
 
 ## Workflow follow-up
 
