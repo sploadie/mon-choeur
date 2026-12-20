@@ -37,5 +37,5 @@
 ## 6. Delivery
 
 - [ ] 6.1 Service worker precache list includes new files; verify the built site works offline in preview
-- [ ] 6.2 Push branch `feat/ma-partition`, CI green (no deploy from the branch); verify on GitHub
+- [x] 6.2 Push branch `feat/ma-partition`, CI green (no deploy from the branch); verify on GitHub
 - [ ] 6.3 Real-iPhone check (sound with silent switch, headphones latency, offline); record in `docs/qa-part.md`
