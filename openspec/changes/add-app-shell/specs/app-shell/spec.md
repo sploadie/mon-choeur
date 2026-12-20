@@ -25,7 +25,7 @@ next launch, without interrupting a game in progress and without losing progress
 
 ### Requirement: Song pathway screen
 Opening a song SHALL show its learning pathway: the three games (Lyrics, My part, Harmony)
-with their mastery, only Lyrics playable for now, the others marked "coming soon", and a
+with their mastery, the games available for that song playable, the others marked "coming soon", and a
 single highlighted "Continue" action that starts the most useful next activity.
 
 #### Scenario: Open a song in progress
