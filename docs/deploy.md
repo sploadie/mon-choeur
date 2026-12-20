@@ -24,7 +24,7 @@ from public repositories); tests still run on every push.
 
 ## Going live (one time)
 
-The repository starts private. To publish the app:
+Done on 2026-12-20; kept here in case it needs redoing (for example after a fork). To publish the app:
 
 1. Make the repository public: *Settings → General → Danger Zone → Change visibility*, or
    `gh repo edit sploadie/mon-choeur --visibility public --accept-visibility-change-consequences`.

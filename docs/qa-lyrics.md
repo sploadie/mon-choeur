@@ -25,6 +25,15 @@ Legend: ✅ checked, ⬜ still to check, 📱 needs the real iPhone.
 - ✅ Accessibility tree: target line announced "À apprendre", blanks "(mot manquant)", order slots "(à placer)", stars and level dots labelled
 - ✅ Built site: service worker caches 42 files; app and songs load with the server stopped
 
+## Checked on the live site (https://sploadie.github.io/mon-choeur/), 2026-12-20
+
+- ✅ First deploy from CI (`workflow_dispatch` on `main`): test, build and deploy jobs green
+- ✅ iPhone size (375 × 812): home, voice chooser, song screen, a full 7-exercise session, end screen
+- ✅ Manifest (`standalone`, start and scope `./`), icons, song files: all served with the right types
+- ✅ All 42 files the service worker pre-caches answer 200, so its install can succeed
+- ⬜ Service worker registration on the live site: the test browser refuses service workers on
+  every remote site (squoosh.app fails the same way), so this is left to the iPhone check below
+
 ## Still to check
 
 - 📱 Install from Safari (*Sur l'écran d'accueil*), icon and name, full screen, safe areas (notch, home bar)
