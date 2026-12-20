@@ -10,9 +10,9 @@
 
 ## 2. Timeline (pure)
 
-- [ ] 2.1 `js/music/pitch.js` (pitch ↔ MIDI ↔ Hz, scale steps in a key); verify tests
-- [ ] 2.2 `js/music/timeline.js`: performance order, durations, ties, pickups, tempo map, rit., fermatas; verify tests from the spec scenarios
-- [ ] 2.3 Syllables attached to notes; verify tests (beats, no beats, melisma)
+- [x] 2.1 `js/music/pitch.js` (pitch ↔ MIDI ↔ Hz, scale steps in a key); verify tests
+- [x] 2.2 `js/music/timeline.js`: performance order, durations, ties, pickups, tempo map, rit., fermatas; verify tests from the spec scenarios
+- [x] 2.3 Syllables attached to notes; verify tests (beats, no beats, melisma)
 
 ## 3. Player
 
