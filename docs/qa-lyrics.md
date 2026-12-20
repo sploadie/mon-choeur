@@ -14,7 +14,7 @@ Legend: ✅ checked, ⬜ still to check, 📱 needs the real iPhone.
 - ✅ Put in order: same 2-mistake hint
 - ✅ Stars: 0 mistakes = 3, 1 mistake = 2, more = 1; praise matches
 - ✅ First letters: prompt, "Montrer la phrase", three grades; "Pas encore" puts the line back to today (box 0)
-- ⬜ From memory screen (same component as First letters, not opened in the preview)
+- ✅ From memory: "…" prompt after the previous line, reveal, "Je savais" → level 5, review tomorrow, day counted for readiness
 - ✅ End screen: stars, French plurals, streak, mastery bar, "Encore une séance"
 - ✅ Hub: groups ("Couplet 1", "Couplet 2", "Refrain", "Coda"), level dots, "à revoir", vocalises muted
 - ✅ Second song (English, Tenor, vocalise lines): session plays, vocalises never asked
