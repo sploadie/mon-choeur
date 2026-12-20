@@ -36,6 +36,8 @@ git-ignored `private/` folder.
 - ✅ Tied note (example song, m19–20): ▼ moves both written halves to La♭, still one note of the same length
 - ✅ "Cette phrase est juste" on every phrase → "Toutes vos phrases sont vérifiées.", the hub notice disappears, exercises use the fixed notes
 - ✅ "Exporter le chant corrigé" hands the share sheet `le-verger-sous-la-neige.song.json` (49 KB) with the fixed note and `notesChecked: true`; the edited file passes the validator
+- ✅ Passages she doesn't sing (Verger m6 alto solo, "Et moi…" Alti): fixing opens on the alto, "Voix à corriger" offers Alto / Ténor / Basse; an alto fix leaves the soprano untouched, the alto plays in front, confirm and undo work per voice
+- ✅ Passages where several voices sing show the selector with her voice first ("Soprano (ma voix)"); moving to another passage goes back to her voice
 - ⬜ VoiceOver pass on a real iPhone (labels are set: note choices "Note 1, Plus grave", volumes "Volume : Alto")
 
 ## Still to check on the iPhone 📱

@@ -46,3 +46,4 @@
 - [x] 7.2 `app.saveSong` keeps an edited song as her copy; models rebuild after an edit
 - [x] 7.3 Player "Corriger les notes" mode: selectable picture, ◀ ▶ ▲ ▼, next doubtful note, undo, confirm, export; hub notice links to it
 - [x] 7.4 Verify in the browser at 375 px: fix a note on the Verger test song, tied note, undo, confirm all phrases, export; record in `docs/qa-part.md`
+- [x] 7.5 Fix any voice that sings the chosen passage (hers by default, selector when several, nobody-sings message); verify on the Verger alto-only passages

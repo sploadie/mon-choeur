@@ -481,6 +481,7 @@ details.fine summary { min-height: var(--tap); display: flex; align-items: cente
 .melody-svg .bar.doubt { stroke: var(--danger); stroke-width: 3; stroke-dasharray: 8 5; vector-effect: non-scaling-stroke; }
 .melody-svg .bar.sel { fill: var(--primary); stroke: var(--ink); stroke-width: 3; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
 .fix-toggle { display: grid; }
+.fix-voice { display: grid; gap: 0.35rem; margin-bottom: 0.6rem; }
 .fix-panel { display: grid; gap: 0.7rem; margin-top: 0.8rem; }
 .fix-info { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; font-weight: 600; }
 .fix-name { font-size: 1.3rem; }

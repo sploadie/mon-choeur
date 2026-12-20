@@ -57,16 +57,16 @@ function buildChoices(song, model) {
 export function partPlayerScreen({ id, fix: fixAtStart = false }) {
   const ctx = partSetup(id);
   if (!ctx) return null;
-  const { part, gs } = ctx;
+  const { part } = ctx;
   let { song, model } = ctx;
   let choices = buildChoices(song, model);
-  gs.checkedPhrases ??= [];
 
   const firstDoubtful = () => model.items.find((i) => i.doubtful) ?? model.items[0];
   const choiceOf = (key) => choices.find((c) => c.key === key) ?? choices[0];
   const startKey = fixAtStart ? firstDoubtful()?.id : (choices[1] ?? choices[0]).key;
   const settings = { key: startKey ?? 'all', speed: 0.8, loop: false, mix: 'focus', custom: {} };
-  const fix = { on: fixAtStart && model.items.length > 0, index: 0, undo: [] };
+  // The voice being fixed: hers by default, or another voice on passages she doesn't sing.
+  const fix = { on: fixAtStart && model.items.length > 0, index: 0, undo: [], part };
   let playing = false;
 
   const display = h('div.player-display');
@@ -104,7 +104,9 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       return;
     }
     const c = choiceOf(settings.key);
-    const voices = mixVoices(model, settings.mix, settings.custom)
+    // While fixing another voice, that voice is the one in front.
+    const front = fix.on && currentItem() ? fixModel() : model;
+    const voices = mixVoices(front, settings.mix, settings.custom)
       .map((v) => ({ ...v, timbre: v.mine ? TIMBRES.mine : TIMBRES.other }));
     const handle = audio.play({ perf: model.perf, startQ: c.startQ, endQ: c.endQ, voices, speed: settings.speed, loop: settings.loop, onTick });
     if (!handle) return;
@@ -135,7 +137,23 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
 
   // --- Fixing notes -----------------------------------------------------------------
 
-  const currentItem = () => choiceOf(settings.key).item;
+  const modelFor = (pid) => getPartModel(song, pid);
+  const fixModel = () => modelFor(fix.part);
+  const itemFor = (pid, key) => modelFor(pid).items.find((i) => i.id === key) ?? null;
+  /** Voices that sing this passage, hers first. */
+  const singers = (key) => [part, ...model.perf.partIds.filter((p) => p !== part)].filter((p) => itemFor(p, key));
+  const checkedOf = (pid) => {
+    const st = gameState(app.progress, id, pid, 'part');
+    st.checkedPhrases ??= [];
+    return st;
+  };
+  const currentItem = () => (fix.on ? itemFor(fix.part, settings.key) : choiceOf(settings.key).item);
+
+  /** Keep the chosen voice if it sings here, else hers, else the first voice that does. */
+  function chooseFixPart() {
+    const who = singers(settings.key);
+    if (!who.includes(fix.part)) fix.part = who[0] ?? part;
+  }
 
   async function playNote(midi) {
     if (playing) stop();
@@ -151,7 +169,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
     renderAll();
   }
 
-  const remember = () => fix.undo.push({ song, checked: [...gs.checkedPhrases] });
+  const remember = () => fix.undo.push({ song, part: fix.part, checked: [...checkedOf(fix.part).checkedPhrases] });
 
   async function move(delta) {
     const item = currentItem();
@@ -161,7 +179,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
     if (midi < LOWEST || midi > HIGHEST) return;
     remember();
     playNote(midi);
-    await commit(setNotePitch(song, part, note.refs, midi, model.fifths));
+    await commit(setNotePitch(song, fix.part, note.refs, midi, model.fifths));
   }
 
   function selectNote(i, { sound = true } = {}) {
@@ -175,7 +193,8 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
   /** The next note to check after the selected one, across phrases (wrapping around). */
   function nextDoubt() {
     const targets = [];
-    for (const it of model.items) {
+    const fm = fixModel();
+    for (const it of fm.items) {
       if (!it.doubtful) continue;
       const own = it.notes.map((n, k) => (n.doubtful ? k : -1)).filter((k) => k >= 0);
       for (const k of own.length ? own : [0]) targets.push({ key: it.id, index: k });
@@ -184,7 +203,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       toast(t('fix.noDoubt'), 'success');
       return;
     }
-    const order = model.items.map((i) => i.id);
+    const order = fm.items.map((i) => i.id);
     const here = order.indexOf(settings.key);
     const after = targets.find((x) => order.indexOf(x.key) > here || (x.key === settings.key && x.index > fix.index));
     const target = after ?? targets[0];
@@ -198,9 +217,10 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
     const item = currentItem();
     if (!item) return;
     remember();
-    let next = confirmMeasures(song, part, itemMeasures(item));
-    if (!gs.checkedPhrases.includes(item.id)) gs.checkedPhrases.push(item.id);
-    if (model.items.every((i) => gs.checkedPhrases.includes(i.id))) next = setPartChecked(next, part, true);
+    const st = checkedOf(fix.part);
+    let next = confirmMeasures(song, fix.part, itemMeasures(item));
+    if (!st.checkedPhrases.includes(item.id)) st.checkedPhrases.push(item.id);
+    if (fixModel().items.every((i) => st.checkedPhrases.includes(i.id))) next = setPartChecked(next, fix.part, true);
     app.save();
     await commit(next);
     toast(t('fix.confirmed'), 'success');
@@ -209,7 +229,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
   async function undo() {
     const last = fix.undo.pop();
     if (!last) return;
-    gs.checkedPhrases = last.checked;
+    checkedOf(last.part).checkedPhrases = last.checked;
     app.save();
     await commit(last.song);
     toast(t('fix.undone'));
@@ -227,9 +247,12 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       b.addEventListener('click', onClick);
       return b;
     };
-    const confirmed = gs.checkedPhrases.includes(item.id) && !item.doubtful;
-    const total = model.items.length;
-    const done = model.items.filter((i) => gs.checkedPhrases.includes(i.id)).length;
+    const fm = fixModel();
+    const checked = checkedOf(fix.part).checkedPhrases;
+    const confirmed = checked.includes(item.id) && !item.doubtful;
+    const total = fm.items.length;
+    const done = fm.items.filter((i) => checked.includes(i.id)).length;
+    const voiceName = partName(song, fix.part);
     return h('div.fix-panel',
       h('p.fix-info', { 'aria-live': 'polite' },
         h('span', t('fix.note', { i: fix.index + 1, n: item.notes.length })),
@@ -247,7 +270,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       confirmed
         ? h('p.ready', '✓ ', t('fix.isConfirmed'))
         : button(t('fix.confirm'), { variant: 'success', icon: icons.check, onClick: confirmPhrase }),
-      h('p.muted.small', done === total ? t('fix.allChecked') : t('fix.progress', { n: done, total })),
+      h('p.muted.small', done === total ? t('fix.allChecked', { part: voiceName }) : t('fix.progress', { part: voiceName, n: done, total })),
       h('p.muted.small', t('fix.limit')),
       button(t('fix.export'), { variant: 'ghost', onClick: exportSong }));
   }
@@ -257,16 +280,34 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
   function renderDisplay() {
     melody = null;
     const c = choiceOf(settings.key);
-    if (c.item) {
-      const fixing = fix.on;
-      if (fixing) fix.index = Math.min(fix.index, c.item.notes.length - 1);
-      melody = melodyView(c.item, fixing ? { onSelect: (i) => selectNote(i), showDoubt: true } : {});
-      if (fixing) melody.select(fix.index);
+    if (fix.on && c.key !== 'all') {
+      chooseFixPart();
+      const item = itemFor(fix.part, c.key);
+      if (!item) {
+        replace(display, h('p.muted', t('part.measures', { n: c.measures[1] - c.measures[0] + 1, a: c.measures[0], b: c.measures[1] })), notice(t('fix.nobody')));
+        return;
+      }
+      const who = singers(c.key);
+      fix.index = Math.min(fix.index, item.notes.length - 1);
+      melody = melodyView(item, { onSelect: (i) => selectNote(i), showDoubt: true });
+      melody.select(fix.index);
       replace(display,
-        h('p.muted.small', measuresLabel(c.item)),
-        fixing ? h('p.small', t('fix.hint')) : null,
+        h('p.muted.small', measuresLabel(item)),
+        who.length > 1 || fix.part !== part
+          ? h('div.fix-voice', h('span.field-label', t('fix.voice')),
+            segmented(t('fix.voice'), who.map((p) => [p, p === part ? `${partName(song, p)} (${t('part.mine')})` : partName(song, p)]), fix.part, (v) => {
+              fix.part = v;
+              fix.index = 0;
+              if (playing) stop();
+              renderAll();
+            }))
+          : null,
+        h('p.small', t('fix.hint')),
         melody.node,
-        fixing ? fixPanel(c.item) : null);
+        fixPanel(item));
+    } else if (c.item) {
+      melody = melodyView(c.item);
+      replace(display, h('p.muted.small', measuresLabel(c.item)), melody.node);
     } else if (c.key === 'all') {
       lines = model.items.map((it) => ({ it, el: h('li.player-line', it.vocalise ? `(${it.text}…)` : it.text) }));
       replace(display, h('ol.player-lines', lines.map((l) => l.el)));
@@ -281,9 +322,10 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
         variant: fix.on ? 'secondary' : 'ghost',
         onClick: () => {
           fix.on = !fix.on;
-          if (fix.on && !currentItem()) {
+          if (fix.on && settings.key === 'all') {
             settings.key = firstDoubtful().id;
             select.value = settings.key;
+            fix.part = part;
           }
           fix.index = 0;
           if (playing) stop();
@@ -303,7 +345,8 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
   select.addEventListener('change', () => {
     settings.key = select.value;
     fix.index = 0;
-    if (fix.on && !currentItem()) fix.on = false;
+    fix.part = part; // a new passage starts on her voice when she sings it
+    if (fix.on && settings.key === 'all') fix.on = false;
     renderAll();
     restartIfPlaying();
   });

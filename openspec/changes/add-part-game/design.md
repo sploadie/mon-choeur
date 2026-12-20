@@ -173,6 +173,11 @@ Reading notes from a photo will make mistakes, mostly in pitch (a line too high 
   the imported file) and is part of her backup. "Annuler" restores the previous version, as many
   times as there were changes on this screen. "Exporter le chant corrigé" shares the JSON file
   (iPhone share sheet, or a download elsewhere) so the fix can be passed on.
+- Any voice can be fixed, not only hers: a wrong alto note sounds wrong in the player too, and
+  some passages are sung only by other voices. The voice being fixed is hers by default; on a
+  passage she doesn't sing it is the first voice that sings there, and a voice selector appears
+  when several do. That voice is put in front while playing. Confirmed phrases are kept per
+  voice. A passage nobody sings (piano only) says so.
 - Rhythm is not editable: changing a length must keep the measure full, which needs a harder
   screen. A wrong rhythm is reported to whoever imports the song.
 

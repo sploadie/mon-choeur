@@ -119,6 +119,15 @@ file. Changes SHALL be saved on the device, included in her backup, and used by 
 - **THEN** the phrase is no longer marked "notes à vérifier", and once every phrase of her part
   is confirmed the unchecked-notes notice disappears
 
+#### Scenario: Fix a passage she doesn't sing
+- **WHEN** she chooses a passage where only the altos sing and opens "Corriger les notes"
+- **THEN** the alto notes are shown, in front when playing, and can be fixed and confirmed like
+  hers
+
+#### Scenario: Choose which voice to fix
+- **WHEN** several voices sing the chosen passage
+- **THEN** a voice selector lets her fix any of them, her own voice selected first
+
 #### Scenario: Undo
 - **WHEN** she presses "Annuler" after two changes
 - **THEN** the last change is reverted, and a second press reverts the first
