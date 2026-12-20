@@ -99,6 +99,25 @@ test('word choices are never equivalent to the answer', () => {
   }
 });
 
+test('elided words: only the core word is asked, never duplicated by a distractor', () => {
+  const pool = tokenize("l'eau eau d'eau soir nuit barques");
+  for (let seed = 0; seed < 30; seed++) {
+    const choices = wordChoices(tokenize("l'eau,")[0], pool, makeRng(seed), 'fr');
+    assert.ok(!choices.some((c) => normalizeLetters(c) === 'eau'), String(choices));
+  }
+  const m = buildModel(demoSong(), 'S');
+  for (let seed = 0; seed < 30; seed++) {
+    const ex = createExercise(m, { type: 'missing', lineId: 'SA-1' }, seed);
+    for (const q of ex.questions) {
+      if (q.blank === 3) {
+        assert.equal(q.prefix, "l'");
+        assert.equal(q.answer, 'eau');
+      }
+      assert.ok(q.choices.every((c) => !c.includes("'")), String(q.choices));
+    }
+  }
+});
+
 test('word choices fall back to a word list when the song is tiny', () => {
   const choices = wordChoices(tokenize('soleil')[0], tokenize('soleil soleil'), makeRng(1), 'fr');
   assert.equal(choices.length, 2);

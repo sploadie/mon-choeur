@@ -132,3 +132,20 @@ test('library: parseSongFile', () => {
   assert.equal(parseSongFile(JSON.stringify(demoSong())).id, 'la-lanterne-du-lac');
   assert.throws(() => parseSongFile('\u0089PNG...'), (e) => e.code === 'not-a-song');
 });
+
+test('French strings: plurals and variables', async () => {
+  const { t, tList } = await import('../js/i18n/index.js');
+  assert.equal(t('end.stars', { n: 1 }), '1 étoile gagnée');
+  assert.equal(t('end.stars', { n: 0 }), '0 étoile gagnée');
+  assert.equal(t('end.stars', { n: 15 }), '15 étoiles gagnées');
+  assert.equal(t('missing.key'), 'missing.key');
+  assert.ok(tList('praise.3').length > 1);
+  const fr = (await import('../js/i18n/fr.js')).default;
+  for (const [key, value] of Object.entries(fr)) {
+    const forms = Array.isArray(value) ? value : typeof value === 'object' ? [value.one, value.other] : [value];
+    for (const f of forms) {
+      assert.equal(typeof f, 'string', key);
+      assert.ok(!/\(s\)/.test(f), `${key} uses (s)`);
+    }
+  }
+});

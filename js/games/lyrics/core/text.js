@@ -66,9 +66,18 @@ export function initials(text) {
   }).join(' ');
 }
 
-/** Display form of a word for an answer button: no edge punctuation. */
+/** Elided article/pronoun in front of a word ("l'", "qu'", "jusqu'"), or ''. */
+export function elisionPrefix(token) {
+  return token.bare.match(ELISION)?.[0] ?? '';
+}
+
+/**
+ * Display form of a word for an answer button: no edge punctuation and no elided prefix
+ * ("l'eau" -> "eau"), so the apostrophe never gives the answer away.
+ */
 export function choiceLabel(token) {
-  return token.bare;
+  const rest = token.bare.slice(elisionPrefix(token).length);
+  return rest || token.bare;
 }
 
 /** Same case style as the model word (capitalised or not). */

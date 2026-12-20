@@ -1,7 +1,7 @@
 // Exercise generators: (model, spec, seed) -> plain data. No DOM; deterministic per seed.
 
 import { makeRng, shuffle, shuffleChanged } from './rng.js';
-import { isContentWord, initials, choiceLabel } from './text.js';
+import { isContentWord, initials, choiceLabel, elisionPrefix } from './text.js';
 import { wordPool, wordChoices, nextLineChoices } from './distractors.js';
 import { nextSungIndex } from './script.js';
 
@@ -67,8 +67,10 @@ export function createExercise(model, spec, seed) {
         prev: previousContext(model, line),
         words: line.words.map((w) => w.display),
         questions: blanks.map((b) => {
-          const answer = choiceLabel(line.words[b]);
-          return { blank: b, answer, choices: shuffle([answer, ...wordChoices(line.words[b], pool, rng, lang)], rng) };
+          const word = line.words[b];
+          const answer = choiceLabel(word);
+          const prefix = answer === word.bare ? '' : elisionPrefix(word);
+          return { blank: b, prefix, answer, choices: shuffle([answer, ...wordChoices(word, pool, rng, lang)], rng) };
         }),
       };
     }

@@ -1,6 +1,6 @@
 // Wrong answers that are plausible but never equivalent to the right one.
 
-import { isContentWord, coreWord, matchCase, choiceLabel, tokenize } from './text.js';
+import { isContentWord, coreWord, matchCase, choiceLabel, tokenize, normalizeLetters } from './text.js';
 import { shuffle } from './rng.js';
 import { nextSungIndex } from './script.js';
 
@@ -24,11 +24,13 @@ export function wordPool(song) {
  * similar length preferred.
  */
 export function wordChoices(answer, pool, rng, lang, count = 2) {
-  const seen = new Set([answer.norm]);
+  const key = (t) => normalizeLetters(choiceLabel(t));
+  const seen = new Set([key(answer)]);
   const candidates = [];
   for (const t of shuffle(pool, rng)) {
-    if (seen.has(t.norm)) continue;
-    seen.add(t.norm);
+    const k = key(t);
+    if (!k || seen.has(k)) continue;
+    seen.add(k);
     candidates.push(t);
   }
   const answerIsContent = isContentWord(answer, lang);
@@ -45,7 +47,7 @@ export function wordChoices(answer, pool, rng, lang, count = 2) {
   const fallback = FALLBACK_WORDS[lang?.slice(0, 2)] ?? FALLBACK_WORDS.fr;
   for (const w of shuffle(fallback, rng)) {
     if (labels.length >= count) break;
-    const norm = w.normalize('NFC').toLocaleLowerCase('fr');
+    const norm = normalizeLetters(w);
     if (!seen.has(norm)) {
       seen.add(norm);
       labels.push(matchCase(w, answer.bare));

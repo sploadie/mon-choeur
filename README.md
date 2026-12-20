@@ -19,3 +19,8 @@ lyrics first, then her part's notes, then singing with the other voices.
 Format reference: `.claude/skills/choir-sheet-import/reference/FORMAT.md`.
 Validate: `node .claude/skills/choir-sheet-import/scripts/validate-song.mjs songs/*.song.json`.
 Tests: `node --test .claude/skills/choir-sheet-import/scripts/validate-song.test.mjs`.
+
+## Deploying
+
+Pushes to `main` are tested and published to GitHub Pages: see [docs/deploy.md](docs/deploy.md).
+QA status of the lyrics game: [docs/qa-lyrics.md](docs/qa-lyrics.md).

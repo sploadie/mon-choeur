@@ -36,14 +36,23 @@ SHALL NOT be the target of any question.
 - **WHEN** the alto only sings "ouh" in a phrase
 - **THEN** that phrase is shown in context and marked as needing no memorisation
 
-### Requirement: Exercise ladder per phrase
-Each phrase SHALL offer, in order of difficulty: Discover, Missing word, Build the line, First
-letters, From memory. Passing an exercise SHALL unlock the next level for that phrase;
-earlier levels remain replayable.
+### Requirement: Lines are the learning items
+The unit the singer learns SHALL be a lyric line: one phrase of her part sung with one verse's
+words. A phrase sung with verse 1 words and again with verse 2 words SHALL be two items; a
+phrase sung twice with the same words SHALL be one item.
+
+#### Scenario: Two verses on the same music
+- **WHEN** measures 1–8 are sung with verse 1 then with verse 2
+- **THEN** each phrase of 1–8 gives two items, one per verse, grouped as "Couplet 1" and "Couplet 2"
+
+### Requirement: Exercise ladder per line
+Each line SHALL offer, in order of difficulty: Discover, Missing word, Build the line, First
+letters, From memory. Passing an exercise SHALL unlock the next level for that line;
+earlier levels remain replayable. Lines too short for an exercise SHALL skip it.
 
 #### Scenario: Level unlocked
-- **WHEN** the singer completes Missing word for phrase 2 with at least two stars
-- **THEN** Build the line becomes available for phrase 2
+- **WHEN** the singer completes Missing word for line 2 with at least two stars
+- **THEN** Build the line becomes available for line 2
 
 ### Requirement: Missing-word choices
 A missing-word question SHALL hide one content word of the target line and offer exactly
@@ -55,10 +64,15 @@ similar length.
 - **WHEN** the hidden word is "door"
 - **THEN** the two other choices are different words from the song, not "Door" or "door,"
 
+#### Scenario: Elided word
+- **WHEN** the hidden word is "l'eau"
+- **THEN** "l'" stays visible before the blank and the choices are "eau" and two words without an apostrophe
+
 ### Requirement: Build the line by tapping
 Build the line SHALL show the line's words shuffled as large buttons (at most 8 words per
 round; longer lines are split into halves), the singer taps them in order, and a wrong tap
-SHALL shake the button and leave her answer unchanged.
+SHALL shake the button and leave her answer unchanged. After two wrong taps in a row the right
+button SHALL be highlighted with a short hint (the same applies to "Put the lines in order").
 
 #### Scenario: Long line
 - **WHEN** the target line has 12 words
@@ -70,11 +84,11 @@ line with three self-grades: "I knew it", "Almost", "Not yet". No typing SHALL b
 
 #### Scenario: Not yet
 - **WHEN** the singer answers "Not yet"
-- **THEN** the phrase is scheduled again within the same session and its level is not lowered below Build the line
+- **THEN** the line is scheduled again within the same session and its level is not lowered below Build the line
 
 ### Requirement: Section and whole-song order exercises
 The game SHALL offer "What comes next?" (choose the next line among three) and "Put the lines
-in order" (tap lines in sequence, max 6) per section, and a whole-song chain following the
+in order" (tap lines in sequence, max 5) per section, and a whole-song chain following the
 roadmap. Distractors SHALL prefer confusable lines (same first word, other verse, line after a
 repeat).
 
@@ -91,18 +105,18 @@ state or a timer by default, and SHALL end with an encouraging message and the s
 - **THEN** she still completes it, earns 1 star and sees an encouraging message
 
 ### Requirement: Mastery and spaced review
-Each phrase SHALL have a mastery value (0–100) from its highest passed level and recent
+Each line SHALL have a mastery value (0–100) from its highest passed level and recent
 self-grades, and a next-review date that grows after successes (1, 3, 7, 14, 30 days) and
 resets to the same day after "Not yet". Section and song mastery SHALL be averages over
-phrases that need memorisation.
+lines that need memorisation.
 
 #### Scenario: Review comes back
-- **WHEN** a phrase mastered 3 days ago reaches its review date
+- **WHEN** a line mastered 3 days ago reaches its review date
 - **THEN** it is included in the next practice session
 
 ### Requirement: Daily practice session
 "Continue" SHALL start a session of about 10 exercises: due reviews first, then the next
-unfinished phrase, ending with one order exercise on the section just practised. The session
+unfinished line, ending with one order exercise on the section just practised. The session
 SHALL be resumable if the app is closed.
 
 #### Scenario: Closed mid-session
@@ -110,9 +124,9 @@ SHALL be resumable if the app is closed.
 - **THEN** "Continue" resumes at exercise 5 with the 4 results kept
 
 ### Requirement: Rehearsal readiness
-A song SHALL show "Ready for rehearsal" when every memorisable phrase has passed From memory
+A song SHALL show "Ready for rehearsal" when every memorisable line has passed From memory
 with "I knew it" on two different days and the whole-song chain is completed.
 
 #### Scenario: Badge earned
-- **WHEN** the last phrase gets its second-day "I knew it" and the chain is done
+- **WHEN** the last line gets its second-day "I knew it" and the chain is done
 - **THEN** the song card shows the readiness badge
