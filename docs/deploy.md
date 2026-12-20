@@ -30,8 +30,8 @@ The repository starts private. To publish the app:
    `gh repo edit sploadie/mon-choeur --visibility public --accept-visibility-change-consequences`.
 2. Turn on Pages from Actions: *Settings → Pages → Source: GitHub Actions*, or
    `gh api -X POST repos/sploadie/mon-choeur/pages -f build_type=workflow`.
-3. Re-run the latest workflow (*Actions → CI → Re-run all jobs*, or `gh run rerun --failed`
-   / push any commit). The app appears at the address above within a minute or two.
+3. Start a deploy: *Actions → CI → Run workflow* on `main`, or `gh workflow run ci.yml`
+   (or push any commit). The app appears at the address above within a minute or two.
 
 ## How the phone picks up a new version
 
