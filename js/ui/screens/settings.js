@@ -94,17 +94,24 @@ export function settingsScreen() {
       },
     }, h('span.segment-sample', { style: { fontSize: `${s * 1.1}rem` } }, 'Aa'), h('span', t(`settings.text.${s}`)))));
 
-  const demoToggle = h('label.toggle',
-    h('input', {
-      type: 'checkbox',
-      checked: !!app.progress.settings.showDemo,
-      onChange: async (e) => {
-        app.progress.settings.showDemo = e.target.checked;
-        app.save();
-        await app.reloadLibrary();
-      },
-    }),
-    h('span', t('settings.demo')));
+  // With no other song the demo is always listed (the home screen is never empty),
+  // so the switch is shown on and locked, with the reason under it.
+  const demoOnly = !(app.library?.entries ?? []).some((e) => e.origin !== 'demo');
+  const demoToggle = h('div',
+    h('label.toggle',
+      h('input', {
+        type: 'checkbox',
+        checked: demoOnly || !!app.progress.settings.showDemo,
+        disabled: demoOnly,
+        'aria-describedby': demoOnly ? 'demo-help' : null,
+        onChange: async (e) => {
+          app.progress.settings.showDemo = e.target.checked;
+          app.save();
+          await app.reloadLibrary();
+        },
+      }),
+      h('span', t('settings.demo'))),
+    demoOnly ? h('p.muted.small', { id: 'demo-help' }, t('settings.demo.only')) : null);
 
   const standalone = window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone;
 

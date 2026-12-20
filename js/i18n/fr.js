@@ -145,6 +145,7 @@ export default {
   'settings.about': 'À propos',
   'settings.version': 'Version {v}',
   'settings.demo': 'Afficher le chant d’exemple',
+  'settings.demo.only': 'Il reste affiché tant que vous n’avez pas ajouté d’autre chant.',
   'settings.update': 'Chercher une mise à jour',
   'settings.update.done': 'L’application est à jour.',
   'settings.install': 'Astuce : dans Safari, touchez « Partager » puis « Sur l’écran d’accueil » pour installer l’application.',
