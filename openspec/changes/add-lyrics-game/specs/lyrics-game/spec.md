@@ -1,0 +1,118 @@
+# Spec Delta
+
+## Purpose
+
+Helps the singer memorise the lyrics of her own part, in the order she sings them, through
+short, forgiving exercises driven entirely by the song file.
+
+## ADDED Requirements
+
+### Requirement: Lyrics of the chosen part in sung order
+The game SHALL build its content from the song file only: the lines of every lyric track that
+includes the chosen part, ordered by the roadmap, taking each step's verse. Lines for one
+phrase from several tracks of the part SHALL be merged in measure order.
+
+#### Scenario: Refrain sung twice with two verses
+- **WHEN** the roadmap has steps (26–45, verse 1) then (26–37, verse 2)
+- **THEN** the sung sequence is the verse 1 lines of 26–45 followed by the verse 2 lines of 26–37
+
+#### Scenario: Shared staff then own staff
+- **WHEN** the alto sings on an "A" staff in phrase 1 and on an "S A" staff in phrase 3
+- **THEN** both lines are part of the alto's lyrics
+
+### Requirement: Graceful fallback without roadmap
+If the roadmap is absent or empty, the game SHALL use phrase order once, and SHALL tell the
+singer the order may be incomplete when `roadmap.complete` is false.
+
+#### Scenario: Incomplete song
+- **WHEN** the song file says the source is incomplete
+- **THEN** the song screen shows "Only part of this song has been imported" and the game still works
+
+### Requirement: Vocalises shown, not quizzed
+Lines flagged `vocalise` SHALL appear in reading exercises as context (e.g. "(ouh…)") and
+SHALL NOT be the target of any question.
+
+#### Scenario: Vocalise phrase
+- **WHEN** the alto only sings "ouh" in a phrase
+- **THEN** that phrase is shown in context and marked as needing no memorisation
+
+### Requirement: Exercise ladder per phrase
+Each phrase SHALL offer, in order of difficulty: Discover, Missing word, Build the line, First
+letters, From memory. Passing an exercise SHALL unlock the next level for that phrase;
+earlier levels remain replayable.
+
+#### Scenario: Level unlocked
+- **WHEN** the singer completes Missing word for phrase 2 with at least two stars
+- **THEN** Build the line becomes available for phrase 2
+
+### Requirement: Missing-word choices
+A missing-word question SHALL hide one content word of the target line and offer exactly
+three tappable answers: the correct word and two distractors taken from the same song,
+different from the answer when compared ignoring case and punctuation, preferring words of
+similar length.
+
+#### Scenario: Distractor quality
+- **WHEN** the hidden word is "door"
+- **THEN** the two other choices are different words from the song, not "Door" or "door,"
+
+### Requirement: Build the line by tapping
+Build the line SHALL show the line's words shuffled as large buttons (at most 8 words per
+round; longer lines are split into halves), the singer taps them in order, and a wrong tap
+SHALL shake the button and leave her answer unchanged.
+
+#### Scenario: Long line
+- **WHEN** the target line has 12 words
+- **THEN** the exercise is played as two rounds of 6 words
+
+### Requirement: Self-graded recall
+First letters and From memory SHALL show a prompt, a large "Show me" button, then the full
+line with three self-grades: "I knew it", "Almost", "Not yet". No typing SHALL be required.
+
+#### Scenario: Not yet
+- **WHEN** the singer answers "Not yet"
+- **THEN** the phrase is scheduled again within the same session and its level is not lowered below Build the line
+
+### Requirement: Section and whole-song order exercises
+The game SHALL offer "What comes next?" (choose the next line among three) and "Put the lines
+in order" (tap lines in sequence, max 6) per section, and a whole-song chain following the
+roadmap. Distractors SHALL prefer confusable lines (same first word, other verse, line after a
+repeat).
+
+#### Scenario: Repeat trap
+- **WHEN** the next line differs between the first and second pass of a repeat
+- **THEN** "What comes next?" on the second pass offers the first-pass line as a distractor
+
+### Requirement: Scoring without pressure
+Each exercise SHALL award 1–3 stars from mistakes and hints used, SHALL never show a fail
+state or a timer by default, and SHALL end with an encouraging message and the stars earned.
+
+#### Scenario: Several mistakes
+- **WHEN** the singer makes 3 mistakes in a missing-word round
+- **THEN** she still completes it, earns 1 star and sees an encouraging message
+
+### Requirement: Mastery and spaced review
+Each phrase SHALL have a mastery value (0–100) from its highest passed level and recent
+self-grades, and a next-review date that grows after successes (1, 3, 7, 14, 30 days) and
+resets to the same day after "Not yet". Section and song mastery SHALL be averages over
+phrases that need memorisation.
+
+#### Scenario: Review comes back
+- **WHEN** a phrase mastered 3 days ago reaches its review date
+- **THEN** it is included in the next practice session
+
+### Requirement: Daily practice session
+"Continue" SHALL start a session of about 10 exercises: due reviews first, then the next
+unfinished phrase, ending with one order exercise on the section just practised. The session
+SHALL be resumable if the app is closed.
+
+#### Scenario: Closed mid-session
+- **WHEN** the singer closes the app after 4 exercises and reopens it
+- **THEN** "Continue" resumes at exercise 5 with the 4 results kept
+
+### Requirement: Rehearsal readiness
+A song SHALL show "Ready for rehearsal" when every memorisable phrase has passed From memory
+with "I knew it" on two different days and the whole-song chain is completed.
+
+#### Scenario: Badge earned
+- **WHEN** the last phrase gets its second-day "I knew it" and the chain is done
+- **THEN** the song card shows the readiness badge

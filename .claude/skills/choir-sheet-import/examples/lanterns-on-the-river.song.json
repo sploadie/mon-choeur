@@ -1,0 +1,385 @@
+{
+  "format": "choir-song",
+  "formatVersion": "1.0",
+  "id": "lanterns-on-the-river",
+  "meta": {
+    "title": "Lanterns on the River",
+    "subtitle": "Example song (invented, for testing)",
+    "composer": null,
+    "lyricist": null,
+    "arranger": null,
+    "publisher": null,
+    "copyright": null,
+    "languages": ["en"],
+    "notes": "Invented song that mirrors a real choir sheet: S / A / T B staves, then merged S A staff, chord symbols, repeat with a '2nd time: to Coda', highlighter and handwriting."
+  },
+  "source": {
+    "pages": [
+      { "index": 1, "file": "example-page-1.jpg", "printedPageNumber": "1", "firstMeasure": 1, "lastMeasure": 8, "quality": "good", "notes": "Photo of a page in a plastic sleeve, slightly skewed." }
+    ],
+    "complete": false,
+    "missing": "The page with the Coda was not provided; nothing after measure 8 is known.",
+    "transcription": { "agent": "example", "date": "2026-12-20", "skill": "choir-sheet-import", "skillVersion": "1.0" }
+  },
+  "parts": [
+    { "id": "S", "name": "Soprano", "kind": "voice", "printedLabel": "S" },
+    { "id": "A", "name": "Alto", "kind": "voice", "printedLabel": "A" },
+    { "id": "T", "name": "Tenor", "kind": "voice", "printedLabel": "T" },
+    { "id": "B", "name": "Bass", "kind": "voice", "printedLabel": "B" }
+  ],
+  "attributes": {
+    "key": { "fifths": 4, "mode": "major", "tonic": "E" },
+    "time": { "beats": 4, "beatType": 4 },
+    "tempo": { "bpm": null, "text": null }
+  },
+  "layout": {
+    "systems": [
+      {
+        "id": "sys1", "page": 1, "firstMeasure": 1, "lastMeasure": 4,
+        "staves": [
+          { "label": "S", "clef": "treble", "parts": ["S"] },
+          { "label": "A", "clef": "treble", "parts": ["A"] },
+          { "label": "T B", "clef": "bass", "parts": ["T", "B"] }
+        ]
+      },
+      {
+        "id": "sys2", "page": 1, "firstMeasure": 5, "lastMeasure": 8,
+        "staves": [
+          { "label": "S A", "clef": "treble", "parts": ["S", "A"] },
+          { "label": "T B", "clef": "bass", "parts": ["T", "B"] }
+        ]
+      }
+    ]
+  },
+  "measures": [
+    { "number": 1, "system": "sys1", "chords": [{ "beat": 1, "symbol": "E" }], "barline": { "start": "repeat-start" }, "text": ["REFRAIN"] },
+    { "number": 2, "system": "sys1", "chords": [{ "beat": 1, "symbol": "C#m" }] },
+    { "number": 3, "system": "sys1", "chords": [{ "beat": 1, "symbol": "B" }] },
+    { "number": 4, "system": "sys1", "chords": [{ "beat": 1, "symbol": "E" }] },
+    { "number": 5, "system": "sys2", "chords": [{ "beat": 1, "symbol": "A" }] },
+    { "number": 6, "system": "sys2", "chords": [{ "beat": 1, "symbol": "C#m" }] },
+    { "number": 7, "system": "sys2", "chords": [{ "beat": 1, "symbol": "B" }] },
+    {
+      "number": 8, "system": "sys2", "chords": [{ "beat": 1, "symbol": "E" }],
+      "barline": { "end": "repeat-end" },
+      "navigation": [{ "type": "to-coda", "text": "2nd time: to Coda", "passes": [2], "position": "end" }]
+    }
+  ],
+  "sections": [
+    { "id": "refrain", "label": "Refrain", "type": "refrain", "firstMeasure": 1, "lastMeasure": 8 }
+  ],
+  "phrases": [
+    { "id": "ph1", "section": "refrain", "label": "Light the lanterns…", "firstMeasure": 1, "lastMeasure": 2 },
+    { "id": "ph2", "section": "refrain", "label": "Let them carry…", "firstMeasure": 3, "lastMeasure": 4 },
+    { "id": "ph3", "section": "refrain", "label": "Every song…", "firstMeasure": 5, "lastMeasure": 6 },
+    { "id": "ph4", "section": "refrain", "label": "Comes back home…", "firstMeasure": 7, "lastMeasure": 8 }
+  ],
+  "roadmap": {
+    "complete": false,
+    "notes": "Refrain is sung twice; after the 2nd time it jumps to the Coda, which is on a page not provided.",
+    "steps": [
+      { "firstMeasure": 1, "lastMeasure": 8, "pass": 1, "verse": 1 },
+      { "firstMeasure": 1, "lastMeasure": 8, "pass": 2, "verse": 1 }
+    ]
+  },
+  "lyrics": {
+    "tracks": [
+      {
+        "id": "S", "parts": ["S"], "verse": 1, "language": "en",
+        "lines": [
+          {
+            "id": "S-1", "phrase": "ph1", "text": "Light the lanterns on the river",
+            "syllables": [
+              { "text": "Light", "measure": 1, "beat": 1 },
+              { "text": "the", "measure": 1, "beat": 2 },
+              { "text": "lan", "measure": 1, "beat": 3, "syllabic": "begin" },
+              { "text": "terns", "measure": 1, "beat": 4, "syllabic": "end" },
+              { "text": "on", "measure": 2, "beat": 1 },
+              { "text": "the", "measure": 2, "beat": 2 },
+              { "text": "ri", "measure": 2, "beat": 3, "syllabic": "begin" },
+              { "text": "ver", "measure": 2, "beat": 4, "syllabic": "end" }
+            ]
+          },
+          {
+            "id": "S-2", "phrase": "ph2", "text": "let them carry what we sing",
+            "syllables": [
+              { "text": "let", "measure": 3, "beat": 1 },
+              { "text": "them", "measure": 3, "beat": 2 },
+              { "text": "car", "measure": 3, "beat": 3, "syllabic": "begin" },
+              { "text": "ry", "measure": 3, "beat": 4, "syllabic": "end" },
+              { "text": "what", "measure": 4, "beat": 1 },
+              { "text": "we", "measure": 4, "beat": 2 },
+              { "text": "sing", "measure": 4, "beat": 3, "extend": true }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A", "parts": ["A"], "verse": 1, "language": "en",
+        "lines": [
+          {
+            "id": "A-1", "phrase": "ph1", "text": "Light the lanterns on the river",
+            "syllables": [
+              { "text": "Light", "measure": 1, "beat": 1 },
+              { "text": "the", "measure": 1, "beat": 2 },
+              { "text": "lan", "measure": 1, "beat": 3, "syllabic": "begin" },
+              { "text": "terns", "measure": 1, "beat": 4, "syllabic": "end" },
+              { "text": "on", "measure": 2, "beat": 1 },
+              { "text": "the", "measure": 2, "beat": 2 },
+              { "text": "ri", "measure": 2, "beat": 3, "syllabic": "begin" },
+              { "text": "ver", "measure": 2, "beat": 4, "syllabic": "end" }
+            ]
+          },
+          {
+            "id": "A-2", "phrase": "ph2", "text": "let them carry what we sing",
+            "syllables": [
+              { "text": "let", "measure": 3, "beat": 1 },
+              { "text": "them", "measure": 3, "beat": 2 },
+              { "text": "car", "measure": 3, "beat": 3, "syllabic": "begin" },
+              { "text": "ry", "measure": 3, "beat": 4, "syllabic": "end" },
+              { "text": "what", "measure": 4, "beat": 1 },
+              { "text": "we", "measure": 4, "beat": 2 },
+              { "text": "sing", "measure": 4, "beat": 3, "extend": true }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "SA", "parts": ["S", "A"], "verse": 1, "language": "en",
+        "lines": [
+          {
+            "id": "SA-3", "phrase": "ph3", "text": "every song we gave the water",
+            "syllables": [
+              { "text": "ev", "measure": 5, "beat": 1, "syllabic": "begin" },
+              { "text": "ery", "measure": 5, "beat": 2, "syllabic": "end" },
+              { "text": "song", "measure": 5, "beat": 3 },
+              { "text": "we", "measure": 5, "beat": 4 },
+              { "text": "gave", "measure": 6, "beat": 1 },
+              { "text": "the", "measure": 6, "beat": 2 },
+              { "text": "wa", "measure": 6, "beat": 3, "syllabic": "begin" },
+              { "text": "ter", "measure": 6, "beat": 4, "syllabic": "end" }
+            ]
+          },
+          {
+            "id": "SA-4", "phrase": "ph4", "text": "comes back home again in spring",
+            "syllables": [
+              { "text": "comes", "measure": 7, "beat": 1 },
+              { "text": "back", "measure": 7, "beat": 2 },
+              { "text": "home", "measure": 7, "beat": 3 },
+              { "text": "a", "measure": 7, "beat": 4, "syllabic": "begin" },
+              { "text": "gain", "measure": 7, "beat": 4.5, "syllabic": "end" },
+              { "text": "in", "measure": 8, "beat": 1 },
+              { "text": "spring", "measure": 8, "beat": 2, "extend": true }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TB", "parts": ["T", "B"], "verse": 1, "language": "en",
+        "lines": [
+          {
+            "id": "TB-1", "phrase": "ph1", "text": "Light the lanterns on the river",
+            "syllables": [
+              { "text": "Light", "measure": 1, "beat": 1 },
+              { "text": "the", "measure": 1, "beat": 2 },
+              { "text": "lan", "measure": 1, "beat": 3, "syllabic": "begin" },
+              { "text": "terns", "measure": 1, "beat": 4, "syllabic": "end" },
+              { "text": "on", "measure": 2, "beat": 1 },
+              { "text": "the", "measure": 2, "beat": 2 },
+              { "text": "ri", "measure": 2, "beat": 3, "syllabic": "begin" },
+              { "text": "ver", "measure": 2, "beat": 4, "syllabic": "end" }
+            ]
+          },
+          {
+            "id": "TB-2", "phrase": "ph2", "text": "let them carry what we sing",
+            "syllables": [
+              { "text": "let", "measure": 3, "beat": 1 },
+              { "text": "them", "measure": 3, "beat": 2 },
+              { "text": "car", "measure": 3, "beat": 3, "syllabic": "begin" },
+              { "text": "ry", "measure": 3, "beat": 4, "syllabic": "end" },
+              { "text": "what", "measure": 4, "beat": 1 },
+              { "text": "we", "measure": 4, "beat": 2 },
+              { "text": "sing", "measure": 4, "beat": 3, "extend": true }
+            ]
+          },
+          {
+            "id": "TB-3", "phrase": "ph3", "text": "Ooh", "vocalise": true,
+            "syllables": [{ "text": "Ooh", "measure": 5, "beat": 1, "extend": true }]
+          },
+          {
+            "id": "TB-4", "phrase": "ph4", "text": "Ah", "vocalise": true,
+            "syllables": [{ "text": "Ah", "measure": 7, "beat": 1, "extend": true }]
+          }
+        ]
+      }
+    ]
+  },
+  "music": {
+    "S": [
+      { "measure": 1, "events": [
+        { "type": "note", "pitch": "B4", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "quarter" },
+        { "type": "note", "pitch": "C#5", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "quarter" } ] },
+      { "measure": 2, "events": [
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "eighth" },
+        { "type": "rest", "duration": "eighth" } ] },
+      { "measure": 3, "events": [
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "quarter" } ] },
+      { "measure": 4, "events": [
+        { "type": "note", "pitch": "B4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "half" } ] },
+      { "measure": 5, "events": [
+        { "type": "note", "pitch": "C#5", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "quarter" } ] },
+      { "measure": 6, "events": [
+        { "type": "note", "pitch": "C#5", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" } ] },
+      { "measure": 7, "events": [
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "eighth" },
+        { "type": "note", "pitch": "C#5", "duration": "eighth" } ] },
+      { "measure": 8, "events": [
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "B4", "duration": "half" },
+        { "type": "rest", "duration": "quarter" } ] }
+    ],
+    "A": [
+      { "measure": 1, "events": [
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" } ] },
+      { "measure": 2, "events": [
+        { "type": "note", "pitch": "E4", "duration": "quarter" },
+        { "type": "note", "pitch": "E4", "duration": "quarter" },
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "E4", "duration": "eighth" },
+        { "type": "rest", "duration": "eighth" } ] },
+      { "measure": 3, "events": [
+        { "type": "note", "pitch": "D#4", "duration": "quarter" },
+        { "type": "note", "pitch": "E4", "duration": "quarter" },
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" } ] },
+      { "measure": 4, "events": [
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "E4", "duration": "half" } ] },
+      { "measure": 5, "events": [
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" } ] },
+      { "measure": 6, "events": [
+        { "type": "note", "pitch": "A4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "quarter" },
+        { "type": "note", "pitch": "F#4", "duration": "quarter", "confidence": 0.6, "uncertain": "Note head partly covered by highlighter; read as F#4." },
+        { "type": "note", "pitch": "E4", "duration": "quarter" } ] },
+      { "measure": 7, "events": [
+        { "type": "note", "pitch": "D#4", "duration": "quarter" },
+        { "type": "note", "pitch": "E4", "duration": "quarter" },
+        { "type": "note", "pitch": "F#4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "eighth" },
+        { "type": "note", "pitch": "A4", "duration": "eighth" } ] },
+      { "measure": 8, "events": [
+        { "type": "note", "pitch": "E4", "duration": "quarter" },
+        { "type": "note", "pitch": "G#4", "duration": "half" },
+        { "type": "rest", "duration": "quarter" } ] }
+    ],
+    "T": [
+      { "measure": 1, "events": [
+        { "type": "note", "pitch": "G#3", "duration": "quarter" },
+        { "type": "note", "pitch": "G#3", "duration": "quarter" },
+        { "type": "note", "pitch": "A3", "duration": "quarter" },
+        { "type": "note", "pitch": "G#3", "duration": "quarter" } ] },
+      { "measure": 2, "events": [
+        { "type": "note", "pitch": "G#3", "duration": "quarter" },
+        { "type": "note", "pitch": "G#3", "duration": "quarter" },
+        { "type": "note", "pitch": "A3", "duration": "quarter" },
+        { "type": "note", "pitch": "G#3", "duration": "eighth" },
+        { "type": "rest", "duration": "eighth" } ] },
+      { "measure": 3, "events": [
+        { "type": "note", "pitch": "F#3", "duration": "quarter" },
+        { "type": "note", "pitch": "B3", "duration": "quarter" },
+        { "type": "note", "pitch": "B3", "duration": "quarter" },
+        { "type": "note", "pitch": "B3", "duration": "quarter" } ] },
+      { "measure": 4, "events": [
+        { "type": "note", "pitch": "B3", "duration": "quarter" },
+        { "type": "note", "pitch": "B3", "duration": "quarter" },
+        { "type": "note", "pitch": "B3", "duration": "half" } ] },
+      { "measure": 5, "events": [{ "type": "note", "pitch": "A3", "duration": "whole", "slur": "start" }] },
+      { "measure": 6, "events": [{ "type": "note", "pitch": "G#3", "duration": "whole", "slur": "stop" }] },
+      { "measure": 7, "events": [{ "type": "note", "pitch": "F#3", "duration": "whole", "slur": "start" }] },
+      { "measure": 8, "events": [
+        { "type": "note", "pitch": "G#3", "duration": "half", "slur": "stop" },
+        { "type": "rest", "duration": "half" } ] }
+    ],
+    "B": [
+      { "measure": 1, "events": [
+        { "type": "note", "pitch": "E3", "duration": "quarter" },
+        { "type": "note", "pitch": "E3", "duration": "quarter" },
+        { "type": "note", "pitch": "E3", "duration": "quarter" },
+        { "type": "note", "pitch": "E3", "duration": "quarter" } ] },
+      { "measure": 2, "events": [
+        { "type": "note", "pitch": "C#3", "duration": "quarter" },
+        { "type": "note", "pitch": "C#3", "duration": "quarter" },
+        { "type": "note", "pitch": "C#3", "duration": "quarter" },
+        { "type": "note", "pitch": "C#3", "duration": "eighth" },
+        { "type": "rest", "duration": "eighth" } ] },
+      { "measure": 3, "events": [
+        { "type": "note", "pitch": "B2", "duration": "quarter" },
+        { "type": "note", "pitch": "B2", "duration": "quarter" },
+        { "type": "note", "pitch": "D#3", "duration": "quarter" },
+        { "type": "note", "pitch": "B2", "duration": "quarter" } ] },
+      { "measure": 4, "events": [
+        { "type": "note", "pitch": "E3", "duration": "quarter" },
+        { "type": "note", "pitch": "E3", "duration": "quarter" },
+        { "type": "note", "pitch": "E3", "duration": "half" } ] },
+      { "measure": 5, "events": [{ "type": "note", "pitch": "A2", "duration": "whole", "slur": "start" }] },
+      { "measure": 6, "events": [{ "type": "note", "pitch": "C#3", "duration": "whole", "slur": "stop" }] },
+      { "measure": 7, "events": [{ "type": "note", "pitch": "B2", "duration": "whole", "slur": "start" }] },
+      { "measure": 8, "events": [
+        { "type": "note", "pitch": "E3", "duration": "half", "slur": "stop" },
+        { "type": "rest", "duration": "half" } ] }
+    ]
+  },
+  "directions": [
+    { "type": "dynamic", "parts": ["A", "T", "B"], "measure": 1, "beat": 1, "value": "p" },
+    { "type": "crescendo", "parts": ["A"], "measure": 1, "beat": 1, "endMeasure": 1, "endBeat": 4 },
+    { "type": "dynamic", "parts": ["S", "A", "T", "B"], "measure": 5, "beat": 1, "value": "mf" }
+  ],
+  "annotations": [
+    { "type": "highlight", "color": "yellow", "page": 1, "firstMeasure": 1, "lastMeasure": 4, "parts": ["S"], "target": "lyrics", "description": "Yellow highlighter over the soprano lyrics." },
+    { "type": "highlight", "color": "yellow", "page": 1, "firstMeasure": 5, "lastMeasure": 8, "parts": ["S", "A"], "target": "lyrics", "description": "Yellow highlighter over the shared S A lyrics." },
+    { "type": "handwriting", "color": "pencil", "page": 1, "firstMeasure": 4, "lastMeasure": 4, "parts": ["S"], "target": "notes", "text": "breathe", "description": "Pencil note 'breathe' above beat 4 of measure 4." },
+    { "type": "other", "color": "pink", "page": 1, "firstMeasure": 5, "lastMeasure": 8, "target": "margin", "text": null, "description": "Illegible pink vertical scribble in the right margin." }
+  ],
+  "hints": {
+    "highlightedParts": ["S"],
+    "suggestedPart": "S",
+    "notes": "Highlights follow the soprano line on every system, so the singer is probably a soprano."
+  },
+  "confidence": {
+    "overall": 0.85,
+    "lyrics": 0.95,
+    "structure": 0.85,
+    "notes": 0.7,
+    "issues": [
+      { "severity": "warning", "page": 1, "measure": 8, "message": "The Coda is not on the provided page; the roadmap stops after the second pass." },
+      { "severity": "info", "page": 1, "measure": 6, "parts": ["A"], "message": "Alto note on beat 3 partly covered by highlighter; read as F#4." }
+    ]
+  }
+}

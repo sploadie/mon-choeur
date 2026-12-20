@@ -1,0 +1,452 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "choir-song-1.0.schema.json",
+  "title": "Choir song (choir-song format 1.0)",
+  "description": "A choir song transcribed from printed sheet music. See FORMAT.md for meaning and conventions. Only these keywords are used: $ref, type, enum, const, required, properties, additionalProperties, items, pattern, minimum, maximum, minItems, minLength.",
+  "type": "object",
+  "required": ["format", "formatVersion", "id", "meta", "source", "parts", "measures", "phrases", "roadmap", "lyrics", "confidence"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "format": { "const": "choir-song" },
+    "formatVersion": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+$" },
+    "id": { "$ref": "#/$defs/slug" },
+    "meta": { "$ref": "#/$defs/meta" },
+    "source": { "$ref": "#/$defs/source" },
+    "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/part" } },
+    "attributes": { "$ref": "#/$defs/attributes" },
+    "layout": { "$ref": "#/$defs/layout" },
+    "measures": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/measure" } },
+    "sections": { "type": "array", "items": { "$ref": "#/$defs/section" } },
+    "phrases": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/phrase" } },
+    "roadmap": { "$ref": "#/$defs/roadmap" },
+    "lyrics": { "$ref": "#/$defs/lyrics" },
+    "music": {
+      "type": "object",
+      "description": "Note events per part id. Optional; any part may be missing.",
+      "additionalProperties": { "type": "array", "items": { "$ref": "#/$defs/partMeasure" } }
+    },
+    "directions": { "type": "array", "items": { "$ref": "#/$defs/direction" } },
+    "annotations": { "type": "array", "items": { "$ref": "#/$defs/annotation" } },
+    "hints": { "$ref": "#/$defs/hints" },
+    "confidence": { "$ref": "#/$defs/confidenceSummary" }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "localId": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_-]*$" },
+    "partId": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+    "measureNumber": { "type": "integer", "minimum": 0 },
+    "beat": { "type": "number", "minimum": 1 },
+    "score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "nullableString": { "type": ["string", "null"] },
+    "pitch": { "type": "string", "pattern": "^[A-G](##|#|bb|b|n)?[0-8]$" },
+
+    "meta": {
+      "type": "object",
+      "required": ["title"],
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "subtitle": { "$ref": "#/$defs/nullableString" },
+        "composer": { "$ref": "#/$defs/nullableString" },
+        "lyricist": { "$ref": "#/$defs/nullableString" },
+        "arranger": { "$ref": "#/$defs/nullableString" },
+        "publisher": { "$ref": "#/$defs/nullableString" },
+        "copyright": { "$ref": "#/$defs/nullableString" },
+        "languages": { "type": "array", "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" } },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+
+    "source": {
+      "type": "object",
+      "required": ["pages", "complete"],
+      "additionalProperties": false,
+      "properties": {
+        "pages": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/sourcePage" } },
+        "complete": { "type": "boolean" },
+        "missing": { "$ref": "#/$defs/nullableString" },
+        "transcription": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "agent": { "$ref": "#/$defs/nullableString" },
+            "date": { "type": ["string", "null"], "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+            "skill": { "$ref": "#/$defs/nullableString" },
+            "skillVersion": { "$ref": "#/$defs/nullableString" }
+          }
+        }
+      }
+    },
+    "sourcePage": {
+      "type": "object",
+      "required": ["index"],
+      "additionalProperties": false,
+      "properties": {
+        "index": { "type": "integer", "minimum": 1 },
+        "file": { "$ref": "#/$defs/nullableString" },
+        "printedPageNumber": { "$ref": "#/$defs/nullableString" },
+        "firstMeasure": { "$ref": "#/$defs/measureNumber" },
+        "lastMeasure": { "$ref": "#/$defs/measureNumber" },
+        "quality": { "enum": ["good", "fair", "poor"] },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+
+    "part": {
+      "type": "object",
+      "required": ["id", "name", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/partId" },
+        "name": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["voice", "instrument"] },
+        "printedLabel": { "$ref": "#/$defs/nullableString" },
+        "range": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": { "low": { "$ref": "#/$defs/pitch" }, "high": { "$ref": "#/$defs/pitch" } }
+        }
+      }
+    },
+
+    "key": {
+      "type": "object",
+      "required": ["fifths"],
+      "additionalProperties": false,
+      "properties": {
+        "fifths": { "type": "integer", "minimum": -7, "maximum": 7 },
+        "mode": { "enum": ["major", "minor", null] },
+        "tonic": { "type": ["string", "null"], "pattern": "^[A-G](#|b)?$" }
+      }
+    },
+    "time": {
+      "type": "object",
+      "required": ["beats", "beatType"],
+      "additionalProperties": false,
+      "properties": {
+        "beats": { "type": "integer", "minimum": 1 },
+        "beatType": { "enum": [1, 2, 4, 8, 16] },
+        "symbol": { "enum": ["common", "cut", null] }
+      }
+    },
+    "tempo": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "bpm": { "type": ["number", "null"], "minimum": 1 },
+        "beatUnit": { "enum": ["half", "quarter", "dotted-quarter", "eighth", null] },
+        "text": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": { "$ref": "#/$defs/key" },
+        "time": { "$ref": "#/$defs/time" },
+        "tempo": { "$ref": "#/$defs/tempo" }
+      }
+    },
+
+    "layout": {
+      "type": "object",
+      "required": ["systems"],
+      "additionalProperties": false,
+      "properties": { "systems": { "type": "array", "items": { "$ref": "#/$defs/system" } } }
+    },
+    "system": {
+      "type": "object",
+      "required": ["id", "page", "firstMeasure", "lastMeasure", "staves"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "page": { "type": "integer", "minimum": 1 },
+        "firstMeasure": { "$ref": "#/$defs/measureNumber" },
+        "lastMeasure": { "$ref": "#/$defs/measureNumber" },
+        "staves": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["parts"],
+            "additionalProperties": false,
+            "properties": {
+              "label": { "$ref": "#/$defs/nullableString" },
+              "clef": { "enum": ["treble", "treble-8vb", "bass", "alto", "tenor", "percussion", null] },
+              "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/partId" } }
+            }
+          }
+        }
+      }
+    },
+
+    "measure": {
+      "type": "object",
+      "required": ["number"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "$ref": "#/$defs/measureNumber" },
+        "system": { "$ref": "#/$defs/localId" },
+        "pickup": { "type": "boolean" },
+        "key": { "$ref": "#/$defs/key" },
+        "time": { "$ref": "#/$defs/time" },
+        "tempo": { "$ref": "#/$defs/tempo" },
+        "chords": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["symbol"],
+            "additionalProperties": false,
+            "properties": {
+              "beat": { "$ref": "#/$defs/beat" },
+              "symbol": { "type": "string", "minLength": 1 },
+              "uncertain": { "type": "string" }
+            }
+          }
+        },
+        "barline": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "start": { "enum": ["repeat-start", "double", null] },
+            "end": { "enum": ["regular", "double", "final", "repeat-end", "dashed", null] },
+            "repeatTimes": { "type": "integer", "minimum": 2 }
+          }
+        },
+        "ending": {
+          "type": "object",
+          "required": ["numbers"],
+          "additionalProperties": false,
+          "properties": {
+            "numbers": { "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 1 } },
+            "text": { "$ref": "#/$defs/nullableString" }
+          }
+        },
+        "rehearsal": { "$ref": "#/$defs/nullableString" },
+        "text": { "type": "array", "items": { "type": "string" } },
+        "navigation": { "type": "array", "items": { "$ref": "#/$defs/navigation" } },
+        "uncertain": { "type": "string" }
+      }
+    },
+    "navigation": {
+      "type": "object",
+      "required": ["type"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["segno", "coda", "to-coda", "da-capo", "dal-segno", "fine", "other"] },
+        "text": { "$ref": "#/$defs/nullableString" },
+        "passes": { "type": "array", "items": { "type": "integer", "minimum": 1 } },
+        "position": { "enum": ["start", "end"] }
+      }
+    },
+
+    "section": {
+      "type": "object",
+      "required": ["id", "type", "firstMeasure", "lastMeasure"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "label": { "$ref": "#/$defs/nullableString" },
+        "type": { "enum": ["intro", "verse", "pre-chorus", "refrain", "bridge", "interlude", "coda", "outro", "other"] },
+        "firstMeasure": { "$ref": "#/$defs/measureNumber" },
+        "lastMeasure": { "$ref": "#/$defs/measureNumber" }
+      }
+    },
+    "phrase": {
+      "type": "object",
+      "required": ["id", "firstMeasure", "lastMeasure"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "section": { "$ref": "#/$defs/localId" },
+        "label": { "$ref": "#/$defs/nullableString" },
+        "firstMeasure": { "$ref": "#/$defs/measureNumber" },
+        "lastMeasure": { "$ref": "#/$defs/measureNumber" }
+      }
+    },
+    "roadmap": {
+      "type": "object",
+      "required": ["complete", "steps"],
+      "additionalProperties": false,
+      "properties": {
+        "complete": { "type": "boolean" },
+        "notes": { "$ref": "#/$defs/nullableString" },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["firstMeasure", "lastMeasure"],
+            "additionalProperties": false,
+            "properties": {
+              "firstMeasure": { "$ref": "#/$defs/measureNumber" },
+              "lastMeasure": { "$ref": "#/$defs/measureNumber" },
+              "pass": { "type": "integer", "minimum": 1 },
+              "verse": { "type": "integer", "minimum": 1 },
+              "uncertain": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+
+    "lyrics": {
+      "type": "object",
+      "required": ["tracks"],
+      "additionalProperties": false,
+      "properties": { "tracks": { "type": "array", "items": { "$ref": "#/$defs/lyricTrack" } } }
+    },
+    "lyricTrack": {
+      "type": "object",
+      "required": ["id", "parts", "lines"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "parts": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/partId" } },
+        "verse": { "type": "integer", "minimum": 1 },
+        "language": { "type": "string" },
+        "lines": { "type": "array", "items": { "$ref": "#/$defs/lyricLine" } }
+      }
+    },
+    "lyricLine": {
+      "type": "object",
+      "required": ["id", "phrase", "text", "syllables"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/localId" },
+        "phrase": { "$ref": "#/$defs/localId" },
+        "text": { "type": "string", "minLength": 1 },
+        "vocalise": { "type": "boolean" },
+        "confidence": { "$ref": "#/$defs/score" },
+        "uncertain": { "type": "string" },
+        "syllables": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/syllable" } }
+      }
+    },
+    "syllable": {
+      "type": "object",
+      "required": ["text", "measure"],
+      "additionalProperties": false,
+      "properties": {
+        "text": { "type": "string", "minLength": 1 },
+        "measure": { "$ref": "#/$defs/measureNumber" },
+        "beat": { "$ref": "#/$defs/beat" },
+        "syllabic": { "enum": ["single", "begin", "middle", "end"] },
+        "extend": { "type": "boolean" },
+        "uncertain": { "type": "string" }
+      }
+    },
+
+    "partMeasure": {
+      "type": "object",
+      "required": ["measure", "events"],
+      "additionalProperties": false,
+      "properties": {
+        "measure": { "$ref": "#/$defs/measureNumber" },
+        "events": { "type": "array", "items": { "$ref": "#/$defs/event" } },
+        "uncertain": { "type": "string" }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": ["type", "duration"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["note", "rest"] },
+        "pitch": { "$ref": "#/$defs/pitch" },
+        "duration": { "enum": ["whole", "half", "quarter", "eighth", "16th", "32nd"] },
+        "dots": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "tuplet": {
+          "type": "object",
+          "required": ["actual", "normal"],
+          "additionalProperties": false,
+          "properties": {
+            "actual": { "type": "integer", "minimum": 2 },
+            "normal": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "tie": { "enum": ["start", "stop", "continue"] },
+        "slur": { "enum": ["start", "stop", "continue"] },
+        "grace": { "type": "boolean" },
+        "fermata": { "type": "boolean" },
+        "articulations": {
+          "type": "array",
+          "items": { "enum": ["staccato", "accent", "tenuto", "marcato", "staccatissimo", "breath"] }
+        },
+        "measureRest": { "type": "boolean" },
+        "confidence": { "$ref": "#/$defs/score" },
+        "uncertain": { "type": "string" }
+      }
+    },
+
+    "direction": {
+      "type": "object",
+      "required": ["type", "measure"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["dynamic", "crescendo", "diminuendo", "tempo-change", "expression", "breath", "other"] },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/partId" } },
+        "measure": { "$ref": "#/$defs/measureNumber" },
+        "beat": { "$ref": "#/$defs/beat" },
+        "endMeasure": { "$ref": "#/$defs/measureNumber" },
+        "endBeat": { "$ref": "#/$defs/beat" },
+        "value": { "$ref": "#/$defs/nullableString" },
+        "text": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+
+    "annotation": {
+      "type": "object",
+      "required": ["type", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "type": { "enum": ["highlight", "handwriting", "circle", "underline", "arrow", "symbol", "other"] },
+        "color": { "$ref": "#/$defs/nullableString" },
+        "page": { "type": "integer", "minimum": 1 },
+        "firstMeasure": { "$ref": "#/$defs/measureNumber" },
+        "lastMeasure": { "$ref": "#/$defs/measureNumber" },
+        "parts": { "type": "array", "items": { "$ref": "#/$defs/partId" } },
+        "target": { "enum": ["lyrics", "notes", "staff", "margin", "title", "other"] },
+        "text": { "$ref": "#/$defs/nullableString" },
+        "description": { "type": "string", "minLength": 1 }
+      }
+    },
+
+    "hints": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "highlightedParts": { "type": "array", "items": { "$ref": "#/$defs/partId" } },
+        "suggestedPart": { "type": ["string", "null"], "pattern": "^[A-Za-z][A-Za-z0-9]*$" },
+        "notes": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+
+    "confidenceSummary": {
+      "type": "object",
+      "required": ["overall", "issues"],
+      "additionalProperties": false,
+      "properties": {
+        "overall": { "$ref": "#/$defs/score" },
+        "lyrics": { "$ref": "#/$defs/score" },
+        "structure": { "$ref": "#/$defs/score" },
+        "notes": { "$ref": "#/$defs/score" },
+        "issues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["severity", "message"],
+            "additionalProperties": false,
+            "properties": {
+              "severity": { "enum": ["info", "warning", "error"] },
+              "page": { "type": "integer", "minimum": 1 },
+              "measure": { "$ref": "#/$defs/measureNumber" },
+              "parts": { "type": "array", "items": { "$ref": "#/$defs/partId" } },
+              "message": { "type": "string", "minLength": 1 }
+            }
+          }
+        }
+      }
+    }
+  }
+}
