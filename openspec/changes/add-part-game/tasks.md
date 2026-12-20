@@ -21,10 +21,10 @@
 
 ## 4. Game core (pure)
 
-- [ ] 4.1 Extract the ladder/mastery rules into a shared factory; verify all lyrics tests still pass
-- [ ] 4.2 `js/games/part/core/model.js`: items (phrases), clips, doubtful phrases; verify tests on both fixtures
-- [ ] 4.3 Exercise generators (first-note choices, altered version, rhythm scoring with latency compensation); verify deterministic tests
-- [ ] 4.4 Session composition for the part game; verify tests (due first, cap, retry)
+- [x] 4.1 Extract the ladder/mastery rules into a shared factory; verify all lyrics tests still pass
+- [x] 4.2 `js/games/part/core/model.js`: items (phrases), clips, doubtful phrases; verify tests on both fixtures
+- [x] 4.3 Exercise generators (first-note choices, altered version, rhythm scoring with latency compensation); verify deterministic tests
+- [x] 4.4 Session composition for the part game; verify tests (due first, cap, retry)
 
 ## 5. UI
 
