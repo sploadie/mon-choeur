@@ -1,0 +1,1423 @@
+{
+  "format": "choir-song",
+  "formatVersion": "1.1",
+  "id": "le-verger-sous-la-neige",
+  "meta": {
+    "title": "Le Verger sous la neige",
+    "subtitle": "Chant de test (inventé)",
+    "composer": null,
+    "lyricist": null,
+    "arranger": null,
+    "publisher": null,
+    "copyright": null,
+    "languages": [
+      "fr"
+    ],
+    "notes": "Inventé pour tester « Ma partition » : reprend la structure des pages réelles sans leur contenu."
+  },
+  "source": {
+    "pages": [
+      { "index": 1, "file": null, "printedPageNumber": "1", "firstMeasure": 1, "lastMeasure": 13, "quality": "good", "notes": null },
+      { "index": 2, "file": null, "printedPageNumber": "2", "firstMeasure": 14, "lastMeasure": 19, "quality": "fair", "notes": "Surligneur jaune sur la ligne des sopranos." }
+    ],
+    "complete": true,
+    "missing": null,
+    "transcription": { "agent": "test fixture", "date": "2026-12-20", "skill": "choir-sheet-import", "skillVersion": "1.0" }
+  },
+  "parts": [
+    {
+      "id": "S",
+      "name": "Soprano",
+      "kind": "voice",
+      "printedLabel": "S",
+      "range": { "low": "C4", "high": "Eb5" }
+    },
+    {
+      "id": "A",
+      "name": "Alto",
+      "kind": "voice",
+      "printedLabel": "A",
+      "range": { "low": "C4", "high": "Bb4" }
+    },
+    {
+      "id": "T",
+      "name": "Ténor",
+      "kind": "voice",
+      "printedLabel": "T",
+      "range": { "low": "Eb3", "high": "D4" }
+    },
+    {
+      "id": "B",
+      "name": "Basse",
+      "kind": "voice",
+      "printedLabel": "B",
+      "range": { "low": "Eb2", "high": "C3" }
+    },
+    { "id": "Pno", "name": "Piano", "kind": "instrument", "printedLabel": "Pno" }
+  ],
+  "attributes": {
+    "key": { "fifths": -3, "mode": "minor", "tonic": "C" },
+    "time": { "beats": 3, "beatType": 4 },
+    "tempo": { "bpm": 100, "beatUnit": "quarter", "text": "♩ = 100" }
+  },
+  "layout": {
+    "systems": [
+      {
+        "id": "sys1",
+        "page": 1,
+        "firstMeasure": 1,
+        "lastMeasure": 5,
+        "staves": [
+          {
+            "label": "Pno",
+            "clef": "treble",
+            "parts": [
+              "Pno"
+            ]
+          },
+          {
+            "label": "S A",
+            "clef": "treble",
+            "parts": [
+              "S",
+              "A"
+            ]
+          },
+          {
+            "label": "T B",
+            "clef": "bass",
+            "parts": [
+              "T",
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sys2",
+        "page": 1,
+        "firstMeasure": 6,
+        "lastMeasure": 9,
+        "staves": [
+          {
+            "label": "A",
+            "clef": "treble",
+            "parts": [
+              "S",
+              "A"
+            ]
+          },
+          {
+            "label": "T B",
+            "clef": "bass",
+            "parts": [
+              "T",
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sys3",
+        "page": 1,
+        "firstMeasure": 10,
+        "lastMeasure": 11,
+        "staves": [
+          {
+            "label": "U",
+            "clef": "treble",
+            "parts": [
+              "S",
+              "A",
+              "T",
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sys4",
+        "page": 1,
+        "firstMeasure": 12,
+        "lastMeasure": 13,
+        "staves": [
+          {
+            "label": "S A",
+            "clef": "treble",
+            "parts": [
+              "S",
+              "A"
+            ]
+          },
+          {
+            "label": "T B",
+            "clef": "bass",
+            "parts": [
+              "T",
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sys5",
+        "page": 2,
+        "firstMeasure": 14,
+        "lastMeasure": 17,
+        "staves": [
+          {
+            "label": "S",
+            "clef": "treble",
+            "parts": [
+              "S"
+            ]
+          },
+          {
+            "label": "A",
+            "clef": "treble",
+            "parts": [
+              "A"
+            ]
+          },
+          {
+            "label": "T B",
+            "clef": "bass",
+            "parts": [
+              "T",
+              "B"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sys6",
+        "page": 2,
+        "firstMeasure": 18,
+        "lastMeasure": 19,
+        "staves": [
+          {
+            "label": "S A",
+            "clef": "treble",
+            "parts": [
+              "S",
+              "A"
+            ]
+          },
+          {
+            "label": "T B",
+            "clef": "bass",
+            "parts": [
+              "T",
+              "B"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "measures": [
+    {
+      "number": 1,
+      "system": "sys1",
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ],
+      "text": [
+        "INTRO"
+      ]
+    },
+    {
+      "number": 2,
+      "system": "sys1",
+      "chords": [
+        { "beat": 1, "symbol": "G7" }
+      ]
+    },
+    {
+      "number": 3,
+      "system": "sys1",
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ]
+    },
+    {
+      "number": 4,
+      "system": "sys1",
+      "chords": [
+        { "beat": 1, "symbol": "G" }
+      ]
+    },
+    {
+      "number": 5,
+      "system": "sys1",
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ],
+      "barline": { "start": null, "end": "double" }
+    },
+    {
+      "number": 6,
+      "system": "sys2",
+      "time": { "beats": 4, "beatType": 4 },
+      "tempo": { "bpm": 60, "beatUnit": "quarter", "text": "♩ = 60" },
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ],
+      "text": [
+        "COUPLET"
+      ]
+    },
+    {
+      "number": 7,
+      "system": "sys2",
+      "chords": [
+        { "beat": 1, "symbol": "Fm" },
+        { "beat": 3, "symbol": "G" }
+      ]
+    },
+    {
+      "number": 8,
+      "system": "sys2",
+      "time": { "beats": 3, "beatType": 4 },
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ]
+    },
+    {
+      "number": 9,
+      "system": "sys2",
+      "time": { "beats": 4, "beatType": 4 },
+      "chords": [
+        { "beat": 1, "symbol": "Ab" },
+        { "beat": 3, "symbol": "Eb" }
+      ]
+    },
+    {
+      "number": 10,
+      "system": "sys3",
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ],
+      "text": [
+        "Tous"
+      ]
+    },
+    {
+      "number": 11,
+      "system": "sys3",
+      "chords": [
+        { "beat": 1, "symbol": "Fm" },
+        { "beat": 3, "symbol": "Cm" }
+      ]
+    },
+    {
+      "number": 12,
+      "system": "sys4",
+      "chords": [
+        { "beat": 1, "symbol": "Ab" }
+      ],
+      "text": [
+        "Alti"
+      ]
+    },
+    {
+      "number": 13,
+      "system": "sys4",
+      "chords": [
+        { "beat": 1, "symbol": "G" }
+      ],
+      "barline": { "start": null, "end": "double" }
+    },
+    {
+      "number": 14,
+      "system": "sys5",
+      "chords": [
+        { "beat": 1, "symbol": "Eb" }
+      ],
+      "barline": { "start": "repeat-start", "end": "regular" },
+      "text": [
+        "REFRAIN"
+      ]
+    },
+    {
+      "number": 15,
+      "system": "sys5",
+      "chords": [
+        { "beat": 1, "symbol": "Ab" },
+        { "beat": 3, "symbol": "Fm" }
+      ]
+    },
+    {
+      "number": 16,
+      "system": "sys5",
+      "chords": [
+        { "beat": 1, "symbol": "Ab" },
+        { "beat": 3, "symbol": "Eb" }
+      ],
+      "navigation": [
+        {
+          "type": "to-coda",
+          "text": "2ème fois : à la CODA",
+          "passes": [
+            2
+          ],
+          "position": "end"
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "system": "sys5",
+      "chords": [
+        { "beat": 1, "symbol": "Fm" },
+        { "beat": 3, "symbol": "G" }
+      ],
+      "barline": { "start": null, "end": "repeat-end" }
+    },
+    {
+      "number": 18,
+      "system": "sys6",
+      "chords": [
+        { "beat": 1, "symbol": "Fm" },
+        { "beat": 3, "symbol": "G" }
+      ],
+      "text": [
+        "CODA"
+      ],
+      "navigation": [
+        { "type": "coda", "text": "CODA", "position": "start" }
+      ]
+    },
+    {
+      "number": 19,
+      "system": "sys6",
+      "chords": [
+        { "beat": 1, "symbol": "Cm" }
+      ],
+      "barline": { "start": null, "end": "final" }
+    }
+  ],
+  "sections": [
+    { "id": "intro", "label": "Intro", "type": "intro", "firstMeasure": 1, "lastMeasure": 5 },
+    { "id": "couplet", "label": "Couplet", "type": "verse", "firstMeasure": 6, "lastMeasure": 13 },
+    { "id": "refrain", "label": "Refrain", "type": "refrain", "firstMeasure": 14, "lastMeasure": 17 },
+    { "id": "coda", "label": "Coda", "type": "coda", "firstMeasure": 18, "lastMeasure": 19 }
+  ],
+  "phrases": [
+    { "id": "ph1", "section": "intro", "label": "Ouh…", "firstMeasure": 3, "lastMeasure": 5 },
+    { "id": "ph2", "section": "couplet", "label": "Le verger dort…", "firstMeasure": 6, "lastMeasure": 7 },
+    { "id": "ph3", "section": "couplet", "label": "Puis tout se tait…", "firstMeasure": 8, "lastMeasure": 9 },
+    { "id": "ph4", "section": "couplet", "label": "Le vent revient…", "firstMeasure": 10, "lastMeasure": 11 },
+    { "id": "ph5", "section": "couplet", "label": "Et moi…", "firstMeasure": 12, "lastMeasure": 13 },
+    { "id": "ph6", "section": "refrain", "label": "Tombe, tombe…", "firstMeasure": 14, "lastMeasure": 15 },
+    { "id": "ph7", "section": "refrain", "label": "On t’attendait…", "firstMeasure": 16, "lastMeasure": 17 },
+    { "id": "ph8", "section": "coda", "label": "La neige dort…", "firstMeasure": 18, "lastMeasure": 19 }
+  ],
+  "roadmap": {
+    "complete": true,
+    "notes": "Refrain deux fois ; la 2e fois, à la Coda après la mesure 16.",
+    "steps": [
+      { "firstMeasure": 1, "lastMeasure": 17, "pass": 1, "verse": 1 },
+      { "firstMeasure": 14, "lastMeasure": 16, "pass": 2, "verse": 2 },
+      { "firstMeasure": 18, "lastMeasure": 19, "pass": 2, "verse": 2 }
+    ]
+  },
+  "lyrics": {
+    "tracks": [
+      {
+        "id": "SA",
+        "parts": [
+          "S",
+          "A"
+        ],
+        "verse": 1,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "SA-1",
+            "phrase": "ph1",
+            "text": "Ouh",
+            "vocalise": true,
+            "syllables": [
+              { "text": "Ouh", "extend": true, "measure": 3, "beat": 1 }
+            ]
+          },
+          {
+            "id": "SA-3",
+            "phrase": "ph3",
+            "text": "Puis tout se tait sous le ciel gris",
+            "syllables": [
+              { "text": "Puis", "measure": 8, "beat": 1.5 },
+              { "text": "tout", "measure": 8, "beat": 2 },
+              { "text": "se", "measure": 8, "beat": 3 },
+              { "text": "tait", "measure": 8, "beat": 3.5 },
+              { "text": "sous", "measure": 9, "beat": 1 },
+              { "text": "le", "measure": 9, "beat": 2 },
+              { "text": "ciel", "measure": 9, "beat": 3 },
+              { "text": "gris", "extend": true, "measure": 9, "beat": 4 }
+            ]
+          },
+          {
+            "id": "SA-8",
+            "phrase": "ph8",
+            "text": "la neige dort",
+            "syllables": [
+              { "text": "la", "measure": 18, "beat": 1 },
+              { "text": "nei", "syllabic": "begin", "measure": 18, "beat": 2 },
+              { "text": "ge", "syllabic": "end", "measure": 18, "beat": 3 },
+              { "text": "dort", "extend": true, "measure": 19, "beat": 1 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A",
+        "parts": [
+          "A"
+        ],
+        "verse": 1,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "A-2",
+            "phrase": "ph2",
+            "text": "Le verger dort, la neige tombe doucement",
+            "syllables": [
+              { "text": "Le", "measure": 6, "beat": 1 },
+              { "text": "ver", "syllabic": "begin", "measure": 6, "beat": 2 },
+              { "text": "ger", "syllabic": "end", "measure": 6, "beat": 3 },
+              { "text": "dort,", "measure": 6, "beat": 4 },
+              { "text": "la", "measure": 7, "beat": 1 },
+              { "text": "nei", "syllabic": "begin", "measure": 7, "beat": 1.25 },
+              { "text": "ge", "syllabic": "end", "measure": 7, "beat": 1.5 },
+              { "text": "tom", "syllabic": "begin", "measure": 7, "beat": 1.75 },
+              { "text": "be", "syllabic": "end", "measure": 7, "beat": 2 },
+              { "text": "dou", "syllabic": "begin", "measure": 7, "beat": 2.5 },
+              { "text": "ce", "syllabic": "middle", "measure": 7, "beat": 3 },
+              { "text": "ment", "syllabic": "end", "extend": true, "measure": 7, "beat": 4 }
+            ]
+          },
+          {
+            "id": "A-5",
+            "phrase": "ph5",
+            "text": "Et moi je l’attends",
+            "syllables": [
+              { "text": "Et", "measure": 12, "beat": 2 },
+              { "text": "moi", "measure": 12, "beat": 2.5 },
+              { "text": "je", "measure": 12, "beat": 3 },
+              { "text": "l’at", "syllabic": "begin", "measure": 12, "beat": 4 },
+              { "text": "tends", "syllabic": "end", "extend": true, "measure": 13, "beat": 1 }
+            ]
+          },
+          {
+            "id": "A-6",
+            "phrase": "ph6",
+            "text": "Tombe, neige",
+            "syllables": [
+              { "text": "Tom", "syllabic": "begin", "measure": 14, "beat": 2.5 },
+              { "text": "be,", "syllabic": "end", "measure": 14, "beat": 3 },
+              { "text": "nei", "syllabic": "begin", "measure": 15, "beat": 2.5 },
+              { "text": "ge", "syllabic": "end", "measure": 15, "beat": 3 }
+            ]
+          },
+          {
+            "id": "A-7",
+            "phrase": "ph7",
+            "text": "on t’attendait depuis l’été",
+            "syllables": [
+              { "text": "on", "measure": 16, "beat": 1 },
+              { "text": "t’at", "syllabic": "begin", "measure": 16, "beat": 1.5 },
+              { "text": "ten", "syllabic": "middle", "measure": 16, "beat": 2 },
+              { "text": "dait", "syllabic": "end", "measure": 16, "beat": 3 },
+              { "text": "de", "syllabic": "begin", "measure": 17, "beat": 1 },
+              { "text": "puis", "syllabic": "end", "measure": 17, "beat": 1.5 },
+              { "text": "l’é", "syllabic": "begin", "measure": 17, "beat": 2 },
+              { "text": "té", "syllabic": "end", "extend": true, "measure": 17, "beat": 3 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "A-v2",
+        "parts": [
+          "A"
+        ],
+        "verse": 2,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "A-v2-6",
+            "phrase": "ph6",
+            "text": "Brille, douce",
+            "syllables": [
+              { "text": "Bril", "syllabic": "begin", "measure": 14, "beat": 2.5 },
+              { "text": "le,", "syllabic": "end", "measure": 14, "beat": 3 },
+              { "text": "dou", "syllabic": "begin", "measure": 15, "beat": 2.5 },
+              { "text": "ce", "syllabic": "end", "measure": 15, "beat": 3 }
+            ]
+          },
+          {
+            "id": "A-v2-7",
+            "phrase": "ph7",
+            "text": "puis tout s’éteint",
+            "syllables": [
+              { "text": "puis", "measure": 16, "beat": 1 },
+              { "text": "tout", "measure": 16, "beat": 1.5 },
+              { "text": "s’é", "syllabic": "begin", "measure": 16, "beat": 2 },
+              { "text": "teint", "syllabic": "end", "measure": 16, "beat": 3 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S",
+        "parts": [
+          "S"
+        ],
+        "verse": 1,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "S-6",
+            "phrase": "ph6",
+            "text": "Tombe, tombe sur nos jardins",
+            "syllables": [
+              { "text": "Tom", "syllabic": "begin", "measure": 14, "beat": 1 },
+              { "text": "be,", "syllabic": "end", "measure": 14, "beat": 2.5 },
+              { "text": "tom", "syllabic": "begin", "measure": 14, "beat": 3 },
+              { "text": "be", "syllabic": "end", "measure": 14, "beat": 4 },
+              { "text": "sur", "measure": 15, "beat": 1 },
+              { "text": "nos", "measure": 15, "beat": 2 },
+              { "text": "jar", "syllabic": "begin", "measure": 15, "beat": 3 },
+              { "text": "dins", "syllabic": "end", "measure": 15, "beat": 4 }
+            ]
+          },
+          {
+            "id": "S-7",
+            "phrase": "ph7",
+            "text": "on t’attendait depuis l’été",
+            "syllables": [
+              { "text": "on", "measure": 16, "beat": 1 },
+              { "text": "t’at", "syllabic": "begin", "measure": 16, "beat": 1.5 },
+              { "text": "ten", "syllabic": "middle", "measure": 16, "beat": 2 },
+              { "text": "dait", "syllabic": "end", "measure": 16, "beat": 3 },
+              { "text": "de", "syllabic": "begin", "measure": 17, "beat": 1 },
+              { "text": "puis", "syllabic": "end", "measure": 17, "beat": 1.5 },
+              { "text": "l’é", "syllabic": "begin", "measure": 17, "beat": 2 },
+              { "text": "té", "syllabic": "end", "extend": true, "measure": 17, "beat": 3 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "S-v2",
+        "parts": [
+          "S"
+        ],
+        "verse": 2,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "S-v2-6",
+            "phrase": "ph6",
+            "text": "Brille, brille dans le matin",
+            "syllables": [
+              { "text": "Bril", "syllabic": "begin", "measure": 14, "beat": 1 },
+              { "text": "le,", "syllabic": "end", "measure": 14, "beat": 2.5 },
+              { "text": "bril", "syllabic": "begin", "measure": 14, "beat": 3 },
+              { "text": "le", "syllabic": "end", "measure": 14, "beat": 4 },
+              { "text": "dans", "measure": 15, "beat": 1 },
+              { "text": "le", "measure": 15, "beat": 2 },
+              { "text": "ma", "syllabic": "begin", "measure": 15, "beat": 3 },
+              { "text": "tin", "syllabic": "end", "measure": 15, "beat": 4 }
+            ]
+          },
+          {
+            "id": "S-v2-7",
+            "phrase": "ph7",
+            "text": "puis tout s’éteint",
+            "syllables": [
+              { "text": "puis", "measure": 16, "beat": 1 },
+              { "text": "tout", "measure": 16, "beat": 1.5 },
+              { "text": "s’é", "syllabic": "begin", "measure": 16, "beat": 2 },
+              { "text": "teint", "syllabic": "end", "measure": 16, "beat": 3 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "U",
+        "parts": [
+          "S",
+          "A",
+          "T",
+          "B"
+        ],
+        "verse": 1,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "U-4",
+            "phrase": "ph4",
+            "text": "Le vent revient du fond des bois",
+            "syllables": [
+              { "text": "Le", "measure": 10, "beat": 1 },
+              { "text": "vent", "measure": 10, "beat": 2 },
+              { "text": "re", "syllabic": "begin", "measure": 10, "beat": 3 },
+              { "text": "vient", "syllabic": "end", "measure": 10, "beat": 4 },
+              { "text": "du", "measure": 11, "beat": 1 },
+              { "text": "fond", "measure": 11, "beat": 2 },
+              { "text": "des", "measure": 11, "beat": 3 },
+              { "text": "bois", "extend": true, "measure": 11, "beat": 4 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "TB",
+        "parts": [
+          "T",
+          "B"
+        ],
+        "verse": 1,
+        "language": "fr",
+        "lines": [
+          {
+            "id": "TB-1",
+            "phrase": "ph1",
+            "text": "Ouh",
+            "vocalise": true,
+            "syllables": [
+              { "text": "Ouh", "extend": true, "measure": 3, "beat": 1 }
+            ]
+          },
+          {
+            "id": "TB-2",
+            "phrase": "ph2",
+            "text": "Les branches se penchent sous le froid",
+            "syllables": [
+              { "text": "Les", "measure": 6, "beat": 4 },
+              { "text": "bran", "syllabic": "begin", "measure": 6, "beat": 4.5 },
+              { "text": "ches", "syllabic": "end", "measure": 6, "beat": 4.75 },
+              { "text": "se", "measure": 7, "beat": 1 },
+              { "text": "pen", "syllabic": "begin", "measure": 7, "beat": 1.5 },
+              { "text": "chent", "syllabic": "end", "measure": 7, "beat": 2 },
+              { "text": "sous", "measure": 7, "beat": 2.5 },
+              { "text": "le", "measure": 7, "beat": 3 },
+              { "text": "froid", "extend": true, "measure": 7, "beat": 4 }
+            ]
+          },
+          {
+            "id": "TB-3",
+            "phrase": "ph3",
+            "text": "Puis tout se tait sous le ciel gris",
+            "syllables": [
+              { "text": "Puis", "measure": 8, "beat": 1.5 },
+              { "text": "tout", "measure": 8, "beat": 2 },
+              { "text": "se", "measure": 8, "beat": 3 },
+              { "text": "tait", "measure": 8, "beat": 3.5 },
+              { "text": "sous", "measure": 9, "beat": 1 },
+              { "text": "le", "measure": 9, "beat": 2 },
+              { "text": "ciel", "measure": 9, "beat": 3 },
+              { "text": "gris", "extend": true, "measure": 9, "beat": 4 }
+            ]
+          },
+          {
+            "id": "TB-5",
+            "phrase": "ph5",
+            "text": "Ouh",
+            "vocalise": true,
+            "syllables": [
+              { "text": "Ouh", "extend": true, "measure": 12, "beat": 1 }
+            ]
+          },
+          {
+            "id": "TB-6",
+            "phrase": "ph6",
+            "text": "Ouh",
+            "vocalise": true,
+            "syllables": [
+              { "text": "Ouh", "extend": true, "measure": 14, "beat": 1 }
+            ]
+          },
+          {
+            "id": "TB-7",
+            "phrase": "ph7",
+            "text": "on t’attendait depuis l’été",
+            "syllables": [
+              { "text": "on", "measure": 16, "beat": 1 },
+              { "text": "t’at", "syllabic": "begin", "measure": 16, "beat": 1.5 },
+              { "text": "ten", "syllabic": "middle", "measure": 16, "beat": 2 },
+              { "text": "dait", "syllabic": "end", "measure": 16, "beat": 3 },
+              { "text": "de", "syllabic": "begin", "measure": 17, "beat": 1 },
+              { "text": "puis", "syllabic": "end", "measure": 17, "beat": 1.5 },
+              { "text": "l’é", "syllabic": "begin", "measure": 17, "beat": 2 },
+              { "text": "té", "syllabic": "end", "extend": true, "measure": 17, "beat": 3 }
+            ]
+          },
+          {
+            "id": "TB-8",
+            "phrase": "ph8",
+            "text": "la neige dort",
+            "syllables": [
+              { "text": "la", "measure": 18, "beat": 1 },
+              { "text": "nei", "syllabic": "begin", "measure": 18, "beat": 2 },
+              { "text": "ge", "syllabic": "end", "measure": 18, "beat": 3 },
+              { "text": "dort", "extend": true, "measure": 19, "beat": 1 }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "music": {
+    "Pno": [
+      {
+        "measure": 1,
+        "events": [
+          { "type": "note", "pitch": "C5", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb5", "duration": "quarter" },
+          { "type": "note", "pitch": "G5", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 2,
+        "events": [
+          { "type": "note", "pitch": "F5", "duration": "quarter" },
+          { "type": "note", "pitch": "D5", "duration": "quarter" },
+          { "type": "note", "pitch": "B4", "duration": "quarter" }
+        ]
+      }
+    ],
+    "S": [
+      {
+        "measure": 3,
+        "events": [
+          { "type": "note", "pitch": "G4", "duration": "half" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 4,
+        "events": [
+          { "type": "note", "pitch": "G4", "duration": "half", "dots": 1 }
+        ]
+      },
+      {
+        "measure": 5,
+        "events": [
+          { "type": "note", "pitch": "G4", "duration": "half", "fermata": true },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 6,
+        "events": [
+          { "type": "rest", "duration": "whole", "measureRest": true }
+        ]
+      },
+      {
+        "measure": 7,
+        "events": [
+          { "type": "rest", "duration": "whole", "measureRest": true }
+        ]
+      },
+      {
+        "measure": 8,
+        "events": [
+          { "type": "rest", "duration": "eighth" },
+          { "type": "note", "pitch": "G4", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "eighth" },
+          { "type": "note", "pitch": "F4", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 9,
+        "events": [
+          { "type": "note", "pitch": "Eb4", "duration": "quarter" },
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" },
+          { "type": "note", "pitch": "F4", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 10,
+        "events": [
+          { "type": "note", "pitch": "C5", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb4", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 11,
+        "events": [
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "eighth" },
+          { "type": "note", "pitch": "F4", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 12,
+        "events": [
+          { "type": "rest", "duration": "whole", "measureRest": true }
+        ]
+      },
+      {
+        "measure": 13,
+        "events": [
+          { "type": "rest", "duration": "whole", "measureRest": true }
+        ]
+      },
+      {
+        "measure": 14,
+        "events": [
+          { "type": "note", "pitch": "Eb5", "duration": "quarter", "dots": 1 },
+          { "type": "note", "pitch": "D5", "duration": "eighth" },
+          { "type": "note", "pitch": "C5", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 15,
+        "events": [
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" },
+          { "type": "note", "pitch": "F4", "duration": "quarter", "confidence": 0.4, "uncertain": "pitch hard to read (test data)" },
+          { "type": "note", "pitch": "Eb4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 16,
+        "events": [
+          { "type": "note", "pitch": "C5", "duration": "eighth" },
+          { "type": "note", "pitch": "Bb4", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 17,
+        "events": [
+          { "type": "note", "pitch": "F4", "duration": "eighth" },
+          { "type": "note", "pitch": "G4", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 18,
+        "events": [
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" },
+          { "type": "note", "pitch": "F4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 19,
+        "events": [
+          { "type": "note", "pitch": "G4", "duration": "whole", "fermata": true }
+        ]
+      }
+    ],
+    "A": [
+      {
+        "measure": 3,
+        "events": [
+          { "type": "note", "pitch": "Eb4", "duration": "half" },
+          { "type": "note", "pitch": "F4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 4,
+        "events": [
+          { "type": "note", "pitch": "D4", "duration": "half", "dots": 1 }
+        ]
+      },
+      {
+        "measure": 5,
+        "events": [
+          { "type": "note", "pitch": "Eb4", "duration": "half", "fermata": true },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 6,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb4", "duration": "quarter" },
+          { "type": "note", "pitch": "D4", "duration": "quarter" },
+          { "type": "note", "pitch": "C4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 7,
+        "events": [
+          { "type": "note", "pitch": "Eb4", "duration": "16th" },
+          { "type": "note", "pitch": "Eb4", "duration": "16th" },
+          { "type": "note", "pitch": "D4", "duration": "16th" },
+          { "type": "note", "pitch": "C4", "duration": "16th" },
+          { "type": "note", "pitch": "D4", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "D4", "duration": "quarter" },
+          { "type": "note", "pitch": "C4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 8,
+        "events": [
+          { "type": "rest", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "D4", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 9,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "D4", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb4", "duration": "quarter" },
+          { "type": "note", "pitch": "D4", "duration": "eighth" },
+          { "type": "note", "pitch": "C4", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 10,
+        "events": [
+          { "type": "note", "pitch": "C5", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb4", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 11,
+        "events": [
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab4", "duration": "quarter" },
+          { "type": "note", "pitch": "G4", "duration": "eighth" },
+          { "type": "note", "pitch": "F4", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 12,
+        "events": [
+          { "type": "rest", "duration": "quarter" },
+          { "type": "note", "pitch": "C4", "duration": "eighth" },
+          { "type": "note", "pitch": "D4", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "quarter" },
+          { "type": "note", "pitch": "F4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 13,
+        "events": [
+          { "type": "note", "pitch": "G4", "duration": "half", "dots": 1 },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 14,
+        "events": [
+          { "type": "rest", "duration": "quarter" },
+          { "type": "rest", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "D4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 15,
+        "events": [
+          { "type": "rest", "duration": "quarter" },
+          { "type": "rest", "duration": "eighth" },
+          { "type": "note", "pitch": "C4", "duration": "eighth" },
+          { "type": "note", "pitch": "D4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 16,
+        "events": [
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 17,
+        "events": [
+          { "type": "note", "pitch": "D4", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb4", "duration": "eighth" },
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "D4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 18,
+        "events": [
+          { "type": "note", "pitch": "F4", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb4", "duration": "quarter" },
+          { "type": "note", "pitch": "D4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 19,
+        "events": [
+          { "type": "note", "pitch": "Eb4", "duration": "whole", "fermata": true }
+        ]
+      }
+    ],
+    "T": [
+      {
+        "measure": 3,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "half" },
+          { "type": "note", "pitch": "C4", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 4,
+        "events": [
+          { "type": "note", "pitch": "B3", "duration": "half", "dots": 1 }
+        ]
+      },
+      {
+        "measure": 5,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "half", "fermata": true },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 6,
+        "events": [
+          { "type": "rest", "duration": "half" },
+          { "type": "rest", "duration": "quarter" },
+          { "type": "note", "pitch": "G3", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab3", "duration": "16th" },
+          { "type": "note", "pitch": "G3", "duration": "16th" }
+        ]
+      },
+      {
+        "measure": 7,
+        "events": [
+          { "type": "note", "pitch": "F3", "duration": "eighth" },
+          { "type": "note", "pitch": "G3", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab3", "duration": "eighth" },
+          { "type": "note", "pitch": "G3", "duration": "eighth" },
+          { "type": "note", "pitch": "F3", "duration": "quarter" },
+          { "type": "note", "pitch": "G3", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 8,
+        "events": [
+          { "type": "rest", "duration": "eighth" },
+          { "type": "note", "pitch": "C4", "duration": "eighth" },
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "B3", "duration": "eighth" },
+          { "type": "note", "pitch": "B3", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 9,
+        "events": [
+          { "type": "note", "pitch": "G3", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab3", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb3", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab3", "duration": "eighth" },
+          { "type": "note", "pitch": "G3", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 10,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb3", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab3", "duration": "quarter" },
+          { "type": "note", "pitch": "G3", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 11,
+        "events": [
+          { "type": "note", "pitch": "F3", "duration": "quarter" },
+          { "type": "note", "pitch": "G3", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab3", "duration": "quarter" },
+          { "type": "note", "pitch": "G3", "duration": "eighth" },
+          { "type": "note", "pitch": "F3", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 12,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "whole" }
+        ]
+      },
+      {
+        "measure": 13,
+        "events": [
+          { "type": "note", "pitch": "B3", "duration": "half", "dots": 1 },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 14,
+        "events": [
+          { "type": "note", "pitch": "Bb3", "duration": "whole" }
+        ]
+      },
+      {
+        "measure": 15,
+        "events": [
+          { "type": "note", "pitch": "Ab3", "duration": "half" },
+          { "type": "note", "pitch": "C4", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 16,
+        "events": [
+          { "type": "note", "pitch": "Ab3", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab3", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab3", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb3", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 17,
+        "events": [
+          { "type": "note", "pitch": "Ab3", "duration": "eighth" },
+          { "type": "note", "pitch": "Bb3", "duration": "eighth" },
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "B3", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 18,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "C4", "duration": "quarter" },
+          { "type": "note", "pitch": "B3", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 19,
+        "events": [
+          { "type": "note", "pitch": "C4", "duration": "whole", "fermata": true }
+        ]
+      }
+    ],
+    "B": [
+      {
+        "measure": 3,
+        "events": [
+          { "type": "note", "pitch": "C3", "duration": "half" },
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 4,
+        "events": [
+          { "type": "note", "pitch": "G2", "duration": "half", "dots": 1 }
+        ]
+      },
+      {
+        "measure": 5,
+        "events": [
+          { "type": "note", "pitch": "C3", "duration": "half", "fermata": true },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 6,
+        "events": [
+          { "type": "rest", "duration": "half" },
+          { "type": "rest", "duration": "quarter" },
+          { "type": "note", "pitch": "C3", "duration": "eighth" },
+          { "type": "note", "pitch": "C3", "duration": "16th" },
+          { "type": "note", "pitch": "C3", "duration": "16th" }
+        ]
+      },
+      {
+        "measure": 7,
+        "events": [
+          { "type": "note", "pitch": "Ab2", "duration": "eighth" },
+          { "type": "note", "pitch": "G2", "duration": "eighth" },
+          { "type": "note", "pitch": "F2", "duration": "eighth" },
+          { "type": "note", "pitch": "Eb2", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 8,
+        "events": [
+          { "type": "rest", "duration": "eighth" },
+          { "type": "note", "pitch": "C3", "duration": "eighth" },
+          { "type": "note", "pitch": "F2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "eighth" },
+          { "type": "note", "pitch": "G2", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 9,
+        "events": [
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb2", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb2", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab2", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 10,
+        "events": [
+          { "type": "note", "pitch": "C3", "duration": "quarter" },
+          { "type": "note", "pitch": "Bb2", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 11,
+        "events": [
+          { "type": "note", "pitch": "F2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "quarter" },
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "eighth" },
+          { "type": "note", "pitch": "F2", "duration": "eighth" }
+        ]
+      },
+      {
+        "measure": 12,
+        "events": [
+          { "type": "note", "pitch": "Ab2", "duration": "whole" }
+        ]
+      },
+      {
+        "measure": 13,
+        "events": [
+          { "type": "note", "pitch": "G2", "duration": "half", "dots": 1 },
+          { "type": "rest", "duration": "quarter" }
+        ]
+      },
+      {
+        "measure": 14,
+        "events": [
+          { "type": "note", "pitch": "Eb2", "duration": "whole" }
+        ]
+      },
+      {
+        "measure": 15,
+        "events": [
+          { "type": "note", "pitch": "Ab2", "duration": "half" },
+          { "type": "note", "pitch": "F2", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 16,
+        "events": [
+          { "type": "note", "pitch": "Ab2", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab2", "duration": "eighth" },
+          { "type": "note", "pitch": "F2", "duration": "quarter" },
+          { "type": "note", "pitch": "Eb2", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 17,
+        "events": [
+          { "type": "note", "pitch": "F2", "duration": "eighth" },
+          { "type": "note", "pitch": "F2", "duration": "eighth" },
+          { "type": "note", "pitch": "Ab2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 18,
+        "events": [
+          { "type": "note", "pitch": "F2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "quarter" },
+          { "type": "note", "pitch": "G2", "duration": "half" }
+        ]
+      },
+      {
+        "measure": 19,
+        "events": [
+          { "type": "note", "pitch": "C3", "duration": "whole", "fermata": true }
+        ]
+      }
+    ]
+  },
+  "directions": [
+    { "type": "tempo-change", "measure": 5, "beat": 1, "text": "rit." },
+    {
+      "type": "dynamic",
+      "parts": [
+        "A"
+      ],
+      "measure": 14,
+      "beat": 1.5,
+      "value": "p"
+    },
+    { "type": "dynamic", "measure": 18, "beat": 1, "value": "mf" }
+  ],
+  "annotations": [
+    {
+      "type": "highlight",
+      "color": "yellow",
+      "page": 2,
+      "firstMeasure": 14,
+      "lastMeasure": 17,
+      "parts": [
+        "S"
+      ],
+      "target": "lyrics",
+      "description": "Surligneur jaune sur les paroles des sopranos."
+    },
+    {
+      "type": "handwriting",
+      "color": "pencil",
+      "page": 1,
+      "firstMeasure": 12,
+      "lastMeasure": 12,
+      "parts": [
+        "S"
+      ],
+      "target": "margin",
+      "text": "on attend les altos",
+      "description": "Note au crayon dans la marge."
+    }
+  ],
+  "hints": {
+    "highlightedParts": [
+      "S"
+    ],
+    "suggestedPart": "S",
+    "notes": "Surlignage sur la ligne des sopranos."
+  },
+  "confidence": {
+    "overall": 0.8,
+    "lyrics": 0.95,
+    "structure": 0.9,
+    "notes": 0.7,
+    "issues": [
+      {
+        "severity": "warning",
+        "page": 2,
+        "measure": 15,
+        "parts": [
+          "S"
+        ],
+        "message": "Tête de note sous le surligneur : hauteur incertaine."
+      },
+      { "severity": "info", "message": "Chant inventé pour les tests." }
+    ]
+  }
+}

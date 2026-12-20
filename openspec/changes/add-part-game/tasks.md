@@ -2,11 +2,11 @@
 
 ## 1. Format and test data
 
-- [ ] 1.1 Format 1.1: `parts[].notesChecked` in schema, FORMAT.md, validator; verify validator tests (1.0 and 1.1 files valid)
-- [ ] 1.2 `scripts/notation.mjs`: compact notation → `music` events + syllables with beats; verify unit tests (dots, ties, triplets, rests, melisma, metre)
-- [ ] 1.3 Demo song: notes for S A T B, syllable beats, format 1.1; verify `npm run validate-songs` clean and lyrics tests unchanged
-- [ ] 1.4 Test song `le-verger-sous-la-neige` mirroring the singer's pages (tempo + metre changes, rit., fermata, pickup, unison then "Alti", repeat + coda, different words in A and T B); verify validator clean
-- [ ] 1.5 `private/` git-ignored for real transcriptions; verify `git check-ignore`
+- [x] 1.1 Format 1.1: `parts[].notesChecked` in schema, FORMAT.md, validator; verify validator tests (1.0 and 1.1 files valid)
+- [x] 1.2 `scripts/notation.mjs`: compact notation → `music` events + syllables with beats; verify unit tests (dots, ties, triplets, rests, melisma, metre)
+- [x] 1.3 Demo song: notes for S A T B, syllable beats, format 1.1; verify `npm run validate-songs` clean and lyrics tests unchanged
+- [x] 1.4 Test song `le-verger-sous-la-neige` mirroring the singer's pages (tempo + metre changes, rit., fermata, pickup, unison then "Alti", repeat + coda, different words in A and T B); verify validator clean
+- [x] 1.5 `private/` git-ignored for real transcriptions; verify `git check-ignore`
 
 ## 2. Timeline (pure)
 
