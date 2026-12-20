@@ -22,6 +22,7 @@ Legend: ✅ checked, ⬜ still to check, 📱 needs the real iPhone.
 - ⬜ Import through the file picker and the French error toast
 - ✅ Text size 150 %: no horizontal scroll; the answers follow the question instead of covering it
 - ✅ Dark mode: contrast OK on cards, choices, chips, notices
+- ✅ Accessibility tree: target line announced "À apprendre", blanks "(mot manquant)", order slots "(à placer)", stars and level dots labelled
 - ✅ Built site: service worker caches 42 files; app and songs load with the server stopped
 
 ## Still to check

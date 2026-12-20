@@ -39,7 +39,9 @@ function once(fn) {
 
 function discover(ex, done) {
   const list = h('ol.lyric-list', ex.lines.map((l) => h(`li.lyric${l.target ? '.target' : ''}${l.vocalise ? '.vocalise' : ''}`,
-    { 'aria-current': l.target ? 'true' : null }, l.vocalise ? vocal(l.text) : l.text)));
+    { 'aria-current': l.target ? 'true' : null },
+    l.target ? h('span.visually-hidden', t('a11y.target')) : null,
+    l.vocalise ? vocal(l.text) : l.text)));
   const action = h('div.action-slot', button(t('ex.discover.done'), { icon: icons.check, onClick: () => done({ stars: 3 }) }));
   return { body: [...intro('ex.discover.title', 'ex.discover.help'), h('p.group-label', ex.groupLabel), list], action };
 }
@@ -62,7 +64,7 @@ function missing(ex, done) {
     const qi = ex.questions.findIndex((x) => x.blank === i);
     if (qi < 0 || filled.has(i)) return [h(`span${filled.has(i) ? '.filled' : ''}`, w), ' '];
     const { lead, trail } = splitDisplay(w);
-    return [lead, ex.questions[qi].prefix, h(`span.blank${qi === q ? '.current' : ''}`, { 'aria-label': 'mot manquant' }), trail, ' '];
+    return [lead, ex.questions[qi].prefix, h(`span.blank${qi === q ? '.current' : ''}`, h('span.visually-hidden', t('a11y.blank'))), trail, ' '];
   }));
 
   const renderChoices = () => {
@@ -252,7 +254,7 @@ function order(ex, done) {
 
   const renderList = () => replace(listEl, ex.lines.map((_, i) => (i < placed.length
     ? h('li.lyric.placed', placed[i])
-    : h('li.slot', { 'aria-label': `place ${i + 1}` }))));
+    : h('li.slot', h('span.visually-hidden', t('a11y.slot'))))));
 
   replace(choicesEl, ex.order.map((li) => {
     const line = ex.lines[li];

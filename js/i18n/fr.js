@@ -97,6 +97,9 @@ export default {
   'ex.chain.title': 'Toute la chanson',
   'ex.chain.progress': 'Phrase {i} sur {n}',
   'ex.before': 'Juste avant :',
+  'a11y.target': 'À apprendre : ',
+  'a11y.blank': '(mot manquant)',
+  'a11y.slot': '(à placer)',
   'ex.hint': 'Petit coup de pouce : c’est celui qui est en couleur.',
   'ex.wrong': 'Ce n’est pas celui-là, essayez encore.',
 
