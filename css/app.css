@@ -286,7 +286,6 @@ a.card:active, a.song-card:active { transform: scale(0.99); }
 .streak.center { justify-content: center; }
 
 .game-card { display: flex; align-items: flex-start; gap: 14px; }
-.game-card .tag { vertical-align: 0.1em; margin-left: 0.3rem; }
 .game-card.disabled .game-icon { background: var(--surface-2); color: var(--ink); }
 .game-card h3 { margin: 0 0 0.15rem; }
 .game-card p { margin: 0 0 0.35rem; font-size: 0.88rem; }

@@ -7,9 +7,11 @@ import { icons } from '../ui/icons.js';
 export const GAMES = [
   lyricsGame,
   partGame,
+  // Not built, and not shown (available: false).
   { id: 'harmony', available: false, icon: icons.harmony, titleKey: 'game.harmony.title', descKey: 'game.harmony.desc' },
 ];
 
+/** The games shown to the singer: those that are built. */
 export const playableGames = () => GAMES.filter((g) => g.available);
 
 /** Playable for this song and part (a game may need notes the song does not have). */

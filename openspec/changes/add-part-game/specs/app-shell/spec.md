@@ -5,7 +5,7 @@
 ### Requirement: Games available per song
 On the song pathway, a game card SHALL be playable when that game is available for the song
 and the chosen part (the lyrics game always; "Ma partition" when the part has notes), and
-SHALL otherwise stay marked "coming soon" with a short reason when one is known.
+SHALL otherwise be shown greyed out with a short reason.
 
 #### Scenario: Song without notes
 - **WHEN** a song file has lyrics but no notes for her part
