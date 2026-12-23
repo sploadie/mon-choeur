@@ -49,6 +49,29 @@ export function partName(song, id) {
   return partById(song, id)?.name ?? id;
 }
 
+const VOICE_NAMES = [['S', /^(sopran|mezzo)/], ['A', /^(alt|contralt)/], ['T', /^t[eé]nor/], ['B', /^(bass|bar[iy]ton)/]];
+
+/**
+ * Which of the four voices a part belongs to, for its color: 'S', 'A', 'T', 'B', or null for a
+ * solo or an instrument. Divisi count with their voice ("S1", "Alto 2").
+ */
+export function voiceOf(song, id) {
+  const part = partById(song, id);
+  if (part && part.kind !== 'voice') return null;
+  const [, letter] = /^([SATB])\d*$/.exec(id ?? '') ?? [];
+  if (letter) return letter;
+  const name = (part?.name ?? '').toLowerCase();
+  return VOICE_NAMES.find(([, re]) => re.test(name))?.[0] ?? null;
+}
+
+/** Short label for a part's tile: "A", "S1", or null when it is none of the four voices. */
+export function voiceLabel(song, id) {
+  const voice = voiceOf(song, id);
+  if (!voice) return null;
+  const [n = ''] = /\d+$/.exec(id) ?? /\d+$/.exec(partName(song, id)) ?? [];
+  return `${voice}${n}`;
+}
+
 /** Voice parts that have at least one non-vocalise lyric line. */
 export function singableParts(song) {
   const withWords = new Set();

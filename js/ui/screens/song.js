@@ -1,5 +1,5 @@
 import { h, svg } from '../h.js';
-import { screen, topBar, button, progressBar, notice } from '../components.js';
+import { screen, topBar, button, progressBar, notice, voiceKey } from '../components.js';
 import { icons } from '../icons.js';
 import { t } from '../../i18n/index.js';
 import { app } from '../../app.js';
@@ -23,7 +23,7 @@ function gameCard(game, index, song, part) {
     h('div.game-text',
       h('h3', title),
       h('p.muted', t(game.descKey)),
-      progressBar(game.mastery(song, part, state), { label: t('game.mastery'), small: true })),
+      progressBar(game.mastery(song, part, state), { label: t('game.mastery') })),
     svg(icons.chevron, 'icon chevron')));
 }
 
@@ -49,12 +49,14 @@ export function songScreen({ id }) {
   const ready = lyricsGame.ready(song, part, lyricsState);
   const issues = (song.confidence?.issues ?? []).filter((i) => i.severity !== 'info').length;
 
-  const children = [
+  const hero = [
     h('h1', song.meta.title),
-    song.meta.subtitle ? h('p.muted.lead', song.meta.subtitle) : null,
+    song.meta.subtitle ? h('p.lead', song.meta.subtitle) : null,
     h('p.part-line',
       h('span', t('song.myPart', { part: partName(song, part) })),
       h('a.link', { href: `#/chant/${enc(id)}/voix` }, t('song.changePart'))),
+  ];
+  const children = [
     ready ? notice(t('song.ready'), { icon: icons.badge, variant: 'success' }) : null,
     isIncomplete(song) ? notice(t('song.incomplete')) : null,
     issues ? notice(t('song.issues', { n: issues }), { variant: 'warning' }) : null,
@@ -65,8 +67,10 @@ export function songScreen({ id }) {
   ];
 
   return screen({
+    voice: voiceKey(song, part),
     header: topBar({ back: '#/' }),
-    children,
+    hero,
+    children: children.filter(Boolean),
     bottom: button(started ? t('song.continue') : t('song.start'), { href: lyricsGame.continueRoute(id), icon: icons.play }),
   });
 }

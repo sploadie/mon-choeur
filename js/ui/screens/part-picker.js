@@ -1,5 +1,5 @@
 import { h, svg } from '../h.js';
-import { screen, topBar, button } from '../components.js';
+import { screen, topBar, button, voiceKey, voiceTile } from '../components.js';
 import { icons } from '../icons.js';
 import { t } from '../../i18n/index.js';
 import { app } from '../../app.js';
@@ -15,7 +15,8 @@ export function partPickerScreen({ id }) {
   let selected = current ?? suggestion;
   const parts = singableParts(song);
 
-  const validate = button(t('part.validate'), {
+  const validate = button(t('voice.validate'), {
+    icon: icons.check,
     onClick: () => {
       app.setPart(id, selected);
       navigate(`/chant/${enc(id)}`, { replace: true });
@@ -24,7 +25,7 @@ export function partPickerScreen({ id }) {
   });
 
   const options = parts.map((p) => {
-    const opt = h('button.card.choice-card', {
+    const opt = h('button.voice-card', {
       type: 'button',
       role: 'radio',
       'aria-checked': String(p.id === selected),
@@ -33,23 +34,25 @@ export function partPickerScreen({ id }) {
         for (const o of list.children) o.setAttribute('aria-checked', String(o.dataset.part === selected));
         validate.disabled = false;
       },
-      dataset: { part: p.id },
+      dataset: { part: p.id, voice: voiceKey(song, p.id) },
     },
-    h('span.radio-mark', svg(icons.check)),
-    h('span.choice-text',
-      h('span.choice-title', p.name),
-      p.id === suggestion ? h('span.choice-sub', t('part.suggested')) : null));
+    voiceTile(song, p.id),
+    h('span.voice-body',
+      h('span.choice-text',
+        h('span.choice-title', p.name),
+        p.id === suggestion ? h('span.choice-sub', t('voice.suggested')) : null),
+      h('span.radio-mark', svg(icons.check))));
     return opt;
   });
-  const list = h('div.choice-list', { role: 'radiogroup', 'aria-label': t('part.title') }, options);
+  const list = h('div.choice-list', { role: 'radiogroup', 'aria-label': t('voice.title') }, options);
 
   return screen({
     header: topBar({ back: current ? `#/chant/${enc(id)}` : '#/' }),
     children: [
-      h('h1', t('part.title')),
-      h('p.muted.lead', t('part.subtitle', { title: song.meta.title })),
+      h('h1', t('voice.title')),
+      h('p.muted.lead', t('voice.subtitle', { title: song.meta.title })),
       list,
-      h('p.muted.small', t('part.note')),
+      h('p.muted.small', t('voice.note')),
     ],
     bottom: validate,
   });

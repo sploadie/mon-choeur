@@ -1,5 +1,5 @@
 import { h, svg } from '../h.js';
-import { screen, topBar, iconLink, progressBar, notice, button } from '../components.js';
+import { screen, topBar, iconLink, progressBar, notice, button, ribbons, voiceKey, voiceTile } from '../components.js';
 import { icons } from '../icons.js';
 import { t } from '../../i18n/index.js';
 import { app } from '../../app.js';
@@ -15,15 +15,17 @@ function songCard({ song, origin }) {
   const ready = part ? lyricsGame.ready(song, part, state) : false;
   const tag = origin === 'demo' ? t('home.demo') : origin === 'imported' ? t('home.imported') : null;
   return h('li',
-    h('a.card.song-card', { href: part ? `#/chant/${enc(song.id)}` : `#/chant/${enc(song.id)}/voix` },
-      h('div.song-card-head',
-        h('div',
-          h('h2.song-title', song.meta.title),
-          h('p.muted', part ? t('home.part', { part: partName(song, part) }) : t('home.part.none'))),
-        svg(icons.chevron, 'icon chevron')),
+    h('a.song-card', {
+      href: part ? `#/chant/${enc(song.id)}` : `#/chant/${enc(song.id)}/voix`,
+      'data-voice': part ? voiceKey(song, part) : 'x',
+    },
+    voiceTile(song, part),
+    h('div.song-body',
+      h('h2.song-title', song.meta.title),
+      h('p.muted', part ? t('home.part', { part: partName(song, part) }) : t('home.part.none')),
       tag ? h('span.tag', tag) : null,
       ready ? h('p.ready', svg(icons.badge), t('home.ready')) : null,
-      part ? progressBar(mastery, { label: t('game.lyrics.title'), small: true }) : null));
+      part ? progressBar(mastery, { label: t('game.lyrics.title') }) : null)));
 }
 
 export function homeScreen() {
@@ -51,5 +53,6 @@ export function homeScreen() {
   return screen({
     header: topBar({ right: iconLink('#/reglages', icons.gear, t('common.settings')), center: h('span.brand', t('app.name')) }),
     children,
+    after: ribbons({ filled: true }),
   });
 }

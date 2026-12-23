@@ -5,7 +5,7 @@ import { icons } from '../icons.js';
 import { t } from '../../i18n/index.js';
 import { app } from '../../app.js';
 import { refresh } from '../router.js';
-import { TEXT_SCALES } from '../../core/progress.js';
+import { TEXT_SCALES, THEMES } from '../../core/progress.js';
 import { APP_VERSION } from '../../version.js';
 
 const titles = (songs) => songs.map((s) => `« ${s.meta.title} »`).join(', ');
@@ -90,6 +90,20 @@ export function settingsScreen() {
       },
     }, h('span.segment-sample', { style: { fontSize: `${s * 1.1}rem` } }, 'Aa'), h('span', t(`settings.text.${s}`)))));
 
+  const theme = app.progress.settings.theme ?? 'auto';
+  const themeButtons = h('div.segmented', { role: 'radiogroup', 'aria-label': t('settings.theme') },
+    THEMES.map((v) => h('button.segment', {
+      type: 'button',
+      role: 'radio',
+      'aria-checked': String(v === theme),
+      onClick: () => {
+        app.progress.settings.theme = v;
+        app.save();
+        app.applyTheme();
+        refresh();
+      },
+    }, t(`settings.theme.${v}`))));
+
   // With no other song the demo is always listed (the home screen is never empty),
   // so the switch is shown on and locked, with the reason under it.
   const demoOnly = !(app.library?.entries ?? []).some((e) => e.origin !== 'demo');
@@ -117,6 +131,10 @@ export function settingsScreen() {
       h('h1', t('settings.title')),
       h('section.section', h('h2.section-title', t('settings.text')), sizeButtons),
       h('section.section',
+        h('h2.section-title', t('settings.theme')),
+        themeButtons,
+        h('p.muted.small', t('settings.theme.help'))),
+      h('section.section',
         h('h2.section-title', t('settings.songs')),
         filePicker(t('settings.import'), importSongs),
         h('p.muted.small', t('settings.import.help'))),
@@ -131,7 +149,7 @@ export function settingsScreen() {
         h('h2.section-title', t('settings.about')),
         standalone ? null : notice(t('settings.install')),
         demoToggle,
-        button(t('settings.update'), { variant: 'ghost', icon: icons.refresh, onClick: checkForUpdate }),
+        button(t('settings.update'), { variant: 'secondary', icon: icons.refresh, onClick: checkForUpdate }),
         h('p.muted.small', t('settings.version', { v: APP_VERSION }))),
     ],
   });

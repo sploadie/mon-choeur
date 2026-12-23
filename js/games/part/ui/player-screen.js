@@ -3,7 +3,7 @@
 // ("Corriger les notes"): select a note, move it a semitone at a time, confirm the phrase.
 
 import { h, replace } from '../../../ui/h.js';
-import { screen, topBar, button, notice, toast } from '../../../ui/components.js';
+import { screen, topBar, button, notice, toast, voiceKey, voiceTile } from '../../../ui/components.js';
 import { icons } from '../../../ui/icons.js';
 import { t } from '../../../i18n/index.js';
 import { app } from '../../../app.js';
@@ -25,8 +25,8 @@ import { measuresLabel } from './views.js';
 const SPEEDS = [0.6, 0.7, 0.8, 0.9, 1];
 const MIXES = [['focus', 'player.mix.focus'], ['equal', 'player.mix.equal'], ['only-mine', 'player.mix.onlyMine'], ['without-mine', 'player.mix.withoutMine']];
 
-function segmented(name, options, value, onChange) {
-  const wrap = h('div.segmented', { role: 'radiogroup', 'aria-label': name });
+function segmented(name, options, value, onChange, cls = '') {
+  const wrap = h(`div.segmented${cls}`, { role: 'radiogroup', 'aria-label': name });
   const buttons = options.map(([v, label]) => {
     const b = h('button.segment', { type: 'button', role: 'radio', 'aria-checked': String(v === value) }, label);
     b.addEventListener('click', () => {
@@ -289,7 +289,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       }
       const who = singers(c.key);
       fix.index = Math.min(fix.index, item.notes.length - 1);
-      melody = melodyView(item, { onSelect: (i) => selectNote(i), showDoubt: true });
+      melody = melodyView(item, { onSelect: (i) => selectNote(i), showDoubt: true, voice: voiceKey(song, fix.part) });
       melody.select(fix.index);
       replace(display,
         h('p.muted.small', measuresLabel(item)),
@@ -300,7 +300,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
               fix.index = 0;
               if (playing) stop();
               renderAll();
-            }))
+            }, '.pairs'))
           : null,
         h('p.small', t('fix.hint')),
         melody.node,
@@ -366,6 +366,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       restartIfPlaying();
     });
     return h('label.volume-row',
+      voiceTile(song, pid, 'voice-chip'),
       h('span', partName(song, pid), pid === part ? h('span.tag', ` ${t('part.mine')}`) : null),
       input);
   });
@@ -388,7 +389,7 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
       segmented(t('player.speed'), SPEEDS.map((s) => [s, t('player.speed.value', { n: Math.round(s * 100) })]), settings.speed, (v) => {
         settings.speed = v;
         restartIfPlaying();
-      })),
+      }, '.small-items')),
     h('label.toggle', loop, h('span', t('player.loop'))),
     h('section.section',
       h('h2.section-title', t('player.mix')),
@@ -397,14 +398,15 @@ export function partPlayerScreen({ id, fix: fixAtStart = false }) {
         settings.custom = {};
         syncSliders();
         restartIfPlaying();
-      }),
+      }, '.pairs'),
       h('details.fine', h('summary', t('player.volume', { part: '' }).trim()), ...sliders)),
   ];
 
   return screen({
+    voice: voiceKey(song, part),
     header: topBar({ back: `#/chant/${enc(id)}/partition` }),
     children,
     bottom: playSlot,
-    cls: 'player-screen',
+    cls: 'player-screen.plain',
   });
 }
