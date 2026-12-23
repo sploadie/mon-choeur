@@ -1,7 +1,7 @@
 // Application state shared by all screens: progress, songs, persistence.
 
 import { createStore, requestPersistence } from './core/storage.js';
-import { loadLibrary, parseSongFile } from './core/library.js';
+import { loadLibrary, parseSongsFile } from './core/library.js';
 import { songState, pruneSong, makeBackup, readBackup } from './core/progress.js';
 import { allLineIds } from './core/song-model.js';
 import { dayString } from './core/dates.js';
@@ -56,18 +56,29 @@ export const app = {
     });
   },
 
-  /** Returns { song, replaced } or throws SongFormatError. Does not save until confirmed. */
+  /**
+   * Read a file of one or several songs. `added` are new, `replaced` have the id of a song
+   * already listed. Throws SongFormatError. Does not save until confirmed.
+   */
   parseImport(text) {
-    const song = parseSongFile(text);
-    return { song, existing: this.entry(song.id) };
+    const { songs, rejected } = parseSongsFile(text);
+    return {
+      added: songs.filter((s) => !this.entry(s.id)),
+      replaced: songs.filter((s) => this.entry(s.id)),
+      rejected,
+    };
   },
 
-  async commitImport(song) {
-    this.imported = { ...this.imported, [song.id]: song };
-    this.store.saveImportedSongs(this.imported);
-    pruneSong(this.progress, song.id, allLineIds(song));
+  /** Save imported songs, all or none. Returns false when the phone has no room for them. */
+  async commitImport(songs) {
+    const imported = { ...this.imported };
+    for (const song of songs) imported[song.id] = song;
+    if (!this.store.saveImportedSongs(imported)) return false;
+    this.imported = imported;
+    for (const song of songs) pruneSong(this.progress, song.id, allLineIds(song));
     this.save();
     await this.reloadLibrary();
+    return true;
   },
 
   /** Keep an edited song as her own copy (same id, so it replaces the demo or the imported file). */

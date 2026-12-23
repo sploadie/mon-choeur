@@ -9,6 +9,7 @@
     "serve": "node scripts/serve.mjs",
     "test": "node --test \"test/**/*.test.mjs\" \".claude/skills/choir-sheet-import/scripts/*.test.mjs\"",
     "validate-songs": "node scripts/validate-songs.mjs",
+    "bundle": "node scripts/bundle-songs.mjs",
     "build": "node scripts/build-site.mjs",
     "fixtures": "node scripts/build-fixtures.mjs",
     "check": "npm test && npm run validate-songs"

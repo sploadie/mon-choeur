@@ -8,7 +8,10 @@ import { refresh } from '../router.js';
 import { TEXT_SCALES, THEMES } from '../../core/progress.js';
 import { APP_VERSION } from '../../version.js';
 
-async function importSong(text) {
+const titles = (songs) => songs.map((s) => `« ${s.meta.title} »`).join(', ');
+
+/** Import a file of one or several songs. */
+async function importSongs(text) {
   let parsed;
   try {
     parsed = app.parseImport(text);
@@ -16,17 +19,26 @@ async function importSong(text) {
     toast(t(`settings.error.${e.code ?? 'not-a-song'}`, { detail: e.detail ?? '' }), 'error');
     return;
   }
-  const { song, existing } = parsed;
-  if (existing) {
+  const { added, replaced, rejected } = parsed;
+  let songs = [...added, ...replaced];
+  if (replaced.length) {
+    const several = songs.length > 1;
     const ok = await confirmDialog({
-      title: t('settings.import.replace.title'),
-      text: t('settings.import.replace.text', { title: existing.song.meta.title }),
+      title: t('settings.import.replace.title', { n: replaced.length }),
+      text: t('settings.import.replace.text', { n: replaced.length, titles: titles(replaced) }),
       confirmLabel: t('settings.import.replace.ok'),
+      ...(several ? { cancelLabel: t('settings.import.replace.keep') } : {}),
     });
-    if (!ok) return;
+    if (!ok) songs = added; // the songs she already has stay as they are
+    if (!songs.length) return;
   }
-  await app.commitImport(song);
-  toast(t('settings.import.ok', { title: song.meta.title }), 'success');
+  if (!await app.commitImport(songs)) {
+    toast(t('settings.error.storage'), 'error');
+    return;
+  }
+  const ok = t('settings.import.ok', { n: songs.length, title: songs[0].meta.title });
+  if (rejected.length) toast(`${ok} ${t('settings.import.rejected', { n: rejected.length })}`, 'error');
+  else toast(ok, 'success');
   refresh();
 }
 
@@ -124,7 +136,7 @@ export function settingsScreen() {
         h('p.muted.small', t('settings.theme.help'))),
       h('section.section',
         h('h2.section-title', t('settings.songs')),
-        filePicker(t('settings.import'), importSong),
+        filePicker(t('settings.import'), importSongs),
         h('p.muted.small', t('settings.import.help'))),
       h('section.section',
         h('h2.section-title', t('settings.progress')),

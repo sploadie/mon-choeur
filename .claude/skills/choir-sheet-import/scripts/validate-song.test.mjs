@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { validateSong, eventQuarters, normalizeLetters } from './validate-song.mjs';
+import { validateSong, eventQuarters, normalizeLetters, validateBundle } from './validate-song.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const example = () => JSON.parse(readFileSync(join(HERE, '..', 'examples', 'lanterns-on-the-river.song.json'), 'utf8'));
@@ -94,4 +94,13 @@ test('duration arithmetic handles dots and triplets', () => {
 
 test('letter normalisation keeps accents and drops punctuation', () => {
   assert.equal(normalizeLetters("Là-haut, l'été !"), 'làhautlété');
+});
+
+test('a file of several songs: each song is checked, repeated ids are errors', () => {
+  const other = { ...example(), id: 'other-song' };
+  const good = validateBundle({ format: 'choir-songs', formatVersion: '1.0', songs: [example(), other] });
+  assert.deepEqual(good.map((r) => [r.id, r.errors.length]), [[example().id, 0], ['other-song', 0]]);
+  const twice = validateBundle([example(), example()]);
+  assert.deepEqual(paths(twice[1].errors), ['$.id']);
+  assert.deepEqual(paths(validateBundle({ format: 'choir-songs', formatVersion: '1.0', songs: [] })[0].errors), ['$.songs']);
 });

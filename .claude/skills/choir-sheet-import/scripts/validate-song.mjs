@@ -3,6 +3,7 @@
 //
 //   node validate-song.mjs <file.song.json> [more files...] [--json]
 //
+// A file may also hold several songs (a `choir-songs` bundle, *.songs.json): each one is checked.
 // Exit code 0 = no errors (warnings allowed), 1 = errors found, 2 = usage / unreadable file.
 // Also usable as a module: import { validateSong, loadSchema } from './validate-song.mjs'.
 
@@ -291,6 +292,34 @@ export function validateSong(song, schema = loadSchema()) {
   return { errors, warnings };
 }
 
+/** The songs of a file holding several (bundle or plain array), or null for any other file. */
+export function songsIn(data) {
+  if (Array.isArray(data)) return data;
+  return data?.format === 'choir-songs' ? data.songs ?? [] : null;
+}
+
+/** Validate every song of a bundle. Returns one { id, errors, warnings } per song, problems of the bundle itself first. */
+export function validateBundle(data, schema = loadSchema()) {
+  const songs = songsIn(data);
+  const errors = [];
+  if (!Array.isArray(data)) {
+    const major = Number.parseInt(String(data.formatVersion ?? ''), 10);
+    if (major !== SUPPORTED_MAJOR) errors.push({ path: '$.formatVersion', message: `unsupported version ${data.formatVersion}` });
+  }
+  if (!Array.isArray(songs) || !songs.length) {
+    errors.push({ path: '$.songs', message: 'must be a non-empty array of songs' });
+    return [{ id: null, errors, warnings: [] }];
+  }
+  const seen = new Set();
+  const results = songs.map((song, i) => {
+    const r = validateSong(song, schema);
+    if (seen.has(song?.id)) r.errors.push({ path: '$.id', message: `song id "${song.id}" appears twice in the file` });
+    seen.add(song?.id);
+    return { id: song?.id ?? `songs[${i}]`, ...r };
+  });
+  return errors.length ? [{ id: null, errors, warnings: [] }, ...results] : results;
+}
+
 // ---------------------------------------------------------------------------
 // CLI
 
@@ -313,9 +342,11 @@ function main(argv) {
       exit = Math.max(exit, 2);
       continue;
     }
-    const r = validateSong(song, schema);
-    results.push({ file, ...r });
-    if (r.errors.length) exit = Math.max(exit, 1);
+    for (const r of songsIn(song) ? validateBundle(song, schema) : [validateSong(song, schema)]) {
+      const { id, ...found } = r;
+      results.push({ file: id ? `${file} → ${id}` : file, ...found });
+      if (r.errors.length) exit = Math.max(exit, 1);
+    }
   }
   if (json) {
     console.log(JSON.stringify(results, null, 2));
