@@ -45,8 +45,9 @@ export function sungLine(item) {
  * @param {boolean} [o.words=true]
  * @param {(i: number) => void} [o.onSelect]  makes the notes touchable (fixing notes)
  * @param {boolean} [o.showDoubt]  outline doubtful notes
+ * @param {string} [o.voice]      a voiceKey, when the picture is of another voice than hers
  */
-export function melodyView(item, { notes = item.notes, words = true, onSelect = null, showDoubt = false } = {}) {
+export function melodyView(item, { notes = item.notes, words = true, onSelect = null, showDoubt = false, voice = null } = {}) {
   const midis = notes.map((n) => n.midi);
   let low = Math.min(...midis);
   let high = Math.max(...midis);
@@ -82,7 +83,7 @@ export function melodyView(item, { notes = item.notes, words = true, onSelect = 
   });
   if (onSelect) svgEl.classList.add('selectable');
   const words$ = words ? sungLine(item) : { node: null, spans: [] };
-  const root = h('div.melody', svgEl, words$.node);
+  const root = h('div.melody', { 'data-voice': voice }, svgEl, words$.node);
 
   let lastNote = -1;
   let lastSyl = -1;

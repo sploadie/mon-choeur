@@ -1,7 +1,7 @@
 // "Les paroles": overview of the singer's lines, grouped by section, with entry points.
 
 import { h, svg } from '../../../ui/h.js';
-import { screen, topBar, button, progressBar, notice, levelDots } from '../../../ui/components.js';
+import { screen, topBar, button, progressBar, notice, levelBars, voiceKey } from '../../../ui/components.js';
 import { icons } from '../../../ui/icons.js';
 import { t, formatDay } from '../../../i18n/index.js';
 import { app } from '../../../app.js';
@@ -29,7 +29,7 @@ export function lyricsHubScreen({ id }) {
 
   const header = topBar({ back: `#/chant/${enc(id)}` });
   if (!ids.length) {
-    return screen({ header, children: [h('h1', t('lyrics.title')), notice(t('lyrics.nothing'))] });
+    return screen({ voice: voiceKey(song, part), header, children: [h('h1', t('lyrics.title')), notice(t('lyrics.nothing'))] });
   }
 
   const groupSection = (g) => {
@@ -41,7 +41,7 @@ export function lyricsHubScreen({ id }) {
       return h('li', h('a.line-row', { href: `${base}/ligne/${enc(l.lineId)}`, 'aria-label': `${l.text}. ${t('lyrics.lineAction')}` },
         h('span.lyric', l.text),
         h('span.line-meta',
-          levelDots(effectiveLevel(it, l)),
+          levelBars(effectiveLevel(it, l)),
           isDue(it, today) ? h('span.tag.tag-due', t('lyrics.due')) : null)));
     });
     const actions = [];
@@ -61,15 +61,18 @@ export function lyricsHubScreen({ id }) {
     svg(state?.chainDone ? icons.check : icons.chevron, 'icon chevron'));
 
   return screen({
+    voice: voiceKey(song, part),
     header,
-    children: [
+    hero: [
       h('h1', t('lyrics.title')),
-      h('p.muted.lead', `${song.meta.title} · ${partName(song, part)}`),
+      h('p.lead', `${song.meta.title} · ${partName(song, part)}`),
       progressBar(averageMastery(items, ids), { label: t('game.mastery') }),
+    ],
+    children: [
       model.script.orderComplete ? null : notice(t('lyrics.orderIncomplete'), { variant: 'warning' }),
       ...model.groups.filter((g) => g.itemIds.length || g.lines.length).map(groupSection),
       chain,
-    ],
+    ].filter(Boolean),
     bottom: h('div.stack',
       button(inProgress ? t('lyrics.session.resume') : t('lyrics.session'), { href: `${base}/seance`, icon: icons.play }),
       h('p.muted.small.center', t('lyrics.session.hint'))),

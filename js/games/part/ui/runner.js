@@ -1,7 +1,8 @@
 // Plays "Ma partition" exercises one after another: the daily session or a single phrase.
 
 import { h, svg, replace } from '../../../ui/h.js';
-import { button, stars, progressBar, notice } from '../../../ui/components.js';
+import { button, stars, progressBar, notice, ribbons, voiceKey } from '../../../ui/components.js';
+import { syncThemeColor } from '../../../ui/theme.js';
 import { icons } from '../../../ui/icons.js';
 import { t, tList } from '../../../i18n/index.js';
 import { app } from '../../../app.js';
@@ -72,7 +73,7 @@ function runner(id, mode, single = null) {
     }
   }
 
-  const root = h('div.screen.runner.part-runner');
+  const root = h('div.screen.runner.part-runner.plain', { 'data-voice': voiceKey(ctx.song, ctx.part) });
 
   const topbar = () => {
     const total = session.entries.length;
@@ -117,7 +118,9 @@ function runner(id, mode, single = null) {
     const view = partExerciseView(ex, (result) => onResult(entry, type, result, main, bottom), model);
     replace(main, ...view.body);
     replace(bottom, view.action);
+    root.classList.remove('ended');
     replace(root, topbar(), main, h('div.bottom-bar', bottom));
+    syncThemeColor();
     focusTitle();
     return undefined;
   }
@@ -162,7 +165,9 @@ function runner(id, mode, single = null) {
     const actions = mode === 'session'
       ? h('div.stack', button(t('end.back'), { href: `#/chant/${enc(id)}` }), nothing ? null : button(t('end.again'), { variant: 'secondary', onClick: again }))
       : h('div.stack', button(t('run.again'), { onClick: again }), button(t('part.toHub'), { variant: 'secondary', href: hub }));
-    replace(root, topbar(), h('main.content.end', ...body), h('div.bottom-bar', h('div.bottom-inner', actions)));
+    root.classList.add('ended');
+    replace(root, topbar(), nothing ? null : ribbons(), h('main.content.end', ...body), h('div.bottom-bar', h('div.bottom-inner', actions)));
+    syncThemeColor();
     focusTitle();
   }
 

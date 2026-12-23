@@ -14,6 +14,7 @@ Start with [CLAUDE.md](CLAUDE.md): rules, commands, status and next steps.
 | `openspec/changes/add-app-shell/` | PWA frame, song library, progress (implemented). |
 | `openspec/changes/add-lyrics-game/` | Lyrics game "Les paroles" (implemented). |
 | `openspec/changes/add-part-game/` | Notes game "Ma partition": exercises, practice player, note fixer (implemented). |
+| `openspec/changes/add-four-voices-theme/` | "Quatre voix" theme: one color per voice, light and dark. |
 | `.claude/skills/choir-sheet-import/` | Skill for agents: sheet-music photos → `*.song.json`. Self-contained; zip it to use elsewhere. |
 | `docs/hosting.md` | Hosting study and the chosen setup (static PWA on GitHub Pages). |
 
@@ -26,4 +27,4 @@ Tests: `node --test .claude/skills/choir-sheet-import/scripts/validate-song.test
 ## Deploying
 
 Pushes to `main` are tested and published to GitHub Pages: see [docs/deploy.md](docs/deploy.md).
-QA status: [docs/qa-lyrics.md](docs/qa-lyrics.md), [docs/qa-part.md](docs/qa-part.md).
+QA status: [docs/qa-lyrics.md](docs/qa-lyrics.md), [docs/qa-part.md](docs/qa-part.md), [docs/qa-theme.md](docs/qa-theme.md).

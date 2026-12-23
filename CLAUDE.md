@@ -47,14 +47,20 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 | `js/music/` | `pitch.js` (pitch ↔ MIDI), `timeline.js` (performance order, ties, tempo, syllables), `player.js` (Web Audio). |
 | `js/i18n/fr.js` | Every UI string. `t()` handles plurals `{one, other}` (`one` when \|n\| < 2). |
 | `.claude/skills/choir-sheet-import/` | The skill agents use to turn sheet-music photos into `*.song.json`. `reference/FORMAT.md` and `reference/song.schema.json` define the format. |
-| `docs/qa-lyrics.md`, `docs/qa-part.md` | Manual QA checklists and results. |
+| `css/app.css`, `js/ui/theme.js` | The "Quatre voix" theme: color tokens, and light / dark / automatic. |
+| `fonts/` | Bricolage Grotesque and Newsreader, Latin subset, with their licences. |
+| `docs/qa-lyrics.md`, `docs/qa-part.md`, `docs/qa-theme.md` | Manual QA checklists and results. |
 
 ## Facts that are easy to get wrong
 
 - **Song id.** It is `song.id` at the top level, not `meta.id`. The title is `song.meta.title`.
 - **Storage keys.**
   - `choir.songs.v1` is an **object** keyed by song id (not an array).
-  - `choir.progress.v1` is `{settings:{textScale, showDemo}, songs:{[id]:{part, parts:{[pid]:{games:{[gameId]:{…}}}}}}}`.
+  - `choir.progress.v1` is `{settings:{textScale, theme, showDemo}, songs:{[id]:{part, parts:{[pid]:{games:{[gameId]:{…}}}}}}}`.
+- **Colors.**
+  - `data-voice="s|a|t|b|x"` on an element sets `--voice` and `--voice-soft` for everything inside it (`x`: a solo or no voice). Get the value from `voiceKey(song, partId)`.
+  - Text on a voice color is always `--on-voice`. Progress and levels are drawn in `--ink`, never in the voice color (yellow on white can't be seen).
+  - The CSS reads only `<html data-theme>`. The rule is in `js/ui/theme.js` and, for the first paint, in a few lines of `index.html`: change both together.
 - **Song format 1.1.**
   - `music[partId]` holds `[{measure, events:[{type, pitch, duration, dots, tuplet, tie, fermata, confidence, uncertain}]}]`.
   - The schema has `additionalProperties:false`. Pitch pattern: `^[A-G](##|#|bb|b|n)?[0-8]$`.
@@ -81,7 +87,9 @@ Read this first. It holds what earlier sessions learned and decided, so work can
   - `add-part-game` 6.1: check that the built site works offline in the preview (only the precache list has been checked so far).
   - `add-part-game` 6.3: test on a real iPhone (sound with the silent switch on, headphone latency, offline, VoiceOver, size of the ▲▼ keys). Record the results in `docs/qa-part.md`.
   - `add-lyrics-game` 3.5 (polish checklist) and 4.2 (real-iPhone test).
+- **On the branch `feat/four-voices-theme`, not merged:** the "Quatre voix" theme (`add-four-voices-theme`). Left: 4.3, the check on a real iPhone.
 - **Ideas not started (wait for the owner):**
+  - The other voices' notes on the listening screens (issue #2).
   - A "this note sounds wrong" flag for the singer.
   - The sheet photo shown next to the notes while fixing.
   - Game 3, "harmony": singing with the other voices.

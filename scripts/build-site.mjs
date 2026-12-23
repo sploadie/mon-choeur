@@ -6,7 +6,7 @@ import { join, relative } from 'node:path';
 import { execSync } from 'node:child_process';
 
 const OUT = '_site';
-const INCLUDE = ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'js', 'icons', 'songs'];
+const INCLUDE = ['index.html', 'manifest.webmanifest', 'sw.js', 'css', 'fonts', 'js', 'icons', 'songs'];
 
 function gitVersion() {
   try {

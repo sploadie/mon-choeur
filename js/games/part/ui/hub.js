@@ -1,7 +1,7 @@
 // "Ma partition": her phrases grouped by section, with level dots and entry points.
 
 import { h, svg } from '../../../ui/h.js';
-import { screen, topBar, button, progressBar, notice, levelDots } from '../../../ui/components.js';
+import { screen, topBar, button, progressBar, notice, levelBars, voiceKey } from '../../../ui/components.js';
 import { icons } from '../../../ui/icons.js';
 import { t } from '../../../i18n/index.js';
 import { app } from '../../../app.js';
@@ -36,7 +36,7 @@ export function partHubScreen({ id }) {
         h('span.lyric', text),
         h('span.line-meta',
           h('span.muted.small', measuresLabel(it)),
-          levelDots(rules.effectiveLevel(st, it), rules.ladder.length),
+          levelBars(rules.effectiveLevel(st, it), rules.ladder.length),
           it.doubtful ? h('span.tag.tag-doubt', t('part.doubtful')) : null,
           isDue(st, today) ? h('span.tag.tag-due', t('lyrics.due')) : null)));
     })));
@@ -47,16 +47,19 @@ export function partHubScreen({ id }) {
     svg(icons.chevron, 'icon chevron'));
 
   return screen({
+    voice: voiceKey(song, part),
     header: topBar({ back: `#/chant/${enc(id)}` }),
-    children: [
+    hero: [
       h('h1', t('part.title')),
-      h('p.muted.lead', `${song.meta.title} · ${partName(song, part)}`),
+      h('p.lead', `${song.meta.title} · ${partName(song, part)}`),
       progressBar(rules.averageMastery(items, ids), { label: t('game.mastery') }),
+    ],
+    children: [
       model.needsCheckNotice ? notice(t('part.unchecked'), { variant: 'warning' }) : null,
       model.needsCheckNotice ? button(t('fix.start'), { variant: 'secondary', href: `${base}/corriger` }) : null,
       playerCard,
       ...model.groups.map(groupSection),
-    ],
+    ].filter(Boolean),
     bottom: h('div.stack',
       button(inProgress ? t('part.session.resume') : t('part.session'), { href: `${base}/seance`, icon: icons.play }),
       h('p.muted.small.center', t('part.session.hint'))),

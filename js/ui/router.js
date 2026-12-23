@@ -1,5 +1,7 @@
 // Hash router: '#/chant/:id/paroles' style patterns. Works on any sub-path and offline.
 
+import { syncThemeColor } from './theme.js';
+
 const routes = [];
 let outlet = null;
 let current = null;
@@ -48,6 +50,7 @@ async function show(render) {
   if (!view) return;
   current = view;
   outlet.replaceChildren(view.el ?? view);
+  syncThemeColor();
   window.scrollTo(0, 0);
   // Move focus to the screen title for screen readers / keyboard users.
   const title = outlet.querySelector('h1');

@@ -2,7 +2,7 @@
 //
 // {
 //   version: 1,
-//   settings: { textScale: 1 | 1.25 | 1.5 },
+//   settings: { textScale: 1 | 1.25 | 1.5, theme: 'auto' | 'light' | 'dark', showDemo?: boolean },
 //   streak: { lastDay: 'YYYY-MM-DD' | null, count, best },
 //   songs: { [songId]: { part: partId | null, parts: { [partId]: { games: { [gameId]: {...} } } } } }
 // }
@@ -11,11 +11,12 @@ import { addDays } from './dates.js';
 
 export const PROGRESS_VERSION = 1;
 export const TEXT_SCALES = [1, 1.25, 1.5];
+export const THEMES = ['auto', 'light', 'dark'];
 
 export function emptyProgress() {
   return {
     version: PROGRESS_VERSION,
-    settings: { textScale: 1 },
+    settings: { textScale: 1, theme: 'auto' },
     streak: { lastDay: null, count: 0, best: 0 },
     songs: {},
   };
@@ -41,6 +42,7 @@ export function migrate(raw) {
     songs: isObj(raw.songs) ? raw.songs : {},
   };
   if (!TEXT_SCALES.includes(out.settings.textScale)) out.settings.textScale = 1;
+  if (!THEMES.includes(out.settings.theme)) out.settings.theme = 'auto';
   return out;
 }
 

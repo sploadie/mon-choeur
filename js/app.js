@@ -5,6 +5,7 @@ import { loadLibrary, parseSongFile } from './core/library.js';
 import { songState, pruneSong, makeBackup, readBackup } from './core/progress.js';
 import { allLineIds } from './core/song-model.js';
 import { dayString } from './core/dates.js';
+import { applyTheme, watchPhoneTheme } from './ui/theme.js';
 
 async function fetchJson(path) {
   const res = await fetch(path, { cache: 'no-cache' });
@@ -41,6 +42,10 @@ export const app = {
 
   applyTextScale() {
     document.documentElement.style.setProperty('--scale', String(this.progress.settings.textScale ?? 1));
+  },
+
+  applyTheme() {
+    applyTheme(this.progress.settings.theme ?? 'auto');
   },
 
   async reloadLibrary() {
@@ -83,6 +88,7 @@ export const app = {
     this.save();
     this.store.saveImportedSongs(this.imported);
     this.applyTextScale();
+    this.applyTheme();
     await this.reloadLibrary();
   },
 };
@@ -92,6 +98,8 @@ export async function initApp() {
   app.progress = app.store.loadProgress();
   app.imported = app.store.loadImportedSongs();
   app.applyTextScale();
+  app.applyTheme();
+  watchPhoneTheme();
   window.addEventListener('online', () => { app.online = true; });
   window.addEventListener('offline', () => { app.online = false; });
   requestPersistence().then((v) => { app.persisted = v; });
