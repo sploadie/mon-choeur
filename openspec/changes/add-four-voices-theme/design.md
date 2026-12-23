@@ -69,4 +69,3 @@ The voice chooser's strings move from `part.*` to `voice.*`, which removes the c
   updated with the header color; to check on a real iPhone.
 - [Fonts add weight to the first load] → two files, cached for good; the app works before they
   arrive.
-- [Pull request #1 touches the same files] → whichever merges second needs a small merge.

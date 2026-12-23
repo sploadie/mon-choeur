@@ -41,5 +41,3 @@ icon.
 - `js/core/`: `settings.theme` in the stored progress, and the voice of a part.
 - `index.html`: sets the theme before the first paint and preloads the fonts.
 - New `fonts/` folder, added to the build and so to the offline cache.
-- Overlaps with the open pull request #1 in `settings.js`, `app.js`, `fr.js`, `song-model.js` and
-  `core.test.mjs`.
