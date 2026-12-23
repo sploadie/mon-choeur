@@ -3,7 +3,7 @@
 export const SUPPORTED_MAJOR = 1;
 
 export class SongFormatError extends Error {
-  /** @param {'not-a-song'|'unsupported-version'|'incomplete-file'} code */
+  /** @param {'not-a-song'|'unsupported-version'|'incomplete-file'|'duplicate'} code */
   constructor(code, detail = null) {
     super(`${code}${detail ? `: ${detail}` : ''}`);
     this.code = code;
@@ -25,6 +25,20 @@ export function checkSong(data) {
     && Array.isArray(data.lyrics?.tracks);
   if (!ok) throw new SongFormatError('incomplete-file');
   return data;
+}
+
+/**
+ * The raw songs of a file holding several: a `choir-songs` bundle or a plain array.
+ * Returns null when the data is not such a file. Throws SongFormatError on a bundle this
+ * version cannot read.
+ */
+export function songsInBundle(data) {
+  if (Array.isArray(data)) return data;
+  if (data?.format !== 'choir-songs') return null;
+  const major = Number.parseInt(String(data.formatVersion ?? ''), 10);
+  if (major !== SUPPORTED_MAJOR) throw new SongFormatError('unsupported-version', String(data.formatVersion));
+  if (!Array.isArray(data.songs)) throw new SongFormatError('incomplete-file');
+  return data.songs;
 }
 
 export function partById(song, id) {

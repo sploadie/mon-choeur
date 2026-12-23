@@ -1,7 +1,7 @@
 // Which songs are available: bundled with the site (songs/index.json) and imported on
 // the phone. No DOM; `fetchJson` is injected so this runs in tests.
 
-import { checkSong, SongFormatError } from './song-model.js';
+import { checkSong, songsInBundle, SongFormatError } from './song-model.js';
 
 /**
  * @param {object} o
@@ -52,14 +52,35 @@ export async function loadLibrary({ fetchJson, importedSongs = {}, showDemo = fa
 }
 
 /**
- * Parse an imported file's text. Returns the song, or throws SongFormatError.
+ * Parse an imported file's text: one song, or several in one file (a `choir-songs` bundle, or
+ * a plain JSON array of songs). In a file of several songs, a bad song does not block the
+ * others: it is listed in `rejected`. Throws SongFormatError when no song can be used.
+ * @param {string} text
+ * @returns {{ songs: object[], rejected: {title: string|null, code: string}[] }}
  */
-export function parseSongFile(text) {
+export function parseSongsFile(text) {
   let data;
   try {
     data = JSON.parse(text);
   } catch {
     throw new SongFormatError('not-a-song');
   }
-  return checkSong(data);
+  const list = songsInBundle(data);
+  if (!list) return { songs: [checkSong(data)], rejected: [] };
+
+  const byId = new Map();
+  const rejected = [];
+  let firstError = null;
+  for (const raw of list) {
+    try {
+      const song = checkSong(raw);
+      if (byId.has(song.id)) throw new SongFormatError('duplicate', song.id);
+      byId.set(song.id, song);
+    } catch (e) {
+      firstError ??= e;
+      rejected.push({ title: typeof raw?.meta?.title === 'string' ? raw.meta.title : null, code: e.code });
+    }
+  }
+  if (!byId.size) throw firstError ?? new SongFormatError('not-a-song');
+  return { songs: [...byId.values()], rejected };
 }

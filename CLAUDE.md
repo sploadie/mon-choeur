@@ -30,6 +30,7 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 | `npm test` | All unit tests (`node --test`), including the import skill's validator tests. |
 | `npm run check` | Tests plus validation of every song file. |
 | `npm run build` | Builds `_site/` and stamps the service-worker version and precache list. Preview with `node scripts/serve.mjs 8081 _site`. |
+| `npm run bundle -- out.songs.json a.song.json b.song.json …` | Puts several songs into one file to import on the phone. Real songs: write it in `private/`. |
 | `npm run fixtures` | Rebuilds the demo and test songs from compact notation (`scripts/build-fixtures.mjs`, `scripts/notation.mjs`). |
 
 - `.claude/launch.json` has the preview configs `mon-choeur` (8080) and `mon-choeur-build` (8081).

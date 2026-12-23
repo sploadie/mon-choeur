@@ -7,7 +7,7 @@ import {
   emptyProgress, migrate, gameState, recordPracticeDay, currentStreak, pruneSong, makeBackup, readBackup,
 } from '../js/core/progress.js';
 import { createStore, memoryBackend, KEYS } from '../js/core/storage.js';
-import { loadLibrary, parseSongFile } from '../js/core/library.js';
+import { loadLibrary, parseSongsFile } from '../js/core/library.js';
 
 test('dates: month and year boundaries', () => {
   assert.equal(addDays('2026-12-31', 1), '2027-01-01');
@@ -128,9 +128,37 @@ test('library: imported song overrides bundled one with the same id; bad files r
   assert.deepEqual(lib.errors.map((e) => e.code).sort(), ['not-a-song', 'unreachable']);
 });
 
-test('library: parseSongFile', () => {
-  assert.equal(parseSongFile(JSON.stringify(demoSong())).id, 'la-lanterne-du-lac');
-  assert.throws(() => parseSongFile('\u0089PNG...'), (e) => e.code === 'not-a-song');
+test('library: parseSongsFile reads a file of one song', () => {
+  const { songs, rejected } = parseSongsFile(JSON.stringify(demoSong()));
+  assert.deepEqual(songs.map((s) => s.id), ['la-lanterne-du-lac']);
+  assert.deepEqual(rejected, []);
+  assert.throws(() => parseSongsFile('\u0089PNG...'), (e) => e.code === 'not-a-song');
+  assert.throws(() => parseSongsFile('{"format":"other"}'), (e) => e.code === 'not-a-song');
+});
+
+const bundle = (songs, extra = {}) => JSON.stringify({ format: 'choir-songs', formatVersion: '1.0', songs, ...extra });
+
+test('library: parseSongsFile reads a file of several songs', () => {
+  const both = [demoSong(), englishExample()];
+  const ids = ['la-lanterne-du-lac', 'lanterns-on-the-river'];
+  assert.deepEqual(parseSongsFile(bundle(both)).songs.map((s) => s.id), ids);
+  assert.deepEqual(parseSongsFile(JSON.stringify(both)).songs.map((s) => s.id), ids);
+});
+
+test('library: one bad song does not block the others', () => {
+  const broken = { ...englishExample(), lyrics: null };
+  const { songs, rejected } = parseSongsFile(bundle([broken, demoSong(), demoSong(), 42]));
+  assert.deepEqual(songs.map((s) => s.id), ['la-lanterne-du-lac']);
+  assert.deepEqual(rejected.map((r) => r.code), ['incomplete-file', 'duplicate', 'not-a-song']);
+  assert.equal(rejected[0].title, broken.meta.title);
+});
+
+test('library: a file of several songs with nothing usable is refused', () => {
+  assert.throws(() => parseSongsFile(bundle([])), (e) => e.code === 'not-a-song');
+  assert.throws(() => parseSongsFile('[]'), (e) => e.code === 'not-a-song');
+  assert.throws(() => parseSongsFile(bundle([{ ...demoSong(), formatVersion: '2.0' }])), (e) => e.code === 'unsupported-version');
+  assert.throws(() => parseSongsFile(bundle([demoSong()], { formatVersion: '2.0' })), (e) => e.code === 'unsupported-version');
+  assert.throws(() => parseSongsFile(bundle(null)), (e) => e.code === 'incomplete-file');
 });
 
 test('French strings: plurals and variables', async () => {
