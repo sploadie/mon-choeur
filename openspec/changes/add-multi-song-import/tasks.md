@@ -14,5 +14,5 @@
 
 ## 3. Delivery
 
-- [ ] 3.1 CI green on the pull request
+- [x] 3.1 CI green on the pull request
 - [ ] 3.2 Import the singer's real file on her iPhone
