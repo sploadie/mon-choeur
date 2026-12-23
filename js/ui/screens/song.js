@@ -6,16 +6,15 @@ import { app } from '../../app.js';
 import { navigate, enc } from '../router.js';
 import { partName, isIncomplete } from '../../core/song-model.js';
 import { peekGameState } from '../../core/progress.js';
-import { GAMES, isAvailable } from '../../games/registry.js';
+import { playableGames, isAvailable } from '../../games/registry.js';
 import { lyricsGame } from '../../games/lyrics/index.js';
 
 function gameCard(game, index, song, part) {
   const title = `${index + 1} · ${t(game.titleKey)}`;
   if (!isAvailable(game, song, part)) {
-    const reason = game.available && game.unavailableKey ? t(game.unavailableKey) : t(game.descKey);
     return h('li', h('div.card.game-card.disabled', { 'aria-disabled': 'true' },
       svg(game.icon, 'icon game-icon'),
-      h('div.game-text', h('h3', title, game.available ? null : [' ', h('span.tag', t('common.soon'))]), h('p.muted', reason))));
+      h('div.game-text', h('h3', title), h('p.muted', t(game.unavailableKey ?? game.descKey)))));
   }
   const state = peekGameState(app.progress, song.id, part, game.id);
   return h('li', h('a.card.game-card', { href: game.route(song.id) },
@@ -62,7 +61,7 @@ export function songScreen({ id }) {
     issues ? notice(t('song.issues', { n: issues }), { variant: 'warning' }) : null,
     h('section.section',
       h('h2.section-title', t('song.games')),
-      h('ol.game-list', GAMES.map((g, i) => gameCard(g, i, song, part)))),
+      h('ol.game-list', playableGames().map((g, i) => gameCard(g, i, song, part)))),
     handwrittenNotes(song),
   ];
 

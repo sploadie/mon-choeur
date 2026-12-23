@@ -6,7 +6,6 @@ export default {
   'common.cancel': 'Annuler',
   'common.confirm': 'Confirmer',
   'common.close': 'Fermer',
-  'common.soon': 'Bientôt',
   'common.percent': '{n}\u202f%',
   'common.loading': 'Chargement…',
   'common.settings': 'Réglages',

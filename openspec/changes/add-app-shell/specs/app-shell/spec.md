@@ -24,13 +24,17 @@ next launch, without interrupting a game in progress and without losing progress
 - **THEN** the game continues and the next launch uses the new version
 
 ### Requirement: Song pathway screen
-Opening a song SHALL show its learning pathway: the three games (Lyrics, My part, Harmony)
-with their mastery, the games available for that song playable, the others marked "coming soon", and a
-single highlighted "Continue" action that starts the most useful next activity.
+Opening a song SHALL show its learning pathway: the games that are
+built (Lyrics, My part) with their mastery, and a single highlighted "Continue" action that
+starts the most useful next activity. A game that is not built SHALL NOT be shown.
 
 #### Scenario: Open a song in progress
 - **WHEN** the singer opens a song she practised yesterday
 - **THEN** she sees per-game mastery and one big "Continue" button
+
+#### Scenario: Game not built
+- **WHEN** a planned game (Harmony) is not built
+- **THEN** the song screen does not mention it
 
 ### Requirement: Voice part choice
 The first time a song is opened, the app SHALL ask which part she sings, listing only voice

@@ -42,7 +42,7 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 |---|---|
 | `js/app.js` | App state: library, progress, settings. `app.saveSong(song)` stores an edited imported song. |
 | `js/core/` | Storage, library and progress. |
-| `js/games/registry.js` | The game list: `lyricsGame`, `partGame`, and `harmony` (not built, shows "Bientôt"). |
+| `js/games/registry.js` | The game list: `lyricsGame`, `partGame`, and `harmony` (not built, `available: false`, so not shown). |
 | `js/games/lyrics/` | Game 1, "Les paroles". Done. |
 | `js/games/part/` | Game 2, "Ma partition": the hub, six exercises, a practice player and a note fixer. |
 | `js/music/` | `pitch.js` (pitch ↔ MIDI), `timeline.js` (performance order, ties, tempo, syllables), `player.js` (Web Audio). |
@@ -84,18 +84,18 @@ Read this first. It holds what earlier sessions learned and decided, so work can
   - the app shell, the song format and import skill, and game 1 "Les paroles";
   - game 2 "Ma partition", with its hub, six exercises (listen, first note, rhythm taps, compare, sing along, memory), practice player and note fixer.
 - `feat/ma-partition` has been merged into `main` and deployed (commit `bbeb8d5`).
-- **In review:** `feat/import-several-songs` (PR #1), importing one `*.songs.json` that holds several songs. Her ten songs are transcribed (soprano, alto, tenor, bass); the file is not in the repo (copyright), the owner has it.
+- **Merged:** `feat/import-several-songs` (PR #1), importing one `*.songs.json` that holds several songs. Her ten songs are transcribed (soprano, alto, tenor, bass); the file is not in the repo (copyright), the owner has it.
 - **Open tasks:**
   - `add-multi-song-import` 3.2: import her real file on her iPhone.
   - `add-part-game` 6.1: check that the built site works offline in the preview (only the precache list has been checked so far).
   - `add-part-game` 6.3: test on a real iPhone (sound with the silent switch on, headphone latency, offline, VoiceOver, size of the ▲▼ keys). Record the results in `docs/qa-part.md`.
   - `add-lyrics-game` 3.5 (polish checklist) and 4.2 (real-iPhone test).
-- **On the branch `feat/four-voices-theme`, not merged:** the "Quatre voix" theme (`add-four-voices-theme`). Left: 4.3, the check on a real iPhone.
+- **Merged:** `feat/four-voices-theme` (PR #3), the "Quatre voix" theme (`add-four-voices-theme`). Left: 4.3, the check on a real iPhone.
 - **Ideas not started (wait for the owner):**
   - The other voices' notes on the listening screens (issue #2).
   - A "this note sounds wrong" flag for the singer.
   - The sheet photo shown next to the notes while fixing.
-  - Game 3, "harmony": singing with the other voices.
+  - Game 3, "harmony": singing with the other voices. The owner finds it not feasible for now (2026-12-23), so its card is hidden.
   - Using the choir's own practice recordings, if it provides any (the owner was asked and hasn't answered).
 - **Small leftovers:**
   - `SKILL.md` still says "Skill version: 1.0" although the format is 1.1.
