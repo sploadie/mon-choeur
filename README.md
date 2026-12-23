@@ -23,6 +23,9 @@ Format reference: `.claude/skills/choir-sheet-import/reference/FORMAT.md`.
 Validate: `node .claude/skills/choir-sheet-import/scripts/validate-song.mjs songs/*.song.json`.
 Tests: `node --test .claude/skills/choir-sheet-import/scripts/validate-song.test.mjs`.
 
+One file can hold several songs (`*.songs.json`), imported in one go in the app:
+`npm run bundle -- private/chants.songs.json private/*.song.json`.
+
 ## Deploying
 
 Pushes to `main` are tested and published to GitHub Pages: see [docs/deploy.md](docs/deploy.md).

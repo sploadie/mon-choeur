@@ -4,6 +4,19 @@ One JSON file per song, named `<id>.song.json`. Structural rules are in `song.sc
 this document explains meaning and conventions. A complete, valid example is
 `../examples/lanterns-on-the-river.song.json`.
 
+## Several songs in one file
+
+To hand over many songs at once, wrap complete song files in a bundle, named `<name>.songs.json`:
+
+```json
+{ "format": "choir-songs", "formatVersion": "1.0", "songs": [ { "format": "choir-song", … }, … ] }
+```
+
+- Each entry is a whole song exactly as described below, with its own `id` and `formatVersion`.
+- Ids must differ. The app keeps the first song of a repeated id.
+- A song the app cannot read is skipped and reported; the others are imported.
+- A plain JSON array of songs is accepted too.
+
 ## Principles
 
 1. **Transcribe what is printed.** Never fill gaps from memory of a famous song. Unknown →

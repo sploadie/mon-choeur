@@ -5,7 +5,7 @@ description: Convert photos of printed choir sheet music (SATB arrangements, lyr
 
 # Choir sheet → choir-song JSON
 
-**Skill version: 1.0** · Produces format `choir-song` 1.1.
+**Skill version: 1.1** · Produces format `choir-song` 1.1.
 
 You get **only photos** of printed choir sheets (often phone pictures of A4 pages in plastic
 sleeves, slightly skewed, with the singer's highlighter and pencil marks). You produce one
@@ -128,6 +128,11 @@ node scripts/validate-song.mjs <id>.song.json
 - No JavaScript runtime available? Walk the checklist below by hand instead.
 - Deliver the file plus a short summary for the user: title, pages/measures covered, parts,
   whether notes were included, suggested part, and the issues list in plain language.
+
+## Several songs at once
+Transcribe and validate each song as its own `<id>.song.json`, then put them together in one
+`<name>.songs.json` so the singer imports a single file (see "Several songs in one file" in
+`reference/FORMAT.md`). The validator checks every song of such a file.
 
 ## Adding pages to an existing song
 Load the existing file; append pages to `source.pages` (next `index`), add measures, systems,
