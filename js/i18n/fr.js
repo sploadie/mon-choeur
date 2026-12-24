@@ -92,6 +92,7 @@ export default {
   'ex.grade.notyet': 'Pas encore',
   'ex.whole.title': 'En entier',
   'ex.whole.help': 'Dites tout le passage à voix haute, puis vérifiez phrase par phrase.',
+  'ex.whole.count': { one: '{group} · {n} phrase', other: '{group} · {n} phrases' },
   'ex.whole.first': 'Montrer la première phrase',
   'ex.whole.next': 'Montrer la phrase suivante',
   'ex.whole.letters': 'Voir les premières lettres',

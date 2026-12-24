@@ -249,6 +249,15 @@ test('readiness needs two different days of "knew it" on every line + full run',
 
 // --- session -------------------------------------------------------------------
 
+test('discover: the line and two lines before it, never the ones after', () => {
+  const m = buildModel(demoSong(), 'S');
+  const ids = m.groups[0].itemIds;
+  const seen = ids.map((lineId) => createExercise(m, { type: 'discover', lineId }, 1));
+  assert.deepEqual(seen.map((ex) => ex.lines.length), [1, 2, 3, 3]);
+  assert.deepEqual(seen.map((ex) => ex.cut), [false, false, false, true]);
+  assert.ok(seen.every((ex) => ex.lines.at(-1).target && ex.lines.filter((l) => l.target).length === 1));
+});
+
 test('first session: passes over the first couplet, first line to last, max 10', () => {
   const m = buildModel(demoSong(), 'S');
   const s = composeSession({ model: m, itemsState: {}, today: '2026-12-20', rng: makeRng(1) });

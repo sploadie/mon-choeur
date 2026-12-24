@@ -30,6 +30,7 @@ function previousContext(model, line) {
 
 const MAX_BUILD_WORDS = 8;
 const MAX_ORDER_LINES = 5;
+const LINES_BEFORE = 2; // shown above the line to discover, so that it all fits on a phone
 
 /**
  * @param {ReturnType<import('./script.js').buildModel>} model
@@ -44,11 +45,15 @@ export function createExercise(model, spec, seed) {
     case 'discover': {
       const line = itemLine(model, spec.lineId);
       const group = model.groups.find((g) => g.key === model.groupOf.get(line.lineId));
+      const all = group?.lines ?? [line];
+      const at = all.findIndex((l) => l.lineId === line.lineId);
+      const from = Math.max(0, at - LINES_BEFORE);
       return {
         type: 'discover',
         lineId: line.lineId,
         groupLabel: group?.label ?? '',
-        lines: (group?.lines ?? [line]).map((l) => ({ text: l.text, vocalise: l.vocalise, target: l.lineId === line.lineId })),
+        cut: from > 0, // the couplet starts higher up
+        lines: all.slice(from, at + 1).map((l) => ({ text: l.text, vocalise: l.vocalise, target: l.lineId === line.lineId })),
       };
     }
     case 'missing': {

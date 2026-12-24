@@ -48,11 +48,16 @@ phrase sung twice with the same words SHALL be one item.
 ### Requirement: Exercise ladder per line
 Each line SHALL offer, in order of difficulty: Discover, Missing word, Build the line, First
 letters, From memory. Passing an exercise SHALL unlock the next level for that line;
-earlier levels remain replayable. Lines too short for an exercise SHALL skip it.
+earlier levels remain replayable. Lines too short for an exercise SHALL skip it. Discover SHALL
+show the line with at most the two lines before it, and never the lines after it.
 
 #### Scenario: Level unlocked
 - **WHEN** the singer completes Missing word for line 2 with at least two stars
 - **THEN** Build the line becomes available for line 2
+
+#### Scenario: Discover in a long couplet
+- **WHEN** she discovers line 8 of a couplet of 12 lines
+- **THEN** she sees lines 6, 7 and 8, and reaches the button without scrolling
 
 ### Requirement: Missing-word choices
 A missing-word question SHALL hide one content word of the target line and offer exactly
@@ -71,8 +76,9 @@ similar length.
 ### Requirement: Build the line by tapping
 Build the line SHALL show the line's words shuffled as large buttons (at most 8 words per
 round; longer lines are split into halves), the singer taps them in order, and a wrong tap
-SHALL shake the button and leave her answer unchanged. After two wrong taps in a row the right
-button SHALL be highlighted with a short hint (the same applies to "Put the lines in order").
+SHALL shake the button, blink it in the warning color and leave her answer unchanged. After two wrong taps in a row the right
+button SHALL be highlighted with a short hint. The same applies to "Put the lines in order". With
+reduced motion, the warning color SHALL show without blinking.
 
 #### Scenario: Long line
 - **WHEN** the target line has 12 words

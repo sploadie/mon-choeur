@@ -55,6 +55,16 @@ can be skipped. Both SHALL end with "Je savais / Presque / Pas encore".
 - **WHEN** she passes or fails a whole couplet
 - **THEN** her mastery percentage does not change
 
+### Requirement: A long couplet fits on the screen
+When reciting a couplet, only the next line SHALL wait as an empty box, with the number of lines
+above. Lines already revealed SHALL make room when the screen is full. The line just revealed SHALL
+always stay. The first letters, when asked for, SHALL show for the whole couplet until the first
+line is revealed.
+
+#### Scenario: Twelve lines on a small phone
+- **WHEN** she reveals line 8 of 12 at the normal text size
+- **THEN** line 8 and the button are both on the screen, without scrolling
+
 ### Requirement: Couplets at any time
 Each couplet SHALL offer a pass and the whole couplet from the game's hub, whatever the level of
 its lines. After an exercise on a single line, the app SHALL offer the next line of the couplet.
