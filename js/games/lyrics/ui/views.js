@@ -35,13 +35,34 @@ function once(fn) {
   };
 }
 
+/**
+ * Hide lines until the screen needs no scrolling: from the top, then those after `keep`, which
+ * always stays. `dots` ("…") stands for the lines hidden above. Call it once the exercise is on
+ * the page.
+ */
+function fitScreen(rows, dots, keep) {
+  const tooTall = () => document.documentElement.scrollHeight > window.innerHeight;
+  const at = rows.indexOf(keep);
+  for (const el of [...rows.slice(0, at), ...rows.slice(at + 1)]) {
+    if (!tooTall()) return;
+    if (el.hidden) continue;
+    el.hidden = true;
+    if (rows.indexOf(el) < at) dots.hidden = false;
+  }
+}
+
+const moreAbove = (hidden) => h('li.lyric.more-above', { 'aria-hidden': 'true', hidden }, '…');
+
 // --- Discover ------------------------------------------------------------------
 
 function discover(ex, done) {
-  const list = h('ol.lyric-list', ex.lines.map((l) => h(`li.lyric${l.target ? '.target' : ''}${l.vocalise ? '.vocalise' : ''}`,
+  const dots = moreAbove(!ex.cut);
+  const rows = ex.lines.map((l) => h(`li.lyric${l.target ? '.target' : ''}${l.vocalise ? '.vocalise' : ''}`,
     { 'aria-current': l.target ? 'true' : null },
     l.target ? h('span.visually-hidden', t('a11y.target')) : null,
-    l.vocalise ? vocal(l.text) : l.text)));
+    l.vocalise ? vocal(l.text) : l.text));
+  const list = h('ol.lyric-list', dots, rows);
+  requestAnimationFrame(() => fitScreen(rows, dots, rows.at(-1)));
   const action = h('div.action-slot', button(t('ex.discover.done'), { icon: icons.check, onClick: () => done({ stars: 3 }) }));
   return { body: [...intro('ex.discover.title', 'ex.discover.help'), h('p.group-label', ex.groupLabel), list], action };
 }
@@ -210,7 +231,11 @@ function whole(ex, done) {
       : h('li.lyric.whole-line', { 'aria-label': t('ex.whole.hidden', { n }) }, '…') };
   });
   const hidden = rows.filter((r) => !r.l.vocalise);
-  const list = h('ol.whole-list', rows.map((r) => r.el));
+  const dots = moreAbove(true);
+  const list = h('ol.whole-list', dots, rows.map((r) => r.el));
+  // Only the next line to say is waiting; the ones after it would push the button off the screen.
+  const hideAfter = (r) => rows.slice(rows.indexOf(r) + 1).forEach((x) => { x.el.hidden = true; });
+  hideAfter(hidden[0]);
   const slot = h('div.action-slot');
 
   const grade = (g) => () => finish({ grade: g, stars: helped && g === 'knew' ? 2 : starsFromGrade(g), helped });
@@ -224,7 +249,9 @@ function whole(ex, done) {
     variant: 'secondary',
     onClick: () => {
       helped = true;
-      for (const r of hidden) if (!r.shown) r.el.textContent = r.l.prompt;
+      // The letters of the whole couplet: she reads down to the button.
+      for (const r of rows) r.el.hidden = false;
+      for (const r of hidden) r.el.textContent = r.l.prompt;
       list.classList.add('with-letters');
       letters.remove();
     },
@@ -234,20 +261,26 @@ function whole(ex, done) {
   const show = h('button.btn.btn-primary', { type: 'button' }, label);
   show.addEventListener('click', () => {
     const r = hidden[shown++];
-    r.shown = true;
+    r.el.hidden = false; // it may have made room for the line before
     r.el.textContent = r.l.text;
     r.el.removeAttribute('aria-label');
     r.el.classList.add('shown');
-    r.el.scrollIntoView?.({ block: 'nearest' });
     letters.remove(); // too late for a hint: she is checking now
+    const next = hidden[shown];
+    if (next) {
+      rows.slice(rows.indexOf(r) + 1, rows.indexOf(next) + 1).forEach((x) => { x.el.hidden = false; });
+      hideAfter(next);
+    }
     label.textContent = t('ex.whole.next');
     if (shown === hidden.length) {
       replace(slot, grades());
       slot.querySelector('button')?.focus({ preventScroll: true });
     }
+    fitScreen(rows.map((x) => x.el), dots, r.el);
+    r.el.scrollIntoView?.({ block: 'nearest' });
   });
   replace(slot, h('div.stack', show, letters));
-  return { body: [...intro('ex.whole.title', 'ex.whole.help', h('p.group-label', ex.groupLabel)), list], action: slot };
+  return { body: [...intro('ex.whole.title', 'ex.whole.help', h('p.group-label', t('ex.whole.count', { group: ex.groupLabel, n: hidden.length }))), list], action: slot };
 }
 
 // --- What comes next / whole song -------------------------------------------------

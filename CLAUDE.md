@@ -66,6 +66,7 @@ Read this first. It holds what earlier sessions learned and decided, so work can
   - A review date only moves when the line was due, because known lines come back in every pass.
   - `wholes[groupKey] = {last, done, knew}` sits next to `items` in a game's progress. It never changes the percentages.
   - Phrases of a section may not follow each other in time (second endings): play them with `runsOf()`.
+- **Long couplets.** A couplet can have 12 lines. An exercise that lists its lines must keep its button on the screen (`fitScreen()` in `js/games/lyrics/ui/views.js`).
 - **Colors.**
   - `data-voice="s|a|t|b|x"` on an element sets `--voice` and `--voice-soft` for everything inside it (`x`: a solo or no voice). Get the value from `voiceKey(song, partId)`.
   - Text on a voice color is always `--on-voice`. Progress and levels are drawn in `--ink`, never in the voice color (yellow on white can't be seen).
@@ -101,6 +102,7 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 - **Merged:** `feat/four-voices-theme` (PR #3), the "Quatre voix" theme (`add-four-voices-theme`). Left: 4.3, the check on a real iPhone.
 - **Merged:** `feat/hide-harmony` (PR #4): the card of game 3 is hidden.
 - **Merged:** `feat/couplet-run` (`add-couplet-run`): sessions go through a couplet line by line, then the whole couplet in one go. Left: 3.3, the check on a real iPhone.
+- `fix/discover-and-order`: "Découvrir" and "En entier" fit a 12-line couplet on the screen; a mistake while ordering lines or words blinks red.
 - **Ideas not started (wait for the owner):**
   - The other voices' notes on the listening screens (issue #2).
   - A "this note sounds wrong" flag for the singer.

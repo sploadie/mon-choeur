@@ -18,6 +18,8 @@ Playback was sped up for the long runs, except where noted.
 - ✅ Practice player: whole sections in the list; "Corriger les notes" goes to a phrase of that section
 - ✅ A session saved half-way by the previous version goes on, in both games
 - ✅ An address with an unknown section goes back to the hub
+- ✅ A couplet of 12 invented lines (2026-12-25): "Découvrir" and "En entier" need no scrolling at 390 × 844 and 375 × 667 with normal text. With larger text on the small screen, some steps still scroll
+- ✅ A mistake in "Remettre dans l'ordre" blinks red twice; with reduced motion, it stays red for a second
 - ✅ No console errors
 
 Second endings are covered by a unit test only (`test/part-core.test.mjs`).
@@ -27,4 +29,5 @@ Second endings are covered by a unit test only (`test/part-core.test.mjs`).
 - ⬜ 📱 A daily session in each game, sound included
 - ⬜ 📱 The list follows the music without moving the page during "En entier"
 - ⬜ 📱 Choosing a whole section in the "Quoi ?" list
+- ⬜ 📱 The same long couplet with Safari's bars and from the home screen
 - ⬜ A section with a second ending, from her real songs

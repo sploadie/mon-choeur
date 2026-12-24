@@ -438,6 +438,7 @@ a.line-row:active { background: var(--voice-soft); }
 
 .lyric-list { display: grid; gap: 0.35rem; counter-reset: none; }
 .lyric-list .lyric { padding: 0.45rem 0.8rem; border-radius: var(--radius-sm); color: var(--muted); }
+.lyric-list .lyric.more-above, .whole-list .more-above { padding-block: 0; line-height: 1; color: var(--muted); }
 .lyric-list .lyric.target { color: var(--on-voice); background: var(--voice); font-weight: 600; font-size: 1.4rem; }
 
 .line-with-blanks { margin: 0.3rem 0; }
@@ -627,6 +628,10 @@ details.fine summary { min-height: var(--tap); display: flex; align-items: cente
 /* ---------- Motion ---------- */
 
 .shake { animation: shake 0.4s ease; }
+/* Exercises where a mistake leaves no mark: the tile also blinks, twice. */
+.choice:not(.wrong).shake, .chip.shake { animation: shake 0.4s ease, mistake 0.9s ease; }
+@keyframes mistake { 15%, 40%, 65%, 85% { border-color: var(--danger-text); background: var(--danger-text); color: var(--bg); } 52% { border-color: var(--danger-text); background: var(--danger-soft); color: var(--danger-text); } }
+@keyframes mistake-still { from, to { border-color: var(--danger-text); background: var(--danger-text); color: var(--bg); } }
 @keyframes shake { 20%, 60% { transform: translateX(-6px); } 40%, 80% { transform: translateX(6px); } }
 @keyframes pop { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
 @keyframes rise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
@@ -637,6 +642,7 @@ details.fine summary { min-height: var(--tap); display: flex; align-items: cente
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  .choice:not(.wrong).shake, .chip.shake { animation: mistake-still 0.9s !important; }
 }
 
 @media (min-width: 700px) {
