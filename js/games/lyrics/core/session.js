@@ -1,78 +1,52 @@
 // The daily practice session behind the "Continuer" button. Serialisable, resumable.
 //
 // session = { id, day, index, entries: Entry[], results: Result[] }
-// Entry: { kind: 'item', lineId, mode: 'review'|'climb'|'retry' }
-//      | { kind: 'group', type: 'next'|'order', groupKey }
+// Entry: { kind: 'item', lineId, mode: 'review'|'pass'|'climb'|'retry' }  (see shared/couplet.js)
+//      | { kind: 'group', type: 'close'|'whole'|'next'|'order', groupKey }
 //      | { kind: 'song', type: 'chain' }
 
-import { shuffle } from './rng.js';
-import { isDue, effectiveLevel } from './mastery.js';
-import { LADDER } from './exercises.js';
+import { rules } from './mastery.js';
+import { planSession, allKnown } from '../../shared/couplet.js';
 
-export const MAX_ENTRIES = 10;
-const MAX_REVIEWS = 4;
+export { MAX_ENTRIES } from '../../shared/couplet.js';
 const MAX_WITH_RETRIES = 13;
 
 /**
  * @param {object} o
  * @param {ReturnType<import('./script.js').buildModel>} o.model
  * @param {Record<string, object>} o.itemsState
+ * @param {Record<string, object>} [o.wholes]
  * @param {string} o.today
  * @param {boolean} o.chainDone
+ * @param {string|null} [o.only]  a group key: this couplet only
  * @param {() => number} o.rng
  */
-export function composeSession({ model, itemsState = {}, today, chainDone = false, rng }) {
-  const entries = [];
-  const order = model.items;
-  const lineOf = new Map(order.map((l) => [l.lineId, l]));
+export function composeSession({ model, itemsState = {}, wholes = {}, today, chainDone = false, only = null, rng }) {
+  const itemOf = (id) => model.script.lines[model.firstIndex.get(id)];
+  let entries = planSession({ groups: model.groups, itemOf, itemsState, wholes, rules, today, only });
 
-  // 1. Due reviews, most overdue first.
-  const due = order
-    .filter((l) => isDue(itemsState[l.lineId], today))
-    .sort((a, b) => (itemsState[a.lineId].due < itemsState[b.lineId].due ? -1 : itemsState[a.lineId].due > itemsState[b.lineId].due ? 1 : a.index - b.index))
-    .slice(0, MAX_REVIEWS);
-  for (const l of due) entries.push({ kind: 'item', lineId: l.lineId, mode: 'review' });
-  const inSession = new Set(due.map((l) => l.lineId));
-
-  // 2. Climb the ladder on the next unfinished lines, in sung order.
-  let lastGroup = due.length ? model.groupOf.get(due[due.length - 1].lineId) : null;
-  let climbed = 0;
-  for (const l of order) {
-    if (entries.length >= MAX_ENTRIES - 1 || climbed >= 2) break;
-    if (inSession.has(l.lineId)) continue;
-    const remaining = LADDER.length - effectiveLevel(itemsState[l.lineId], lineOf.get(l.lineId));
-    if (remaining <= 0) continue;
-    const steps = Math.min(3, remaining, MAX_ENTRIES - 1 - entries.length);
-    for (let s = 0; s < steps; s++) entries.push({ kind: 'item', lineId: l.lineId, mode: 'climb' });
-    inSession.add(l.lineId);
-    lastGroup = model.groupOf.get(l.lineId);
-    climbed++;
-  }
-
-  // 3. Everything learnt and nothing due: practise ahead + the full-song run.
-  if (!entries.length) {
-    const ahead = shuffle(order, rng)
-      .sort((a, b) => ((itemsState[a.lineId]?.due ?? '') < (itemsState[b.lineId]?.due ?? '') ? -1 : 1))
-      .slice(0, MAX_REVIEWS);
-    for (const l of ahead) entries.push({ kind: 'item', lineId: l.lineId, mode: 'review' });
-    if (ahead.length) lastGroup = model.groupOf.get(ahead[ahead.length - 1].lineId);
-    if (!chainDone) entries.push({ kind: 'song', type: 'chain' });
-  }
-
-  // 4. Finish with an order exercise on the section just practised.
-  if (lastGroup && entries.length < MAX_ENTRIES && !entries.some((e) => e.kind === 'song')) {
-    const group = model.groups.find((g) => g.key === lastGroup);
-    if (group && group.itemIds.length >= 3) entries.push({ kind: 'group', type: 'order', groupKey: group.key });
-    else if (group) entries.push({ kind: 'group', type: 'next', groupKey: group.key });
+  // Every line known, nothing to review, the full run never done: it takes the couplet's place.
+  if (only == null && !chainDone && allKnown(rules, itemsState, model.groups, itemOf)
+      && !entries.some((e) => e.mode === 'review')) {
+    entries = [...entries.filter((e) => e.kind === 'item' && e.groupKey === entries[0].groupKey), { kind: 'song', type: 'chain' }];
   }
 
   return {
     id: `${today}-${Math.floor(rng() * 1e9).toString(36)}`,
     day: today,
     index: 0,
-    entries: entries.slice(0, MAX_ENTRIES),
+    entries,
     results: [],
   };
+}
+
+/** Where a missed line comes back: after the pass, never in the middle of the couplet. */
+function retryAt(entries, index) {
+  const key = entries.slice(index).find((e) => e.mode === 'pass')?.groupKey;
+  if (key == null) return Math.min(entries.length, index + 3);
+  let at = entries.findLastIndex((e) => e.mode === 'pass' && e.groupKey === key) + 1;
+  while (entries[at]?.mode === 'retry') at++; // several missed lines come back in order
+  return at;
 }
 
 export const isFinished = (session) => !session || session.index >= session.entries.length;
@@ -84,8 +58,7 @@ export function advance(session, result) {
   if (result?.grade === 'notyet' && current?.kind === 'item'
       && entries.length < MAX_WITH_RETRIES
       && !entries.some((e, i) => i > session.index && e.kind === 'item' && e.lineId === current.lineId)) {
-    const at = Math.min(entries.length, session.index + 3);
-    entries.splice(at, 0, { kind: 'item', lineId: current.lineId, mode: 'retry' });
+    entries.splice(retryAt(entries, session.index), 0, { kind: 'item', lineId: current.lineId, mode: 'retry' });
   }
   return { ...session, entries, index: session.index + 1, results: [...session.results, result] };
 }

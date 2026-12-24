@@ -82,7 +82,8 @@ notes come from a photo and the printed sheet is the reference.
 
 ### Requirement: Session, scoring and readiness like the lyrics game
 The game SHALL use the lyrics game's rules for stars (0 mistakes = 3), spaced review, the
-daily resumable session (due reviews first, then the next phrases, at most 10 exercises) and
+daily resumable session (due reviews first, then passes over one section, at most 10 exercises,
+see `add-couplet-run`) and
 SHALL declare her part ready when every phrase was "Je savais" in De mémoire on two different
 days. Progress SHALL be stored per song, part and phrase, separately from the lyrics game.
 

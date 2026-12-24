@@ -13,14 +13,15 @@ import { emptyItem, starsFromGrade, knownTwice } from '../../shared/ladder.js';
 import { makeRng } from '../../lyrics/core/rng.js';
 import { getPartModel, partGame } from '../index.js';
 import { createExercise, rules } from '../core/exercises.js';
-import { itemById } from '../core/model.js';
+import { itemById, runsOf } from '../core/model.js';
+import { isKnown, applyWhole, nextInGroup } from '../../shared/couplet.js';
 import {
   composeSession, advance, isFinished, entrySeed, sessionStars, isSessionValid,
 } from '../core/session.js';
-import { partExerciseView } from './views.js';
+import { partExerciseView, wholeView } from './views.js';
 
 function praise(result) {
-  if (result.grade === 'notyet') return t('praise.notyet');
+  if (result.grade === 'notyet' && result.type !== 'whole') return t('praise.notyet');
   const list = tList(`praise.${result.stars}`);
   return list[Math.floor(Math.random() * list.length)];
 }
@@ -52,14 +53,16 @@ function runner(id, mode, single = null) {
   const { model, gs } = ctx;
   const hub = `#/chant/${enc(id)}/partition`;
   const today = app.today();
-  if (single && !itemById(model, single.lineId)) {
+  const groupOf = (key) => model.groups.find((g) => g.key === key);
+  const known = (key) => isKnown(rules, gs.items, groupOf(key)?.itemIds ?? [], (pid) => itemById(model, pid));
+  if ((single?.lineId && !itemById(model, single.lineId)) || (single?.groupKey && !groupOf(single.groupKey))) {
     // Not one of her phrases (another voice's, or gone after a re-import).
     navigate(`/chant/${enc(id)}/partition`, { replace: true });
     return null;
   }
 
-  const newSession = () => (mode === 'session'
-    ? composeSession({ model, itemsState: gs.items, today, rng: makeRng(Date.now()) })
+  const newSession = () => (mode !== 'single'
+    ? composeSession({ model, itemsState: gs.items, wholes: gs.wholes, today, only: single?.groupKey ?? null, rng: makeRng(Date.now()) })
     : { id: `single-${Date.now()}`, day: today, index: 0, entries: [single], results: [] });
 
   let session;
@@ -77,7 +80,7 @@ function runner(id, mode, single = null) {
 
   const topbar = () => {
     const total = session.entries.length;
-    const showCount = mode === 'session' && total > 1 && !isFinished(session);
+    const showCount = mode !== 'single' && total > 1 && !isFinished(session);
     return h('header.topbar',
       h('div.topbar-inner',
         h('a.topbar-back', { href: hub, 'aria-label': t('run.quit') }, svg(icons.close), h('span', t('run.quit'))),
@@ -105,9 +108,11 @@ function runner(id, mode, single = null) {
     audio.stop();
     if (isFinished(session)) return showEnd();
     const entry = session.entries[session.index];
-    const item = itemById(model, entry.lineId);
-    const type = item ? rules.nextExerciseType(gs.items[entry.lineId], item) : null;
-    const ex = item ? createExercise(model, { type, phraseId: entry.lineId }, entrySeed(session)) : null;
+    const item = entry.kind === 'item' ? itemById(model, entry.lineId) : null;
+    // The whole couplet closes a session only if every phrase is known by now.
+    const whole = entry.type === 'whole' || (entry.type === 'close' && known(entry.groupKey));
+    const type = item ? rules.nextExerciseType(gs.items[entry.lineId], item) : whole ? 'whole' : null;
+    const ex = whole ? { runs: runsOf(model, entry.groupKey), groupLabel: groupOf(entry.groupKey).label } : item ? createExercise(model, { type, phraseId: entry.lineId }, entrySeed(session)) : null;
     if (!ex) {
       session = advance(session, null);
       persist();
@@ -115,8 +120,12 @@ function runner(id, mode, single = null) {
     }
     const main = h('main.content.exercise');
     const bottom = h('div.bottom-inner');
-    const view = partExerciseView(ex, (result) => onResult(entry, type, result, main, bottom), model);
-    replace(main, ...view.body);
+    const finish = (result) => onResult(entry, type, result, main, bottom);
+    const view = whole ? wholeView(ex, finish, model) : partExerciseView(ex, finish, model);
+    const place = entry.mode === 'pass'
+      ? h('p.run-place', t('run.place', { group: groupOf(entry.groupKey).label, i: entry.i, n: entry.n }))
+      : null;
+    replace(main, place, ...view.body);
     replace(bottom, view.action);
     root.classList.remove('ended');
     replace(root, topbar(), main, h('div.bottom-bar', bottom));
@@ -127,7 +136,12 @@ function runner(id, mode, single = null) {
 
   function onResult(entry, type, result, main, bottom) {
     const full = { ...result, stars: result.stars ?? starsFromGrade(result.grade), type };
-    gs.items[entry.lineId] = rules.applyResult(gs.items[entry.lineId] ?? emptyItem(), type, full, today);
+    if (type === 'whole') {
+      gs.wholes ??= {};
+      gs.wholes[entry.groupKey] = applyWhole(gs.wholes[entry.groupKey], result, today);
+    } else {
+      gs.items[entry.lineId] = rules.applyResult(gs.items[entry.lineId] ?? emptyItem(), type, full, today);
+    }
     recordPracticeDay(app.progress, today);
     session = advance(session, full);
     persist();
@@ -146,6 +160,10 @@ function runner(id, mode, single = null) {
     const won = sessionStars(session);
     const streak = currentStreak(app.progress, today);
     const nothing = session.entries.length === 0;
+    const nowKnown = session.entries
+      .filter((e, i) => session.results[i]?.type === 'whole' && session.results[i].grade === 'knew' && known(e.groupKey))
+      .map((e) => groupOf(e.groupKey));
+    const nextPhrase = mode === 'single' && single.kind === 'item' ? nextInGroup(model.groups, single.lineId) : null;
     const again = () => {
       if (mode === 'session') gs.session = null;
       session = newSession();
@@ -156,15 +174,19 @@ function runner(id, mode, single = null) {
       ? [h('h1', t('part.session')), notice(t('run.empty'), { icon: icons.badge, variant: 'success' })]
       : [
         h('div.end-hero', stars(Math.min(3, Math.max(1, Math.round(won / Math.max(1, session.results.filter(Boolean).length)))), 3, { big: true })),
-        h('h1.center', mode === 'session' ? t('end.title') : praise({ stars: session.results.at(-1)?.stars ?? 3 })),
+        h('h1.center', mode === 'session' ? t('end.title') : mode === 'group' ? t('end.group') : praise({ stars: session.results.at(-1)?.stars ?? 3 })),
         h('p.center.lead', t('end.stars', { n: won })),
         streak > 0 ? h('p.streak.center', svg(icons.flame), t('end.streak', { n: streak })) : null,
         progressBar(mastery, { label: t('game.mastery') }),
+        ...nowKnown.map((g) => notice(t('end.known', { group: g.label }), { icon: icons.badge, variant: 'success' })),
         ready ? notice(t('end.ready'), { icon: icons.badge, variant: 'success' }) : null,
       ];
     const actions = mode === 'session'
       ? h('div.stack', button(t('end.back'), { href: `#/chant/${enc(id)}` }), nothing ? null : button(t('end.again'), { variant: 'secondary', onClick: again }))
-      : h('div.stack', button(t('run.again'), { onClick: again }), button(t('part.toHub'), { variant: 'secondary', href: hub }));
+      : h('div.stack',
+        nextPhrase ? button(t('run.nextLine'), { href: `${hub}/phrase/${enc(nextPhrase)}`, icon: icons.play }) : null,
+        button(t('run.again'), { variant: nextPhrase ? 'secondary' : 'primary', onClick: again }),
+        button(t('part.toHub'), { variant: nextPhrase ? 'ghost' : 'secondary', href: hub }));
     root.classList.add('ended');
     replace(root, topbar(), nothing ? null : ribbons(), h('main.content.end', ...body), h('div.bottom-bar', h('div.bottom-inner', actions)));
     syncThemeColor();
@@ -177,3 +199,6 @@ function runner(id, mode, single = null) {
 
 export const partSessionScreen = ({ id }) => runner(id, 'session');
 export const partPhraseScreen = ({ id, phraseId }) => runner(id, 'single', { kind: 'item', lineId: phraseId, mode: 'climb' });
+export const partGroupScreen = ({ id, gkey, type }) => (type === 'entier'
+  ? runner(id, 'single', { kind: 'group', type: 'whole', groupKey: gkey })
+  : runner(id, 'group', { groupKey: gkey }));

@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readJson, demoSong, englishExample } from './helpers.mjs';
-import { buildPartModel, hasNotes, mixVoices, itemById } from '../js/games/part/core/model.js';
+import { buildPartModel, hasNotes, mixVoices, itemById, runsOf } from '../js/games/part/core/model.js';
 import { createExercise, firstNoteChoices, alteredVersion, scoreTaps, rules, isApplicable } from '../js/games/part/core/exercises.js';
-import { composeSession } from '../js/games/part/core/session.js';
+import { composeSession, isSessionValid } from '../js/games/part/core/session.js';
 import { makeRng } from '../js/games/lyrics/core/rng.js';
 import { scaleOf } from '../js/music/pitch.js';
 
@@ -103,14 +103,42 @@ test('part exercises: rhythm taps, constant delay compensated', () => {
   assert.equal(scoreTaps(onsets, []).hits, 0);
 });
 
-test('part session: next phrases climb, due reviews first', () => {
+test('part session: passes over a couplet, due phrases of others first', () => {
   const s = buildPartModel(demoSong(), 'S');
   const fresh = composeSession({ model: s, itemsState: {}, today: '2026-12-20', rng: makeRng(1) });
-  assert.deepEqual(fresh.entries.map((e) => e.lineId), ['ph1', 'ph1', 'ph1', 'ph2', 'ph2', 'ph2']);
-  const state = { ph3: { level: 2, box: 1, due: '2026-12-19', knewDays: [] } };
+  assert.deepEqual(fresh.entries.map((e) => e.lineId), ['ph1', 'ph2', 'ph3', 'ph4', 'ph1', 'ph2', 'ph3', 'ph4']);
+  assert.equal(isSessionValid(fresh, s), true);
+  const state = { ph6: { level: 2, box: 1, due: '2026-12-19', knewDays: [] } };
   const next = composeSession({ model: s, itemsState: state, today: '2026-12-20', rng: makeRng(1) });
-  assert.equal(next.entries[0].lineId, 'ph3');
-  assert.equal(next.entries[0].mode, 'review');
+  assert.deepEqual([next.entries[0].lineId, next.entries[0].mode], ['ph6', 'review']);
+});
+
+test('part session: the whole couplet closes it once every phrase can be known', () => {
+  const s = buildPartModel(demoSong(), 'S');
+  const nearly = Object.fromEntries(s.groups[0].itemIds.map((id) => [id, { level: 5, box: 1, due: null, knewDays: [] }]));
+  const ses = composeSession({ model: s, itemsState: nearly, today: '2026-12-20', rng: makeRng(1) });
+  assert.deepEqual(ses.entries[4], { kind: 'group', type: 'close', groupKey: s.groups[0].key });
+  assert.equal(isSessionValid(ses, s), true);
+  assert.equal(isSessionValid({ entries: [{ kind: 'group', groupKey: 'gone' }] }, s), false);
+});
+
+test('stretches of a couplet: together when they follow, apart after a repeat', () => {
+  const s = buildPartModel(demoSong(), 'S');
+  for (const g of s.groups) {
+    const runs = runsOf(s, g.key);
+    assert.deepEqual(runs.flatMap((r) => r.items.map((i) => i.id)).sort(), [...g.itemIds].sort());
+    assert.equal(runs.length, 1);
+    assert.ok(runs[0].leadStartQ <= runs[0].startQ && runs[0].startQ < runs[0].endQ);
+  }
+  // Second ending: played after going back to the start of the section.
+  const inst = (measure, startQ) => ({ measure, startQ });
+  const item = (id, startQ, endQ, measures) => ({ id, startQ, leadStartQ: startQ, endQ, measures });
+  const model = {
+    groups: [{ key: 'g', itemIds: ['a', 'b1', 'b2'] }],
+    items: [item('a', 0, 8, [1, 2]), item('b1', 8, 12, [3, 3]), item('b2', 20, 24, [4, 4])],
+    perf: { instances: [inst(1, 0), inst(2, 4), inst(3, 8), inst(1, 12), inst(2, 16), inst(4, 20)] },
+  };
+  assert.deepEqual(runsOf(model, 'g').map((r) => r.items.map((i) => i.id)), [['a', 'b1'], ['b2']]);
 });
 
 test('part mix: presets', () => {

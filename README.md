@@ -13,6 +13,7 @@ Start with [CLAUDE.md](CLAUDE.md): rules, commands, status and next steps.
 | `openspec/changes/add-song-format/` | Song JSON format + import skill (implemented). |
 | `openspec/changes/add-app-shell/` | PWA frame, song library, progress (implemented). |
 | `openspec/changes/add-lyrics-game/` | Lyrics game "Les paroles" (implemented). |
+| `openspec/changes/add-couplet-run/` | Learning by couplet, in both games (implemented). |
 | `openspec/changes/add-part-game/` | Notes game "Ma partition": exercises, practice player, note fixer (implemented). |
 | `openspec/changes/add-four-voices-theme/` | "Quatre voix" theme: one color per voice, light and dark. |
 | `.claude/skills/choir-sheet-import/` | Skill for agents: sheet-music photos → `*.song.json`. Self-contained; zip it to use elsewhere. |

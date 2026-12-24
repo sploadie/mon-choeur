@@ -107,7 +107,7 @@ state or a timer by default, and SHALL end with an encouraging message and the s
 ### Requirement: Mastery and spaced review
 Each line SHALL have a mastery value (0–100) from its highest passed level and recent
 self-grades, and a next-review date that grows after successes (1, 3, 7, 14, 30 days) and
-resets to the same day after "Not yet". Section and song mastery SHALL be averages over
+resets to the same day after "Not yet". A success before that date SHALL leave it as it is. Section and song mastery SHALL be averages over
 lines that need memorisation.
 
 #### Scenario: Review comes back
@@ -115,8 +115,8 @@ lines that need memorisation.
 - **THEN** it is included in the next practice session
 
 ### Requirement: Daily practice session
-"Continue" SHALL start a session of about 10 exercises: due reviews first, then the next
-unfinished line, ending with one order exercise on the section just practised. The session
+"Continue" SHALL start a session of about 10 exercises: a few due reviews, then passes over the
+lines of one couplet, then an exercise on that couplet (see `add-couplet-run`). The session
 SHALL be resumable if the app is closed.
 
 #### Scenario: Closed mid-session

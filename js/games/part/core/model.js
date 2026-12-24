@@ -119,6 +119,32 @@ function rangeOf(part, notes) {
   return { low: Number.isFinite(low) ? low : 60, high: Number.isFinite(high) ? high : 72 };
 }
 
+/**
+ * The phrases of a group as stretches of music she sings without a jump. A second ending comes
+ * after the repeat, so it is a stretch of its own.
+ * @returns {{ startQ: number, leadStartQ: number, endQ: number, items: object[] }[]}
+ */
+export function runsOf(model, groupKey) {
+  const group = model.groups.find((g) => g.key === groupKey);
+  const items = (group?.itemIds ?? []).map((id) => itemById(model, id)).sort((a, b) => a.startQ - b.startQ);
+  const runs = [];
+  for (const it of items) {
+    const run = runs.at(-1);
+    const before = run?.items.at(-1);
+    // Measures played between the two phrases: forward only, or the music went elsewhere.
+    const between = before ? model.perf.instances.filter((m) => m.startQ >= before.endQ - EPS && m.startQ < it.startQ - EPS) : [];
+    const follows = before && it.measures[0] > before.measures[0]
+      && between.every((m) => m.measure >= before.measures[1] && m.measure <= it.measures[0]);
+    if (follows) {
+      run.items.push(it);
+      run.endQ = Math.max(run.endQ, it.endQ);
+    } else {
+      runs.push({ startQ: it.startQ, leadStartQ: it.leadStartQ, endQ: it.endQ, items: [it] });
+    }
+  }
+  return runs;
+}
+
 export const itemById = (model, id) => model.items.find((i) => i.id === id) ?? null;
 
 /**

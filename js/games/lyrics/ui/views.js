@@ -198,6 +198,58 @@ function memory(ex, done) {
   return selfGraded(ex, done, { titleKey: 'ex.memory.title', helpKey: 'ex.memory.help', prompt });
 }
 
+// --- The whole couplet ------------------------------------------------------------
+
+function whole(ex, done) {
+  const finish = once(done);
+  let helped = false;
+  const rows = ex.lines.map((l) => {
+    const n = ex.lines.filter((x) => !x.vocalise).indexOf(l) + 1;
+    return { l, el: l.vocalise
+      ? h('li.lyric.whole-vocalise', vocal(l.text))
+      : h('li.lyric.whole-line', { 'aria-label': t('ex.whole.hidden', { n }) }, '…') };
+  });
+  const hidden = rows.filter((r) => !r.l.vocalise);
+  const list = h('ol.whole-list', rows.map((r) => r.el));
+  const slot = h('div.action-slot');
+
+  const grade = (g) => () => finish({ grade: g, stars: helped && g === 'knew' ? 2 : starsFromGrade(g), helped });
+  const grades = () => h('div.grades',
+    h('p.grade-question', t('ex.grade.question')),
+    button(t('ex.grade.knew'), { variant: 'success', icon: icons.check, onClick: grade('knew') }),
+    button(t('ex.grade.almost'), { variant: 'secondary', onClick: grade('almost') }),
+    button(t('ex.grade.notyet'), { variant: 'secondary', onClick: grade('notyet') }));
+
+  const letters = button(t('ex.whole.letters'), {
+    variant: 'secondary',
+    onClick: () => {
+      helped = true;
+      for (const r of hidden) if (!r.shown) r.el.textContent = r.l.prompt;
+      list.classList.add('with-letters');
+      letters.remove();
+    },
+  });
+  let shown = 0;
+  const label = h('span', t('ex.whole.first'));
+  const show = h('button.btn.btn-primary', { type: 'button' }, label);
+  show.addEventListener('click', () => {
+    const r = hidden[shown++];
+    r.shown = true;
+    r.el.textContent = r.l.text;
+    r.el.removeAttribute('aria-label');
+    r.el.classList.add('shown');
+    r.el.scrollIntoView?.({ block: 'nearest' });
+    letters.remove(); // too late for a hint: she is checking now
+    label.textContent = t('ex.whole.next');
+    if (shown === hidden.length) {
+      replace(slot, grades());
+      slot.querySelector('button')?.focus({ preventScroll: true });
+    }
+  });
+  replace(slot, h('div.stack', show, letters));
+  return { body: [...intro('ex.whole.title', 'ex.whole.help', h('p.group-label', ex.groupLabel)), list], action: slot };
+}
+
 // --- What comes next / whole song -------------------------------------------------
 
 function nextLine(ex, done, { titleKey = 'ex.next.title', counter = false } = {}) {
@@ -294,6 +346,7 @@ export function exerciseView(ex, done) {
     case 'letters': return letters(ex, done);
     case 'memory': return memory(ex, done);
     case 'next': return nextLine(ex, done);
+    case 'whole': return whole(ex, done);
     case 'chain': return nextLine(ex, done, { titleKey: 'ex.chain.title', counter: true });
     case 'order': return order(ex, done);
     default: throw new Error(`no view for ${ex.type}`);

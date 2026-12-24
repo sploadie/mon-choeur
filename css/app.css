@@ -407,6 +407,9 @@ a.line-row:active { background: var(--voice-soft); }
 .line-row.vocalise .lyric { color: var(--muted); flex: none; }
 .line-meta { margin-left: auto; display: grid; justify-items: end; gap: 0.25rem; flex: none; }
 .group-actions { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem; border-top: 1px solid var(--line); margin-top: 0.2rem; }
+.group-card > .btn { margin-top: 0.5rem; }
+.group-card > .btn + .group-actions { border-top: 0; }
+.group-known { margin: 0; padding: 0 0.4rem; }
 .chain-card { display: flex; align-items: center; gap: 0.8rem; margin-top: 0.8rem; }
 .chain-card h2 { margin: 0 0 0.1rem; font-size: 1.05rem; }
 .chain-card p { margin: 0; font-size: 0.88rem; }
@@ -419,6 +422,9 @@ a.line-row:active { background: var(--voice-soft); }
 .run-progress .progress-track { width: 100%; }
 
 .exercise { display: flex; flex-direction: column; gap: 0.8rem; }
+/* Where she is in the couplet, during a pass. */
+.run-place { margin: 0; font-size: 0.85rem; font-weight: 700; color: var(--muted); }
+.run-place + .ex-kicker { margin-top: -0.5rem; }
 .ex-kicker { margin: 0; font-size: 0.9rem; font-weight: 700; }
 .ex-help { font-size: 1.3rem; margin: -0.5rem 0 0; text-wrap: pretty; }
 .group-label { margin: 0; color: var(--muted); font-weight: 600; }
@@ -477,6 +483,13 @@ a.line-row:active { background: var(--voice-soft); }
 .chip.used { visibility: hidden; }
 .chip.pulse { border-color: var(--ink); background: var(--voice); color: var(--on-voice); animation: wiggle 1s ease-in-out infinite; }
 .hint { margin: 0; text-align: center; }
+
+/* The whole couplet, revealed line by line. */
+.whole-list { display: grid; gap: 0.35rem; }
+.whole-line { padding: 0.4rem 0.8rem; border-radius: var(--radius-sm); border: 3px dashed var(--control); color: var(--muted); }
+.whole-line.shown { border: 3px solid var(--voice); background: var(--voice); color: var(--on-voice); font-weight: 600; animation: rise 0.2s ease both; }
+.with-letters .whole-line:not(.shown) { letter-spacing: 0.04em; color: var(--ink); }
+.whole-vocalise { padding: 0 0.8rem; color: var(--muted); }
 
 .prompt { display: grid; gap: 0.8rem; transition: opacity 0.2s ease; }
 .prompt.dimmed { opacity: 0.55; }
