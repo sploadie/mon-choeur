@@ -7,7 +7,7 @@ import {
   makeLadder, isDue, knownTwice, INTERVALS, GRADES, emptyItem, starsFromMistakes, starsFromGrade,
 } from '../../shared/ladder.js';
 
-const rules = makeLadder({
+export const rules = makeLadder({
   ladder: LADDER,
   selfGraded: ['letters', 'memory'],
   memoryType: 'memory',

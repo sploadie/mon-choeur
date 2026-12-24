@@ -1,0 +1,64 @@
+# Spec Delta
+
+## Purpose
+
+Learning a couplet as a whole, between the single line and the whole song, in "Les paroles" and in
+"Ma partition". "Couplet" stands for any group of lines shown on the hub: verse, refrain, coda.
+
+## ADDED Requirements
+
+### Requirement: A pass goes through the couplet in order
+A pass SHALL give one exercise per line, from the first line of the couplet to the last. Each line
+SHALL get its own next exercise, and a line already known SHALL get the from-memory exercise. The
+screen SHALL say which couplet and which line she is on.
+
+#### Scenario: New couplet
+- **WHEN** she starts a couplet of four new lines
+- **THEN** she discovers line 1, 2, 3 and 4, then gets the missing word of line 1, 2, 3 and 4
+
+#### Scenario: One line already known
+- **WHEN** line 2 is known and the others are new
+- **THEN** the pass is: discover line 1, line 2 from memory, discover line 3, discover line 4
+
+#### Scenario: Not yet
+- **WHEN** she answers "Pas encore" on line 2 during the last pass
+- **THEN** the pass goes on to line 3 and line 2 comes back after the last line
+
+### Requirement: Daily session by couplet
+The daily session SHALL work on the first couplet that is not finished, after a warm-up of a few
+due lines from other couplets, and SHALL stay at 10 exercises at most, retries aside. A couplet of
+more than 7 lines SHALL be worked in parts.
+
+#### Scenario: Reviews elsewhere
+- **WHEN** a line of couplet 1 is due and she is working on couplet 2
+- **THEN** the session starts with that line, then goes through couplet 2
+
+#### Scenario: Couplet finished
+- **WHEN** every line of couplet 1 is known and she has passed it in one go
+- **THEN** the next session works on the couplet after it
+
+### Requirement: The whole couplet in one go
+Once every line is known, the session SHALL end with the whole couplet. In "Les paroles" she
+recites it, reveals it line by line, with the first letters as an optional help. In "Ma partition"
+she listens to it, sings it with her voice, then with the other voices only; the first two steps
+can be skipped. Both SHALL end with "Je savais / Presque / Pas encore".
+
+#### Scenario: Recited without help
+- **WHEN** she answers "Je savais" without having asked for the first letters
+- **THEN** the couplet shows "Su en entier"
+
+#### Scenario: A line is forgotten later
+- **WHEN** she then fails a line of that couplet
+- **THEN** "Su en entier" disappears until the line is known again
+
+#### Scenario: Percentages
+- **WHEN** she passes or fails a whole couplet
+- **THEN** her mastery percentage does not change
+
+### Requirement: Couplets at any time
+Each couplet SHALL offer a pass and the whole couplet from the game's hub, whatever the level of
+its lines. After an exercise on a single line, the app SHALL offer the next line of the couplet.
+
+#### Scenario: From the card
+- **WHEN** she touches "Travailler ce passage" on the refrain
+- **THEN** a pass over the refrain starts, without lines from other couplets

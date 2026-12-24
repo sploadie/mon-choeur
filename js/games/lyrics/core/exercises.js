@@ -7,7 +7,7 @@ import { nextSungIndex } from './script.js';
 
 /** Per-line exercises, easiest first. Level n = LADDER[n - 1] passed. */
 export const LADDER = ['discover', 'missing', 'build', 'letters', 'memory'];
-export const GROUP_TYPES = ['next', 'order'];
+export const GROUP_TYPES = ['next', 'order', 'whole'];
 
 export const levelOf = (type) => LADDER.indexOf(type) + 1;
 
@@ -121,6 +121,16 @@ export function createExercise(model, spec, seed) {
         lines = lines.slice(start, start + MAX_ORDER_LINES);
       }
       return { type: 'order', groupKey: group.key, groupLabel: group.label, lines, order: shuffleChanged(lines.map((_, i) => i), rng) };
+    }
+    case 'whole': {
+      const group = model.groups.find((g) => g.key === spec.groupKey);
+      if (!group?.itemIds.length) return null;
+      return {
+        type: 'whole',
+        groupKey: group.key,
+        groupLabel: group.label,
+        lines: group.lines.map((l) => ({ text: l.text, vocalise: l.vocalise, prompt: l.vocalise ? null : initials(l.text) })),
+      };
     }
     case 'chain': {
       const questions = [];

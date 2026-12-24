@@ -1,0 +1,30 @@
+# Learning by couplet: QA checklist
+
+Legend: ✅ checked, ⬜ still to check, 📱 needs the real iPhone.
+
+Test song: the demo "La Lanterne du lac", in soprano.
+
+## Checked in Chromium, 2026-12-24
+
+Playback was sped up for the long runs, except where noted.
+
+- ✅ "Les paroles", six days in a row from nothing: lines come in order, the whole couplet closes day 3, then the refrain starts (390 × 844, light)
+- ✅ "Ma partition", five days in a row: two passes over the section each day
+- ✅ "En entier" at the end of a session in both games, at 375 × 667 with text at 150 %, dark: no horizontal scroll, no cut button
+- ✅ "Pas encore" during the last pass: the line comes back after the last line
+- ✅ "Su en entier" shows after "Je savais", and not when the first letters were shown
+- ✅ "Travailler ce passage" and "Réciter en entier" from a card; "Phrase suivante" after a single line, absent on the last one
+- ✅ Singing a whole section at real speed: the four phrases light up in order; a step can be skipped
+- ✅ Practice player: whole sections in the list; "Corriger les notes" goes to a phrase of that section
+- ✅ A session saved half-way by the previous version goes on, in both games
+- ✅ An address with an unknown section goes back to the hub
+- ✅ No console errors
+
+Second endings are covered by a unit test only (`test/part-core.test.mjs`).
+
+## To check
+
+- ⬜ 📱 A daily session in each game, sound included
+- ⬜ 📱 The list follows the music without moving the page during "En entier"
+- ⬜ 📱 Choosing a whole section in the "Quoi ?" list
+- ⬜ A section with a second ending, from her real songs

@@ -7,7 +7,7 @@ import { settingsScreen } from './ui/screens/settings.js';
 import { lyricsHubScreen } from './games/lyrics/ui/hub.js';
 import { sessionScreen, lineScreen, groupScreen, chainScreen } from './games/lyrics/ui/runner.js';
 import { partHubScreen } from './games/part/ui/hub.js';
-import { partSessionScreen, partPhraseScreen } from './games/part/ui/runner.js';
+import { partSessionScreen, partPhraseScreen, partGroupScreen } from './games/part/ui/runner.js';
 import { partPlayerScreen } from './games/part/ui/player-screen.js';
 import { audio } from './music/player.js';
 
@@ -23,6 +23,7 @@ route('/chant/:id/paroles/chanson', chainScreen);
 route('/chant/:id/partition', partHubScreen);
 route('/chant/:id/partition/seance', partSessionScreen);
 route('/chant/:id/partition/phrase/:phraseId', partPhraseScreen);
+route('/chant/:id/partition/groupe/:gkey/:type', partGroupScreen);
 route('/chant/:id/partition/lecteur', partPlayerScreen);
 route('/chant/:id/partition/corriger', (p) => partPlayerScreen({ ...p, fix: true }));
 // Leaving a screen stops any sound it started.

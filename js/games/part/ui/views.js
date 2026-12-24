@@ -309,3 +309,73 @@ export function partExerciseView(ex, done, model) {
     default: throw new Error(`unknown exercise ${ex.type}`);
   }
 }
+
+// --- The whole couplet ----------------------------------------------------------------
+
+/** Her phrases as a list; the one being sung lights up. */
+export function phraseList(items) {
+  const lines = items.map((it) => ({ it, el: h('li.player-line', it.vocalise ? `(${it.text}…)` : it.text) }));
+  let current = null;
+  const update = (sec) => {
+    const now = sec == null ? null : lines.find((l) => sec >= l.it.notes[0].start && sec < l.it.notes.at(-1).end) ?? null;
+    if (now === current) return;
+    current?.el.classList.remove('on');
+    now?.el.classList.add('on');
+    // Follow the music inside the list only, without moving the page.
+    if (now) list.scrollTo?.({ top: now.el.offsetTop - list.offsetTop - list.clientHeight / 3, behavior: 'smooth' });
+    current = now;
+  };
+  const list = h('ol.player-lines', lines.map((l) => l.el));
+  return { node: list, update };
+}
+
+const WHOLE_STEPS = [
+  { key: 'listen', preset: 'focus' },
+  { key: 'with', preset: 'focus' },
+  { key: 'without', preset: 'without-mine' },
+];
+
+/** Listen, sing with her voice, sing without it. ex: { runs, groupLabel } */
+export function wholeView(ex, done, model) {
+  const finish = once(done);
+  const list = phraseList(ex.runs.flatMap((r) => r.items));
+  const stepEl = h('span.ex-measures');
+  const help = h('h1.ex-help');
+  const slot = h('div.action-slot');
+  let step = 0;
+
+  const show = () => {
+    const s = WHOLE_STEPS[step];
+    stepEl.textContent = ` · ${t('pex.whole.step', { i: step + 1, n: WHOLE_STEPS.length })}`;
+    help.textContent = t(`pex.whole.${s.key}.help`);
+    const run = async () => {
+      // A second ending is not next to the rest in time: one stretch after the other.
+      for (const r of ex.runs) {
+        const res = await playPhrase(model, r, { lead: true, preset: s.preset, onTick: list.update });
+        if (!res.ok) return soundProblem(slot);
+        if (!res.finished) {
+          list.update(null);
+          return undefined;
+        }
+      }
+      list.update(null);
+      if (step < WHOLE_STEPS.length - 1) next();
+      else replace(slot, gradeButtons(finish), playButton(t('pex.whole.again'), run, { variant: 'secondary' }));
+      return undefined;
+    };
+    replace(slot, h('div.stack',
+      playButton(t(`pex.whole.${s.key}.play`), run),
+      step < WHOLE_STEPS.length - 1 ? button(t('pex.whole.skip'), { variant: 'secondary', onClick: () => { audio.stop(); next(); } }) : null));
+  };
+  const next = () => {
+    step++;
+    list.update(null);
+    list.node.scrollTop = 0;
+    show();
+  };
+  show();
+  return {
+    body: [h('p.ex-kicker', t('pex.whole.title'), stepEl), help, h('p.group-label', ex.groupLabel), list.node],
+    action: slot,
+  };
+}

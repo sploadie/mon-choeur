@@ -9,8 +9,9 @@ import { navigate, enc } from '../../../ui/router.js';
 import { partName } from '../../../core/song-model.js';
 import { peekGameState } from '../../../core/progress.js';
 import { getModel } from '../index.js';
-import { averageMastery, isDue, effectiveLevel } from '../core/mastery.js';
+import { rules, averageMastery, isDue, effectiveLevel } from '../core/mastery.js';
 import { isFinished, isSessionValid } from '../core/session.js';
+import { isWholeKnown } from '../../shared/couplet.js';
 
 export function lyricsHubScreen({ id }) {
   const entry = app.entry(id);
@@ -32,6 +33,8 @@ export function lyricsHubScreen({ id }) {
     return screen({ voice: voiceKey(song, part), header, children: [h('h1', t('lyrics.title')), notice(t('lyrics.nothing'))] });
   }
 
+  const itemOf = (lineId) => model.script.lines[model.firstIndex.get(lineId)];
+
   const groupSection = (g) => {
     const lines = g.lines.map((l) => {
       if (l.vocalise) {
@@ -45,11 +48,15 @@ export function lyricsHubScreen({ id }) {
           isDue(it, today) ? h('span.tag.tag-due', t('lyrics.due')) : null)));
     });
     const actions = [];
-    if (g.itemIds.length >= 2) actions.push(button(t('lyrics.group.order'), { variant: 'ghost', href: `${base}/groupe/${enc(g.key)}/ordre` }));
+    const work = g.itemIds.length ? button(t('group.work'), { variant: 'secondary', icon: icons.play, href: `${base}/groupe/${enc(g.key)}/travail` }) : null;
+    if (g.itemIds.length >= 2) actions.push(button(t('lyrics.group.whole'), { variant: 'ghost', href: `${base}/groupe/${enc(g.key)}/entier` }));
     if (g.itemIds.length) actions.push(button(t('lyrics.group.next'), { variant: 'ghost', href: `${base}/groupe/${enc(g.key)}/suite` }));
+    if (g.itemIds.length >= 2) actions.push(button(t('lyrics.group.order'), { variant: 'ghost', href: `${base}/groupe/${enc(g.key)}/ordre` }));
     return h('section.card.group-card',
       h('div.group-head', h('h2', g.label), g.itemIds.length ? h('span.muted.small', t('common.percent', { n: averageMastery(items, g.itemIds) })) : null),
+      isWholeKnown(rules, state, g, itemOf) ? h('p.ready.group-known', svg(icons.badge), t('group.known')) : null,
       h('ul.line-list', lines),
+      work,
       actions.length ? h('div.group-actions', actions) : null);
   };
 

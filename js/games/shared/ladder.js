@@ -61,7 +61,8 @@ export function makeLadder({ ladder, selfGraded, memoryType, isApplicable, alway
         next.level = level;
         next.box = Math.max(next.box, 1);
         next.due = addDays(today, INTERVALS[1]);
-      } else {
+      } else if (next.due == null || next.due <= today) {
+        // Practised before its date: the date stays, so that frequent passes don't put it off.
         next.box = Math.min(next.box + 1, INTERVALS.length - 1);
         next.due = addDays(today, INTERVALS[next.box]);
       }
@@ -107,7 +108,7 @@ export function makeLadder({ ladder, selfGraded, memoryType, isApplicable, alway
   }
 
   return {
-    ladder, levelOf, isPassed, applyResult, nextExerciseType, effectiveLevel, itemMastery, averageMastery,
+    ladder, levelOf, isApplicable, isPassed, applyResult, nextExerciseType, effectiveLevel, itemMastery, averageMastery,
   };
 }
 

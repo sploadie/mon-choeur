@@ -249,27 +249,27 @@ test('readiness needs two different days of "knew it" on every line + full run',
 
 // --- session -------------------------------------------------------------------
 
-test('first session: climbs the first lines then an order exercise, max 10', () => {
+test('first session: passes over the first couplet, first line to last, max 10', () => {
   const m = buildModel(demoSong(), 'S');
   const s = composeSession({ model: m, itemsState: {}, today: '2026-12-20', rng: makeRng(1) });
-  assert.ok(s.entries.length <= 10);
-  assert.deepEqual(s.entries.slice(0, 6).map((e) => e.lineId), ['SA-1', 'SA-1', 'SA-1', 'SA-2', 'SA-2', 'SA-2']);
-  assert.equal(s.entries.at(-1).kind, 'group');
+  assert.deepEqual(s.entries.slice(0, -1).map((e) => e.lineId), ['SA-1', 'SA-2', 'SA-3', 'SA-4', 'SA-1', 'SA-2', 'SA-3', 'SA-4']);
+  assert.deepEqual([s.entries[1].i, s.entries[1].n, s.entries[1].groupKey], [2, 4, m.groups[0].key]);
+  assert.deepEqual(s.entries.at(-1), { kind: 'group', type: 'close', groupKey: m.groups[0].key });
 });
 
-test('due reviews come first, oldest first', () => {
+test('due lines of other couplets warm up, oldest first; those of the couplet stay in the pass', () => {
   const m = buildModel(demoSong(), 'S');
-  const itemsState = {
-    'SA-3': { ...emptyItem(), level: 5, box: 2, due: '2026-12-19' },
-    'SA-1': { ...emptyItem(), level: 5, box: 2, due: '2026-12-18' },
-    'SA-2': { ...emptyItem(), level: 5, box: 2, due: '2026-12-30' },
-  };
-  const s = composeSession({ model: m, itemsState, today: '2026-12-20', rng: makeRng(1) });
-  assert.deepEqual(s.entries.slice(0, 2).map((e) => [e.lineId, e.mode]), [['SA-1', 'review'], ['SA-3', 'review']]);
-  assert.equal(s.entries[2].lineId, 'SA-4');
+  const [c1, refrain] = m.groups;
+  const itemsState = Object.fromEntries(c1.itemIds.map((id, k) => [id, { ...emptyItem(), level: 5, box: 2, due: ['2026-12-19', '2026-12-18', '2026-12-30', '2026-12-30'][k] }]));
+  itemsState[refrain.itemIds[1]] = { ...emptyItem(), level: 2, box: 1, due: '2026-12-10' };
+  const wholes = { [c1.key]: { last: '2026-12-15', done: '2026-12-15', knew: '2026-12-15' } };
+  const s = composeSession({ model: m, itemsState, wholes, today: '2026-12-20', rng: makeRng(1) });
+  assert.deepEqual(s.entries.slice(0, 2).map((e) => [e.lineId, e.mode]), [['SA-2', 'review'], ['SA-1', 'review']]);
+  assert.deepEqual(s.entries.slice(2, 6).map((e) => e.lineId), refrain.itemIds);
+  assert.ok(s.entries.slice(2, 6).every((e) => e.mode === 'pass'));
 });
 
-test('everything mastered: practise ahead and the full-song run', () => {
+test('everything mastered: one more pass and the full-song run', () => {
   const m = buildModel(demoSong(), 'S');
   const itemsState = Object.fromEntries(m.items.map((l) => [l.lineId, { ...emptyItem(), level: 5, box: 3, due: '2027-01-10' }]));
   const s = composeSession({ model: m, itemsState, today: '2026-12-20', rng: makeRng(1) });
@@ -277,24 +277,42 @@ test('everything mastered: practise ahead and the full-song run', () => {
   assert.deepEqual(s.entries.at(-1), { kind: 'song', type: 'chain' });
 });
 
-test('"not yet" adds one retry later in the session; resume keeps results', () => {
+test('"not yet" brings lines back after the pass, in order; resume keeps results', () => {
   const m = buildModel(demoSong(), 'S');
   let s = composeSession({ model: m, itemsState: {}, today: '2026-12-20', rng: makeRng(1) });
   const n = s.entries.length;
-  s = advance(s, { stars: 3 });
-  s = advance(s, { grade: 'notyet', stars: 1 }); // SA-1 still has a step later: no retry needed
+  s = advance(s, { grade: 'notyet', stars: 1 }); // SA-1 comes again in the next pass: no retry
   assert.equal(s.entries.length, n);
-  s = advance(s, { grade: 'notyet', stars: 1 }); // last SA-1 step: retry 3 entries later
-  assert.equal(s.entries.length, n + 1);
-  assert.deepEqual(s.entries[5], { kind: 'item', lineId: 'SA-1', mode: 'retry' });
-  s = advance(s, { grade: 'notyet', stars: 1 }); // SA-2 has later steps: no retry
-  assert.equal(s.entries.length, n + 1);
+  for (let k = 0; k < 4; k++) s = advance(s, { stars: 3 });
+  s = advance(s, { grade: 'notyet', stars: 1 }); // SA-2, last pass
+  s = advance(s, { grade: 'notyet', stars: 1 }); // SA-3, last pass
+  assert.equal(s.entries[7].lineId, 'SA-4'); // the couplet goes on
+  assert.deepEqual(s.entries.slice(8).map((e) => e.lineId ?? e.type), ['SA-2', 'SA-3', 'close']);
   const resumed = JSON.parse(JSON.stringify(s));
-  assert.equal(resumed.index, 4);
-  assert.equal(resumed.results.length, 4);
+  assert.equal(resumed.index, 7);
+  assert.equal(resumed.results.length, 7);
   assert.equal(isSessionValid(resumed, m), true);
   while (!isFinished(s)) s = advance(s, { stars: 3 });
   assert.equal(isFinished(s), true);
+});
+
+test('a session stored by the previous version goes on', () => {
+  const m = buildModel(demoSong(), 'S');
+  let s = {
+    id: 'x', day: '2026-12-20', index: 0, results: [],
+    entries: [...['SA-1', 'SA-2', 'SA-3', 'SA-4'].map((lineId) => ({ kind: 'item', lineId, mode: 'climb' })), { kind: 'group', type: 'order', groupKey: m.groups[0].key }],
+  };
+  assert.equal(isSessionValid(s, m), true);
+  s = advance(s, { grade: 'notyet', stars: 1 });
+  assert.deepEqual(s.entries[3], { kind: 'item', lineId: 'SA-1', mode: 'retry' });
+});
+
+test('practising before the date does not push the review back', () => {
+  const it = { ...emptyItem(), level: 5, box: 2, due: '2026-12-10', last: '2026-12-03' };
+  const early = applyResult(it, 'memory', { grade: 'knew' }, '2026-12-05');
+  assert.deepEqual([early.box, early.due], [2, '2026-12-10']);
+  const failed = applyResult(it, 'memory', { grade: 'notyet' }, '2026-12-05');
+  assert.ok(failed.due < '2026-12-10');
 });
 
 test('stored session referencing a removed line is discarded', () => {
