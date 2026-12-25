@@ -3,7 +3,7 @@
 import { h, replace } from '../../ui/h.js';
 import { stars } from '../../ui/components.js';
 
-const PRAISE_MS = 1300; // the stars take half a second to appear
+const PRAISE_MS = 1000; // the stars take half a second to appear
 const READ_MS = 2600; // when the result has something to read
 const TAP_GUARD_MS = 300; // the tap that ended the exercise, or a double tap, must not skip
 

@@ -6,7 +6,7 @@ Test song: the demo "La Lanterne du lac", in soprano.
 
 ## Sessions without a button between exercises, Chromium, 2026-12-25
 
-- ✅ Praise and stars play, the next exercise opens after 1.3 s; a touch opens it sooner, a double touch on the last answer doesn't
+- ✅ Praise and stars play, the next exercise opens after 1 s; a touch opens it sooner, a double touch on the last answer doesn't
 - ✅ "Quitter" during the praise goes back to the hub, and nothing opens afterwards
 - ✅ A line touched on the hub: from that line to the end, then the whole couplet, then one recap; "Encore" starts at line 1
 - ✅ New couplet of 4 lines in one session: 21 exercises in "Les paroles", 24 in "Ma partition"; of 12 lines: 37

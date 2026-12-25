@@ -65,7 +65,7 @@ turn with its lead-in.
 ### D7. No button between two exercises (added 2026-12-25)
 
 "Continuer" after each exercise, then "Encore" after each single line, broke up a study session.
-`praiseThenNext()` in `js/games/shared/flow.js` plays the praise for 1.3 s (2.6 s for the rhythm
+`praiseThenNext()` in `js/games/shared/flow.js` plays the praise for 1 s (2.6 s for the rhythm
 result) and moves on. The touch that ended the exercise, or a double touch, can't skip it.
 A line touched on the hub is now a starting point in its couplet, not a session of one exercise.
 

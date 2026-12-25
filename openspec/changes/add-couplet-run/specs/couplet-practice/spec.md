@@ -52,7 +52,7 @@ recap, with "Encore", SHALL show only at the end of the session.
 
 #### Scenario: Next exercise
 - **WHEN** she finishes an exercise that is not the last one
-- **THEN** she sees the praise and the stars for a little over a second, then the next exercise
+- **THEN** she sees the praise and the stars for one second, then the next exercise
 
 #### Scenario: Again
 - **WHEN** she touches "Encore" after a couplet started from line 3
