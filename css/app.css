@@ -512,7 +512,8 @@ a.line-row:active { background: var(--voice-soft); }
 
 .feedback { display: grid; gap: 0.7rem; animation: rise 0.25s ease both; }
 .feedback-head { display: flex; align-items: center; justify-content: center; gap: 0.7rem; flex-wrap: wrap; }
-.feedback-text { margin: 0; font-size: 1.15rem; font-weight: 800; }
+.feedback-text { margin: 0; font-size: 1.4rem; font-weight: 800; text-align: center; }
+.feedback .star { width: 2.6rem; height: 2.6rem; }
 
 .end { text-align: center; display: grid; gap: 0.6rem; align-content: start; padding-top: 1.6rem; }
 .end-hero { display: flex; justify-content: center; }

@@ -17,7 +17,8 @@ import {
   composeSession, advance, isFinished, entrySeed, sessionStars, isSessionValid,
 } from '../core/session.js';
 import { rules } from '../core/mastery.js';
-import { isKnown, applyWhole, nextInGroup } from '../../shared/couplet.js';
+import { isKnown, applyWhole } from '../../shared/couplet.js';
+import { praiseThenNext } from '../../shared/flow.js';
 import { makeRng } from '../core/rng.js';
 import { exerciseView } from './views.js';
 
@@ -48,7 +49,8 @@ function setup(id) {
 /**
  * @param {string} id song id
  * @param {'session'|'group'|'single'} mode  daily session, passes over one couplet, one exercise
- * @param {object|null} single  entry of the single mode, or { groupKey } of the group mode
+ * @param {object|null} single  entry of the single mode, or { groupKey, lineId? } of the group mode:
+ *   `lineId` is the line to start from
  */
 function runner(id, mode, single = null) {
   const ctx = setup(id);
@@ -60,14 +62,15 @@ function runner(id, mode, single = null) {
   const itemOf = (lineId) => model.script.lines[model.firstIndex.get(lineId)];
   const groupOf = (key) => model.groups.find((g) => g.key === key);
   const known = (key) => isKnown(rules, gs.items, groupOf(key)?.itemIds ?? [], itemOf);
-  if ((single?.lineId && !model.firstIndex.has(single.lineId)) || (single?.groupKey && !groupOf(single.groupKey)?.itemIds.length)) {
+  if (single?.lineId) single = { ...single, groupKey: model.groupOf.get(single.lineId) };
+  if ((single?.lineId && !single.groupKey) || (single?.groupKey && !groupOf(single.groupKey)?.itemIds.length)) {
     navigate(`/chant/${enc(id)}/paroles`, { replace: true }); // gone after a re-import
     return null;
   }
 
   const newSession = () => (mode !== 'single'
     ? composeSession({
-      model, itemsState: gs.items, wholes: gs.wholes, today, chainDone: gs.chainDone, only: single?.groupKey ?? null, rng: makeRng(Date.now()),
+      model, itemsState: gs.items, wholes: gs.wholes, today, chainDone: gs.chainDone, only: single?.groupKey ?? null, from: single?.lineId ?? null, rng: makeRng(Date.now()),
     })
     : { id: `single-${Date.now()}`, day: today, index: 0, entries: [single], results: [] });
 
@@ -169,11 +172,7 @@ function runner(id, mode, single = null) {
     persist();
 
     main.classList.add('answered');
-    const next = button(isFinished(session) && mode === 'single' ? t('common.continue') : t('run.next'), { onClick: step });
-    replace(bottom, h('div.feedback', { role: 'status' },
-      h('div.feedback-head', stars(full.stars), h('p.feedback-text', praise(full))),
-      next));
-    next.focus({ preventScroll: true });
+    praiseThenNext({ root, bottom, stars: full.stars, text: praise(full), next: step });
   }
 
   function showEnd() {
@@ -187,10 +186,10 @@ function runner(id, mode, single = null) {
     const nowKnown = session.entries
       .filter((e, i) => session.results[i]?.type === 'whole' && session.results[i].grade === 'knew' && !session.results[i].helped && known(e.groupKey))
       .map((e) => groupOf(e.groupKey));
-    const nextLine = mode === 'single' && single.kind === 'item' ? nextInGroup(model.groups, single.lineId) : null;
 
     const again = () => {
       if (mode === 'session') gs.session = null;
+      if (mode === 'group') single = { groupKey: single.groupKey }; // from the first line this time
       session = newSession();
       persist();
       step();
@@ -200,7 +199,7 @@ function runner(id, mode, single = null) {
       ? [h('h1', t('lyrics.session')), notice(t('run.empty'), { icon: icons.badge, variant: 'success' })]
       : [
         h('div.end-hero', stars(Math.min(3, Math.max(1, Math.round(won / Math.max(1, session.results.filter(Boolean).length)))), 3, { big: true })),
-        h('h1.center', mode === 'session' ? t('end.title') : mode === 'group' ? t('end.group') : praise({ stars: session.results.at(-1)?.stars ?? 3 })),
+        h('h1.center', mode === 'session' ? t('end.title') : single.groupKey ? t('end.group') : praise({ stars: session.results.at(-1)?.stars ?? 3 })),
         h('p.center.lead', t('end.stars', { n: won })),
         streak > 0 ? h('p.streak.center', svg(icons.flame), t('end.streak', { n: streak })) : null,
         progressBar(mastery, { label: t('game.mastery') }),
@@ -209,11 +208,10 @@ function runner(id, mode, single = null) {
       ];
 
     const actions = mode === 'session'
-      ? h('div.stack', button(t('end.back'), { href: `#/chant/${enc(id)}` }), nothing ? null : button(t('end.again'), { variant: 'secondary', onClick: again }))
+      ? h('div.stack', nothing ? null : button(t('end.again'), { onClick: again }), button(t('end.back'), { variant: nothing ? 'primary' : 'secondary', href: `#/chant/${enc(id)}` }))
       : h('div.stack',
-        nextLine ? button(t('run.nextLine'), { href: `${hub}/ligne/${enc(nextLine)}`, icon: icons.play }) : null,
-        button(t('run.again'), { variant: nextLine ? 'secondary' : 'primary', onClick: again }),
-        button(t('run.toHub'), { variant: nextLine ? 'ghost' : 'secondary', href: hub }));
+        button(t('run.again'), { onClick: again }),
+        button(t('run.toHub'), { variant: 'secondary', href: hub }));
 
     root.classList.add('ended');
     replace(root, topbar(), nothing ? null : ribbons(), h('main.content.end', body), h('div.bottom-bar', h('div.bottom-inner', actions)));
@@ -226,7 +224,8 @@ function runner(id, mode, single = null) {
 }
 
 export const sessionScreen = ({ id }) => runner(id, 'session');
-export const lineScreen = ({ id, lineId }) => runner(id, 'single', { kind: 'item', lineId, mode: 'climb' });
+/** A line touched on the hub: her couplet, from that line. */
+export const lineScreen = ({ id, lineId }) => runner(id, 'group', { lineId });
 const GROUP_ROUTES = { ordre: 'order', suite: 'next', entier: 'whole' };
 export const groupScreen = ({ id, gkey, type }) => (type === 'travail'
   ? runner(id, 'group', { groupKey: gkey })

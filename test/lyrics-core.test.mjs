@@ -258,10 +258,10 @@ test('discover: the line and two lines before it, never the ones after', () => {
   assert.ok(seen.every((ex) => ex.lines.at(-1).target && ex.lines.filter((l) => l.target).length === 1));
 });
 
-test('first session: passes over the first couplet, first line to last, max 10', () => {
+test('first session: passes over the first couplet, first line to last', () => {
   const m = buildModel(demoSong(), 'S');
   const s = composeSession({ model: m, itemsState: {}, today: '2026-12-20', rng: makeRng(1) });
-  assert.deepEqual(s.entries.slice(0, -1).map((e) => e.lineId), ['SA-1', 'SA-2', 'SA-3', 'SA-4', 'SA-1', 'SA-2', 'SA-3', 'SA-4']);
+  assert.deepEqual(s.entries.slice(0, -1).map((e) => e.lineId), Array(5).fill(['SA-1', 'SA-2', 'SA-3', 'SA-4']).flat());
   assert.deepEqual([s.entries[1].i, s.entries[1].n, s.entries[1].groupKey], [2, 4, m.groups[0].key]);
   assert.deepEqual(s.entries.at(-1), { kind: 'group', type: 'close', groupKey: m.groups[0].key });
 });
@@ -292,17 +292,17 @@ test('"not yet" brings lines back after the pass, in order; resume keeps results
   const n = s.entries.length;
   s = advance(s, { grade: 'notyet', stars: 1 }); // SA-1 comes again in the next pass: no retry
   assert.equal(s.entries.length, n);
-  for (let k = 0; k < 4; k++) s = advance(s, { stars: 3 });
+  for (let k = 0; k < 16; k++) s = advance(s, { stars: 3 });
   s = advance(s, { grade: 'notyet', stars: 1 }); // SA-2, last pass
   s = advance(s, { grade: 'notyet', stars: 1 }); // SA-3, last pass
-  assert.equal(s.entries[7].lineId, 'SA-4'); // the couplet goes on
-  assert.deepEqual(s.entries.slice(8).map((e) => e.lineId ?? e.type), ['SA-2', 'SA-3', 'close']);
+  assert.equal(s.entries[19].lineId, 'SA-4'); // the couplet goes on
+  assert.deepEqual(s.entries.slice(20).map((e) => e.lineId ?? e.type), ['SA-2', 'SA-3', 'close']);
   const resumed = JSON.parse(JSON.stringify(s));
-  assert.equal(resumed.index, 7);
-  assert.equal(resumed.results.length, 7);
+  assert.equal(resumed.index, 19);
+  assert.equal(resumed.results.length, 19);
   assert.equal(isSessionValid(resumed, m), true);
-  while (!isFinished(s)) s = advance(s, { stars: 3 });
-  assert.equal(isFinished(s), true);
+  while (!isFinished(s)) s = advance(s, { grade: 'notyet', stars: 1 }); // a retry is not retried
+  assert.equal(s.results.length, 24);
 });
 
 test('a session stored by the previous version goes on', () => {

@@ -9,10 +9,12 @@
 
 ## 2. Screens
 
-- [x] 2.1 Runners: passes, place in the couplet, "Phrase suivante", end screen
+- [x] 2.1 Runners: passes, place in the couplet, end screen
 - [x] 2.2 Views of the whole couplet, recited and sung
 - [x] 2.3 Hubs: "Travailler ce passage", whole couplet, "Su en entier"
 - [x] 2.4 Practice player: whole sections
+
+- [x] 2.5 Exercises follow each other without a button; a line starts its couplet; sessions cover the whole couplet
 
 ## 3. Checks
 
