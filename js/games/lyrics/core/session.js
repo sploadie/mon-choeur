@@ -8,8 +8,6 @@
 import { rules } from './mastery.js';
 import { planSession, allKnown } from '../../shared/couplet.js';
 
-export { MAX_ENTRIES } from '../../shared/couplet.js';
-const MAX_WITH_RETRIES = 13;
 
 /**
  * @param {object} o
@@ -19,16 +17,17 @@ const MAX_WITH_RETRIES = 13;
  * @param {string} o.today
  * @param {boolean} o.chainDone
  * @param {string|null} [o.only]  a group key: this couplet only
+ * @param {string|null} [o.from]  a line of that couplet: start there
  * @param {() => number} o.rng
  */
-export function composeSession({ model, itemsState = {}, wholes = {}, today, chainDone = false, only = null, rng }) {
+export function composeSession({ model, itemsState = {}, wholes = {}, today, chainDone = false, only = null, from = null, rng }) {
   const itemOf = (id) => model.script.lines[model.firstIndex.get(id)];
-  let entries = planSession({ groups: model.groups, itemOf, itemsState, wholes, rules, today, only });
+  let entries = planSession({ groups: model.groups, itemOf, itemsState, wholes, rules, today, only, from });
 
   // Every line known, nothing to review, the full run never done: it takes the couplet's place.
   if (only == null && !chainDone && allKnown(rules, itemsState, model.groups, itemOf)
       && !entries.some((e) => e.mode === 'review')) {
-    entries = [...entries.filter((e) => e.kind === 'item' && e.groupKey === entries[0].groupKey), { kind: 'song', type: 'chain' }];
+    entries = [...entries.filter((e) => e.kind === 'item'), { kind: 'song', type: 'chain' }];
   }
 
   return {
@@ -51,12 +50,12 @@ function retryAt(entries, index) {
 
 export const isFinished = (session) => !session || session.index >= session.entries.length;
 
-/** Record the result of the current entry and move on. "Not yet" schedules one retry. */
+/** Record the result of the current entry and move on. "Not yet" schedules one retry, and only one. */
 export function advance(session, result) {
   const entries = [...session.entries];
   const current = entries[session.index];
   if (result?.grade === 'notyet' && current?.kind === 'item'
-      && entries.length < MAX_WITH_RETRIES
+      && current.mode !== 'retry'
       && !entries.some((e, i) => i > session.index && e.kind === 'item' && e.lineId === current.lineId)) {
     entries.splice(retryAt(entries, session.index), 0, { kind: 'item', lineId: current.lineId, mode: 'retry' });
   }

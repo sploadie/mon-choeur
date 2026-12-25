@@ -7,13 +7,13 @@ import { itemById } from './model.js';
 
 export { advance, isFinished, entrySeed, sessionStars } from '../../lyrics/core/session.js';
 
-export function composeSession({ model, itemsState = {}, wholes = {}, today, only = null, rng }) {
+export function composeSession({ model, itemsState = {}, wholes = {}, today, only = null, from = null, rng }) {
   return {
     id: `${today}-${Math.floor(rng() * 1e9).toString(36)}`,
     day: today,
     index: 0,
     entries: planSession({
-      groups: model.groups, itemOf: (id) => itemById(model, id), itemsState, wholes, rules, today, only, alwaysClose: false,
+      groups: model.groups, itemOf: (id) => itemById(model, id), itemsState, wholes, rules, today, only, from, alwaysClose: false,
     }),
     results: [],
   };

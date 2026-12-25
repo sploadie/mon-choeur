@@ -45,7 +45,7 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 | `js/games/registry.js` | The game list: `lyricsGame`, `partGame`, and `harmony` (not built, `available: false`, so not shown). |
 | `js/games/lyrics/` | Game 1, "Les paroles". Done. |
 | `js/games/part/` | Game 2, "Ma partition": the hub, six exercises, a practice player and a note fixer. |
-| `js/games/shared/` | `ladder.js` (levels, reviews) and `couplet.js` (sessions planned by couplet, the whole couplet), used by both games. |
+| `js/games/shared/` | `ladder.js` (levels, reviews), `couplet.js` (sessions planned by couplet, the whole couplet) and `flow.js` (praise, then the next exercise by itself), used by both games. |
 | `js/music/` | `pitch.js` (pitch ↔ MIDI), `timeline.js` (performance order, ties, tempo, syllables), `player.js` (Web Audio). |
 | `js/i18n/fr.js` | Every UI string. `t()` handles plurals `{one, other}` (`one` when \|n\| < 2). |
 | `.claude/skills/choir-sheet-import/` | The skill agents use to turn sheet-music photos into `*.song.json`. `reference/FORMAT.md` and `reference/song.schema.json` define the format. |
@@ -59,7 +59,9 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 - **Storage keys.**
   - `choir.songs.v1` is an **object** keyed by song id (not an array).
   - `choir.progress.v1` is `{settings:{textScale, theme, showDemo}, songs:{[id]:{part, parts:{[pid]:{games:{[gameId]:{…}}}}}}}`.
+- **Study sessions last 10 minutes to an hour** (the owner, 2026-12-25). Don't add a button between two exercises, and show the recap only when the couplet or the song is done.
 - **Sessions by couplet.**
+  - A line touched on the hub starts its couplet from that line (`from` in `planSession()`).
   - "Couplet" in the code means any hub group: verse, refrain, coda. In "Ma partition", verses on the same music are one group.
   - A session is: due lines from elsewhere, then passes (`mode:'pass'`, one exercise per line, in order), then a `close` entry. What `close` plays is decided at that moment.
   - The exercise type is chosen when the entry is played, never stored in it.
@@ -87,7 +89,7 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 - **Player.** `audio.playNote` stops any playback already running. `audio.play()` returns `{done, startAt}`. Leaving a screen (`hashchange`) stops audio.
 - **Browser automation.** `javascript_tool` calls time out at 45 s, so run long scripted sessions in chunks. Save the owner's `localStorage` before a test and restore it afterwards.
 
-## Status (2026-12-24)
+## Status (2026-12-25)
 
 - **Done and live:**
   - the app shell, the song format and import skill, and game 1 "Les paroles";
@@ -102,7 +104,8 @@ Read this first. It holds what earlier sessions learned and decided, so work can
 - **Merged:** `feat/four-voices-theme` (PR #3), the "Quatre voix" theme (`add-four-voices-theme`). Left: 4.3, the check on a real iPhone.
 - **Merged:** `feat/hide-harmony` (PR #4): the card of game 3 is hidden.
 - **Merged:** `feat/couplet-run` (`add-couplet-run`): sessions go through a couplet line by line, then the whole couplet in one go. Left: 3.3, the check on a real iPhone.
-- `fix/discover-and-order`: "Découvrir" and "En entier" fit a 12-line couplet on the screen; a mistake while ordering lines or words blinks red.
+- **Merged:** `fix/discover-and-order` (PR #6): "Découvrir" and "En entier" fit a 12-line couplet on the screen; a mistake while ordering lines or words blinks red.
+- `feat/flowing-sessions`: exercises follow each other without a button, a session covers a whole couplet (design D2 and D7 of `add-couplet-run`).
 - **Ideas not started (wait for the owner):**
   - The other voices' notes on the listening screens (issue #2).
   - A "this note sounds wrong" flag for the singer.

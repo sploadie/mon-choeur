@@ -26,8 +26,16 @@ screen SHALL say which couplet and which line she is on.
 
 ### Requirement: Daily session by couplet
 The daily session SHALL work on the first couplet that is not finished, after a warm-up of a few
-due lines from other couplets, and SHALL stay at 10 exercises at most, retries aside. A couplet of
-more than 7 lines SHALL be worked in parts.
+due lines from other couplets. It SHALL cover all the lines of that couplet, several times, whatever
+their number.
+
+#### Scenario: New couplet of four lines
+- **WHEN** she starts a couplet of four new lines and makes no mistake
+- **THEN** the session takes every line from "Découvrir" to "De mémoire", then ends with the whole couplet
+
+#### Scenario: Couplet of twelve lines
+- **WHEN** she starts a new couplet of 12 lines
+- **THEN** the session goes through the 12 lines three times before the recap
 
 #### Scenario: Reviews elsewhere
 - **WHEN** a line of couplet 1 is due and she is working on couplet 2
@@ -36,6 +44,23 @@ more than 7 lines SHALL be worked in parts.
 #### Scenario: Couplet finished
 - **WHEN** every line of couplet 1 is known and she has passed it in one go
 - **THEN** the next session works on the couplet after it
+
+### Requirement: Exercises follow each other without a button
+After an exercise, the praise and the stars SHALL play, then the next exercise SHALL open by itself.
+A touch on the screen SHALL open it sooner. A result with something to read SHALL stay longer. The
+recap, with "Encore", SHALL show only at the end of the session.
+
+#### Scenario: Next exercise
+- **WHEN** she finishes an exercise that is not the last one
+- **THEN** she sees the praise and the stars for a little over a second, then the next exercise
+
+#### Scenario: Again
+- **WHEN** she touches "Encore" after a couplet started from line 3
+- **THEN** the couplet starts again from line 1
+
+#### Scenario: Leaving
+- **WHEN** she touches "Quitter" while the praise is showing
+- **THEN** she goes back to the hub and no exercise opens
 
 ### Requirement: The whole couplet in one go
 Once every line is known, the session SHALL end with the whole couplet. In "Les paroles" she
@@ -67,7 +92,12 @@ line is revealed.
 
 ### Requirement: Couplets at any time
 Each couplet SHALL offer a pass and the whole couplet from the game's hub, whatever the level of
-its lines. After an exercise on a single line, the app SHALL offer the next line of the couplet.
+its lines. Touching a line on the hub SHALL start the couplet from that line, then go through all of
+it.
+
+#### Scenario: From a line
+- **WHEN** she touches line 3 of a couplet of four lines
+- **THEN** she works on lines 3 and 4, then on lines 1 to 4, before the recap
 
 #### Scenario: From the card
 - **WHEN** she touches "Travailler ce passage" on the refrain

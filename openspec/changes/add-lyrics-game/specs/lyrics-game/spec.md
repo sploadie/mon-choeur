@@ -121,7 +121,7 @@ lines that need memorisation.
 - **THEN** it is included in the next practice session
 
 ### Requirement: Daily practice session
-"Continue" SHALL start a session of about 10 exercises: a few due reviews, then passes over the
+"Continue" SHALL start a session: a few due reviews, then passes over the
 lines of one couplet, then an exercise on that couplet (see `add-couplet-run`). The session
 SHALL be resumable if the app is closed.
 

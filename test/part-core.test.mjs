@@ -106,7 +106,7 @@ test('part exercises: rhythm taps, constant delay compensated', () => {
 test('part session: passes over a couplet, due phrases of others first', () => {
   const s = buildPartModel(demoSong(), 'S');
   const fresh = composeSession({ model: s, itemsState: {}, today: '2026-12-20', rng: makeRng(1) });
-  assert.deepEqual(fresh.entries.map((e) => e.lineId), ['ph1', 'ph2', 'ph3', 'ph4', 'ph1', 'ph2', 'ph3', 'ph4']);
+  assert.deepEqual(fresh.entries.map((e) => e.lineId), [...Array(6).fill(['ph1', 'ph2', 'ph3', 'ph4']).flat(), undefined]);
   assert.equal(isSessionValid(fresh, s), true);
   const state = { ph6: { level: 2, box: 1, due: '2026-12-19', knewDays: [] } };
   const next = composeSession({ model: s, itemsState: state, today: '2026-12-20', rng: makeRng(1) });
